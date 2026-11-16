@@ -1848,7 +1848,7 @@ function tLoad(){
   if(T.busy)return;T.busy=true;T.err="";render();
   tCall({op:"dash",cls:T.cls,days:T.days}).then(r=>{
     if(r.ok){T.data=r;T.cls=r.cls;try{sessionStorage.setItem("vocab-tpw",T.pw)}catch(e){}}
-    else{T.err={pw:"密碼不對，請再試一次。",setpw:"老師密碼還沒設定：請在 Google Apps Script 程式碼裡把「請改成你的密碼」改成你的密碼，再部署新版本。",locked:"密碼錯太多次，請 10 分鐘後再試。"}[r.error]||"讀取失敗，請再試一次。";if(r.error!=="setpw"&&r.error!=="locked")T.data=null}})
+    else{T.err={pw:"密碼不對，請再試一次。",setpw:"老師密碼還沒設定：請在 Google Apps Script 程式碼裡把「請改成你的密碼」改成你的密碼，再部署新版本。",locked:"密碼錯太多次，請 10 分鐘後再試。",action:"Google 程式還是舊版本：請到 Apps Script 貼上最新程式碼，並在「管理部署作業」選「新版本」後重新部署。"}[r.error]||`讀取失敗，請再試一次（錯誤代碼：${r.error||"未知"}）。`;if(r.error!=="setpw"&&r.error!=="locked")T.data=null}})
     .catch(()=>{T.err="連不到雲端，請檢查網路。"}).finally(()=>{T.busy=false;render()})}
 const fmtAgo=t=>{if(!t)return "從未";const d=Math.floor((Date.now()-t)/864e5);return d<1?"今天":d<2?"昨天":`${d} 天前`};
 function TeacherApp(){
