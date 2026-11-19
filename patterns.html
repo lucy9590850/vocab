@@ -1,0 +1,910 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style></head><body><title>句型練習站</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Huninn&family=Noto+Sans+TC:wght@400;500;700&display=swap">
+<style>
+/* Layout: playful app shell — sunny header with points, colored grade tabs, lesson chips, then 學習/檢測/單字集; one column ~720px. Each grade tints the accent. */
+:root{
+  --bg:#fff7ec; --surface:#ffffff; --sunk:#fdeedd; --ink:#3b2a1e; --muted:#8a6d58; --line:#f1dcc4;
+  --g7:#25a566; --g7-soft:#e2f6ea; --g8:#f0712c; --g8-soft:#ffe9da; --g9:#6f58f0; --g9-soft:#ece8ff; --g12:#e2477f; --g12-soft:#fde4ee;
+  --accent:var(--g8); --accent-soft:var(--g8-soft); --on-accent:#ffffff;
+  --sun:#ffc83a; --gold:#a8650a; --gold-soft:#fff0c4; --ok:#18905c; --ok-soft:#dcf5e8; --bad:#d9383f; --bad-soft:#ffe3e1;
+  --shadow:rgba(150,90,40,.16);
+  color-scheme:light;
+  --display:"Baloo 2","Huninn","Noto Sans TC",system-ui,sans-serif;
+  --round:"Huninn","Noto Sans TC",system-ui,sans-serif;
+  --body:"Noto Sans TC",system-ui,sans-serif;
+}
+body[data-grade="7"]{--accent:var(--g7);--accent-soft:var(--g7-soft)}
+body[data-grade="8"]{--accent:var(--g8);--accent-soft:var(--g8-soft)}
+body[data-grade="9"]{--accent:var(--g9);--accent-soft:var(--g9-soft)}
+body[data-grade="1200"]{--accent:var(--g12);--accent-soft:var(--g12-soft)}
+
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.6;
+  background-image:radial-gradient(circle at 1px 1px,var(--line) 1.2px,transparent 0);background-size:22px 22px;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:20px 64px}
+.app{max-width:720px;margin:0 auto;display:flex;flex-direction:column;gap:16px}
+h1,h2,h3{margin:0;text-wrap:balance;font-family:var(--round);font-weight:400}
+h1{font-family:var(--display);font-size:1.9rem;font-weight:800;line-height:1.1}
+h2{font-size:1.3rem}
+h3{font-size:1.05rem}
+.muted{color:var(--muted)}
+.small{font-size:.875rem}
+
+/* header */
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;background:var(--sun);color:#3b2a1e;
+  border-radius:22px;padding:14px 18px;box-shadow:0 5px 0 rgba(168,101,10,.35);position:relative;overflow:hidden}
+header::after{content:"";position:absolute;right:-30px;top:-40px;width:140px;height:140px;border-radius:50%;background:rgba(255,255,255,.28);pointer-events:none}
+.brand{display:flex;align-items:center;gap:12px;position:relative}
+.logo{width:46px;height:46px;flex:none;border-radius:14px;background:#fff;display:grid;place-items:center;font-family:"Baloo 2",system-ui,sans-serif;font-weight:800;font-size:1.25rem;color:#f0712c;transform:rotate(-6deg);box-shadow:0 3px 0 rgba(168,101,10,.35)}
+.brand-text{display:flex;flex-direction:column}
+.brand-text span{font-size:.85rem;opacity:.75}
+.points{position:relative;display:inline-flex;align-items:center;gap:6px;background:#fff;color:#a8650a;font-family:"Baloo 2",var(--body);font-weight:800;font-size:1.05rem;
+  padding:4px 14px;border-radius:999px;font-variant-numeric:tabular-nums;box-shadow:0 3px 0 rgba(168,101,10,.3)}
+.points.bump{animation:bump .5s}
+@keyframes bump{30%{transform:scale(1.25) rotate(-4deg)}60%{transform:scale(.95)}}
+
+/* grade tabs */
+.grades{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.grade{font:inherit;cursor:pointer;border:2px solid var(--line);background:var(--surface);color:var(--ink);border-radius:16px;padding:8px 6px 9px;
+  display:flex;flex-direction:column;align-items:center;gap:0;line-height:1.25;box-shadow:0 3px 0 var(--line);transition:transform .12s}
+.grade b{font-family:var(--round);font-weight:400;font-size:1.05rem}
+.grade small{color:var(--muted);font-size:.72rem}
+.grade:hover{transform:translateY(-2px)}
+.grade[data-g="7"]{--c:var(--g7)}.grade[data-g="8"]{--c:var(--g8)}.grade[data-g="9"]{--c:var(--g9)}.grade[data-g="1200"]{--c:var(--g12)}
+.grade[aria-selected="true"]{background:var(--c);border-color:var(--c);color:var(--on-accent);box-shadow:0 4px 0 color-mix(in srgb,var(--c) 60%,#000)}
+.grade[aria-selected="true"] small{color:var(--on-accent);opacity:.85}
+@media (max-width:440px){.grade b{font-size:.85rem;white-space:nowrap}.grade small{font-size:.64rem}.grades{gap:6px}.grade{padding:8px 2px 9px}}
+
+/* lesson chips */
+.lessons{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 6px;scrollbar-width:thin}
+.lessons:empty{display:none}
+.lesson{font:inherit;flex:none;display:flex;align-items:baseline;gap:6px;padding:6px 14px;border-radius:999px;border:2px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+.lesson span{font-weight:700}
+.lesson small{color:var(--muted);font-size:.75rem;font-variant-numeric:tabular-nums}
+.lesson:hover{border-color:var(--accent)}
+.lesson[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}
+.lesson[aria-pressed="true"] small{color:var(--accent)}
+
+/* section tabs */
+nav{display:flex;gap:4px;background:var(--sunk);padding:5px;border-radius:16px}
+nav button{flex:1;font:inherit;font-family:var(--round);font-size:1.02rem;border:0;background:none;color:var(--muted);padding:8px;border-radius:12px;cursor:pointer}
+nav button[aria-selected="true"]{background:var(--surface);color:var(--accent);box-shadow:0 2px 0 var(--line)}
+
+.panel{background:var(--surface);border:2px solid var(--line);border-radius:22px;padding:20px;display:flex;flex-direction:column;gap:16px;box-shadow:0 6px 18px -10px var(--shadow)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.spread{justify-content:space-between}
+
+button.btn,label.btn,a.btn{font:inherit;font-weight:700;padding:9px 18px;border-radius:14px;border:2px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;text-decoration:none;box-shadow:0 3px 0 var(--line);transition:transform .08s,box-shadow .08s}
+.btn:hover{border-color:var(--accent)}
+.btn:active:not(:disabled){transform:translateY(3px);box-shadow:0 0 0 var(--line)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--on-accent);box-shadow:0 3px 0 color-mix(in srgb,var(--accent) 60%,#000)}
+.btn.danger{color:var(--bad);border-color:var(--bad)}
+.btn.hint{background:var(--gold-soft);border-color:var(--sun);color:var(--gold);box-shadow:0 3px 0 var(--sun)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible,label.btn:focus-within,a.btn:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.icon-btn{font:inherit;width:40px;height:40px;flex:none;border-radius:50%;border:2px solid transparent;background:var(--accent-soft);color:var(--accent);cursor:pointer;display:inline-grid;place-items:center;transition:transform .12s}
+.icon-btn:hover{border-color:var(--accent);transform:scale(1.08)}
+.icon-btn:active{transform:scale(.92)}
+.icon-btn svg{width:19px;height:19px}
+input,select,textarea{font:inherit;color:var(--ink);background:var(--sunk);border:2px solid var(--line);border-radius:12px;padding:8px 12px;min-width:0}
+textarea{width:100%;min-height:150px;font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;font-size:.9rem;line-height:1.5}
+
+/* empty grade */
+.empty{align-items:center;text-align:center;padding:32px 20px}
+.empty .badge{width:84px;height:84px;border-radius:26px;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;font-family:"Baloo 2",var(--round);font-weight:800;font-size:1.9rem;transform:rotate(-5deg)}
+.empty p{max-width:44ch;margin:0}
+.steps{display:flex;flex-direction:column;gap:6px;text-align:left;background:var(--sunk);border-radius:14px;padding:12px 16px;margin:0;max-width:46ch}
+
+/* learn */
+.words{display:flex;flex-direction:column}
+.word-row{display:grid;grid-template-columns:auto 1fr;gap:2px 14px;padding:12px 0;border-top:2px dashed var(--line)}
+.word-row:first-child{border-top:0}
+.word-row .icon-btn{grid-row:span 2;margin-top:2px}
+.word-head{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;min-width:0}
+.word-en{font-family:"Baloo 2",var(--body);font-size:1.45rem;font-weight:700;line-height:1.3;word-break:break-word}
+.word-zh{color:var(--muted)}
+.more-btn{align-self:center;margin-top:12px}
+.word-full{grid-column:2;margin:0;font-size:.82rem;color:var(--muted);line-height:1.5}
+details.ex{min-width:0}
+details.ex summary{cursor:pointer;color:var(--accent);font-size:.9rem;font-weight:700;width:max-content}
+.ex-body{display:flex;gap:10px;align-items:flex-start;margin-top:8px;background:var(--sunk);border-radius:14px;padding:10px 12px}
+.ex-body p{margin:0;min-width:0}
+.ex-body mark{background:var(--sun);color:#3b2a1e;padding:0 4px;border-radius:6px}
+.ex-body .icon-btn{width:34px;height:34px}
+.ex-text{display:flex;flex-direction:column;gap:2px;min-width:0}
+.ex-text .tr{color:var(--muted);font-size:.9rem}
+
+/* quiz setup */
+.types{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.type{font:inherit;text-align:left;color:var(--ink);background:var(--surface);border:2px solid var(--line);border-radius:18px;padding:14px;cursor:pointer;display:flex;flex-direction:column;gap:6px;box-shadow:0 3px 0 var(--line);transition:transform .12s}
+.type:hover:not(:disabled){transform:translateY(-2px)}
+.type[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft);box-shadow:0 3px 0 var(--accent)}
+.type:disabled{opacity:.45;cursor:not-allowed}
+.type-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.type-name{font-family:var(--round);font-size:1.08rem}
+.pts{font-size:.8rem;font-weight:700;color:var(--gold);background:var(--gold-soft);padding:2px 9px;border-radius:999px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.dots{display:flex;gap:3px}
+.dots i{width:14px;height:6px;border-radius:3px;background:var(--line)}
+.dots i.on{background:var(--accent)}
+.type .small{color:var(--muted)}
+
+/* quiz run */
+.q-meta{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;font-variant-numeric:tabular-nums}
+.chip{font-size:.8rem;font-weight:700;padding:3px 10px;border-radius:999px;background:var(--accent-soft);color:var(--accent)}
+.bar{height:12px;border-radius:6px;background:var(--sunk);overflow:hidden}
+.bar span{display:block;height:100%;background:var(--accent);border-radius:6px;transition:width .4s cubic-bezier(.3,1.5,.6,1);
+  background-image:linear-gradient(90deg,rgba(255,255,255,.35) 0 50%,transparent 50%);background-size:16px 100%}
+.prompt{display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;padding:10px 0}
+.prompt .big{font-family:"Baloo 2",var(--body);font-size:clamp(2rem,8vw,2.8rem);font-weight:800;line-height:1.1;word-break:break-word;color:var(--accent)}
+.prompt .zh{font-family:var(--round);font-size:1.7rem}
+.listen-big{width:82px;height:82px;box-shadow:0 4px 0 color-mix(in srgb,var(--accent) 35%,transparent)}
+.listen-big svg{width:34px;height:34px}
+.options{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.opt{font:inherit;font-family:"Baloo 2",var(--body);font-size:1.2rem;font-weight:700;padding:12px;border-radius:16px;border:2px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;word-break:break-word;box-shadow:0 3px 0 var(--line)}
+.opt:hover:not(:disabled){border-color:var(--accent)}
+.opt.right{border-color:var(--ok);background:var(--ok-soft);box-shadow:0 3px 0 var(--ok);animation:pop .4s}
+.opt.wrong{border-color:var(--bad);background:var(--bad-soft);box-shadow:0 3px 0 var(--bad);animation:shake .35s}
+.opt:disabled{cursor:default}
+.spell{display:flex;gap:10px}
+.spell input{flex:1;font-size:1.25rem;letter-spacing:.05em;text-align:center}
+.slots{font-family:ui-monospace,Menlo,monospace;letter-spacing:.3em;color:var(--muted);font-size:1.1rem}
+.tray{min-height:58px;border:2px dashed var(--line);border-radius:16px;padding:8px;display:flex;flex-wrap:wrap;gap:8px;align-items:flex-start}
+.tray.bank{border-style:solid;background:var(--sunk)}
+.tok{font:inherit;font-weight:500;padding:5px 12px;border-radius:10px;border:2px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;box-shadow:0 2px 0 var(--line)}
+.tok:hover:not(:disabled){border-color:var(--accent)}
+.tr-prompt{color:var(--muted);font-size:.9rem;max-width:46ch}
+.feedback{border-radius:16px;padding:12px 14px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;animation:pop .35s}
+.feedback.ok{background:var(--ok-soft);color:var(--ok)}
+.feedback.no{background:var(--bad-soft);color:var(--bad)}
+.feedback strong{font-family:var(--round);font-weight:400;font-size:1.1rem}
+.feedback .ans{color:var(--ink);font-weight:500}
+.mic.listening{animation:micPulse 1s ease-in-out infinite}
+@keyframes micPulse{50%{box-shadow:0 0 0 8px color-mix(in srgb,var(--accent) 30%,transparent)}}
+.status{text-align:center;color:var(--muted);min-height:1.6em}
+@keyframes pop{0%{transform:scale(.92)}60%{transform:scale(1.04)}100%{transform:scale(1)}}
+@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+
+/* results */
+.score-big{font-family:"Baloo 2",var(--body);font-size:3.4rem;font-weight:800;color:var(--accent);line-height:1;font-variant-numeric:tabular-nums}
+.stat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
+.stat{background:var(--sunk);border-radius:14px;padding:10px 12px;font-variant-numeric:tabular-nums}
+.stat b{display:block;font-size:1.25rem}
+.review{display:flex;flex-direction:column;gap:6px}
+.review-item{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.review-panel{border-color:var(--sun);background:linear-gradient(var(--gold-soft),var(--surface) 80px)}
+.send{border-top:2px dashed var(--line);padding-top:16px;display:flex;flex-direction:column;gap:12px}
+.send textarea{min-height:170px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.confetti{position:fixed;inset:0;pointer-events:none;z-index:20}
+
+/* sets */
+.set-item{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:12px 0;border-top:2px dashed var(--line)}
+.set-item:first-of-type{border-top:0}
+.set-item .current{font-size:.8rem;color:var(--ok);font-weight:700}
+.format{background:var(--sunk);border-radius:12px;padding:10px 12px;font-family:ui-monospace,Menlo,monospace;font-size:.85rem;overflow-x:auto;white-space:pre;margin:0}
+label.field{display:flex;flex-direction:column;gap:6px;font-weight:700}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:14px;font-size:.9rem;max-width:calc(100% - 32px);z-index:30}
+
+@media (max-width:440px){.options{grid-template-columns:1fr}.panel{padding:16px}h1{font-size:1.6rem}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* header: me chip */
+.me{position:relative;display:flex;align-items:center;gap:10px}
+.pat-link{position:relative;background:#fff;color:#3b2a1e;text-decoration:none;font-weight:700;font-size:.9rem;padding:6px 14px;border-radius:999px;box-shadow:0 3px 0 rgba(168,101,10,.3)}
+.pat-link:hover{transform:translateY(-1px)}
+.me:empty{display:none}
+.me-btn{font:inherit;display:flex;align-items:center;gap:10px;background:#fff;border:0;border-radius:999px;padding:4px 14px 4px 4px;cursor:pointer;color:#3b2a1e;box-shadow:0 3px 0 rgba(168,101,10,.3);text-align:left}
+.me-btn .av{width:42px;height:42px}
+.me-info{display:flex;flex-direction:column;line-height:1.25}
+.me-info b{font-weight:700;font-size:.92rem}
+.me-info span{font-size:.8rem;color:#8a5a1a;font-variant-numeric:tabular-nums;display:flex;gap:10px}
+.me-btn.bump{animation:bump .5s}
+.av{display:block;border-radius:50%;flex:none}
+.av svg{display:block;width:100%;height:100%}
+
+/* login */
+.login{gap:18px}
+.login-hero{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center}
+.login-hero .av{width:120px;height:120px;box-shadow:0 5px 0 var(--line)}
+.pick-row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.pick{font:inherit;cursor:pointer;background:var(--surface);border:3px solid var(--line);border-radius:50%;padding:3px;width:72px;height:72px}
+.pick .av{width:100%;height:100%}
+.pick[aria-pressed="true"]{border-color:var(--accent);transform:scale(1.08)}
+.form-grid{display:grid;grid-template-columns:1fr 1fr 2fr;gap:10px}
+.form-grid>*{min-width:0}.form-grid input{width:100%}
+[hidden]{display:none!important}
+@media (max-width:480px){.form-grid{grid-template-columns:1fr 1fr}.form-grid .wide{grid-column:span 2}}
+.today{text-align:center;color:var(--muted);font-variant-numeric:tabular-nums}
+.who-list{display:flex;flex-wrap:wrap;gap:8px}
+.who{font:inherit;cursor:pointer;display:flex;align-items:center;gap:8px;padding:4px 14px 4px 4px;border-radius:999px;border:2px solid var(--line);background:var(--surface);color:var(--ink)}
+.who .av{width:34px;height:34px}
+.who:hover{border-color:var(--accent)}
+.err{color:var(--bad);font-weight:700;min-height:1.4em;margin:0}
+
+/* style tab */
+.profile{display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:center}
+.profile .av{width:132px;height:132px;box-shadow:0 5px 0 var(--line)}
+@media (max-width:440px){.profile{grid-template-columns:1fr;justify-items:center;text-align:center}}
+.p-name{font-family:var(--round);font-size:1.45rem}
+.p-stats{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+@media (max-width:440px){.p-stats{justify-content:center}}
+.pill{display:inline-flex;align-items:center;gap:5px;font-weight:700;font-size:.85rem;padding:3px 11px;border-radius:999px;background:var(--sunk);font-variant-numeric:tabular-nums}
+.pill.gold{background:var(--gold-soft);color:var(--gold)}
+.pill svg{width:16px;height:16px}
+.slots-tabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px}
+.slot-tab{font:inherit;flex:none;padding:6px 14px;border-radius:999px;border:2px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;font-weight:700}
+.slot-tab[aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.items{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:10px}
+.item{font:inherit;color:var(--ink);background:var(--surface);border:2px solid var(--line);border-radius:18px;padding:10px 8px 10px;display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer;box-shadow:0 3px 0 var(--line);position:relative;text-align:center}
+.item .av{width:76px;height:76px}
+.item .nm{font-weight:700;font-size:.92rem;line-height:1.25}
+.item .st{font-size:.76rem;color:var(--muted);font-weight:700}
+.item.wearing{border-color:var(--accent);background:var(--accent-soft);box-shadow:0 3px 0 var(--accent)}
+.item.wearing .st{color:var(--accent)}
+.item.buy .st{color:var(--gold)}
+.item.locked{cursor:default}
+.item.locked .av{filter:grayscale(1) brightness(.85);opacity:.55}
+.item.confirm{border-color:var(--sun);background:var(--gold-soft)}
+.rar{position:absolute;top:6px;left:6px;font-family:"Baloo 2",var(--body);font-weight:800;font-size:.66rem;line-height:1;padding:3px 6px;border-radius:6px;color:#fff}
+.rar.N{background:#8fa3b8}.rar.R{background:#3b9ad9}.rar.SR{background:#9a5cf0}.rar.SSR{background:linear-gradient(90deg,#f0712c,#e2477f,#9a5cf0)}.rar.UR{background:repeating-linear-gradient(135deg,#b5262c 0 5px,#1f1a1a 5px 7px,#b5262c 7px 12px);box-shadow:0 0 0 1.5px #f2c14e}
+
+/* draw tab */
+.tickets-hero{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.tickets-hero .big-ticket{width:64px;height:64px;color:var(--accent)}
+.tickets-hero b{font-family:"Baloo 2",var(--body);font-size:2.2rem;line-height:1;color:var(--accent)}
+.machines{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
+.machine{display:flex;flex-direction:column;gap:8px;align-items:stretch;background:var(--surface);border:2px solid var(--line);border-radius:20px;padding:12px;box-shadow:0 3px 0 var(--line)}
+.machine .mini{height:150px;display:grid;place-items:center;border-radius:14px;background:var(--sunk);overflow:hidden}
+.machine h3{text-align:center}
+.machine p{margin:0;text-align:center;font-size:.85rem;color:var(--muted)}
+.odds{font-size:.8rem;color:var(--muted);text-align:center}
+
+/* stage overlay */
+.stage-wrap{position:fixed;inset:0;z-index:40;display:grid;place-items:center;background:rgba(40,26,16,.62);
+  padding:max(16px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) max(16px,env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+.stage{width:min(360px,100%);background:var(--surface);border-radius:26px;padding:20px;display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center;box-shadow:0 8px 0 rgba(0,0,0,.18);animation:pop .3s}
+.stage .scene{width:260px;height:260px;max-width:100%;position:relative}
+.reveal .av{width:150px;height:150px;animation:pop .5s}
+.reveal .rar{position:static;font-size:.9rem;padding:4px 10px}
+.reveal h2{font-size:1.5rem}
+.glow{position:relative}
+.glow::before{content:"";position:absolute;inset:-26px;border-radius:50%;background:conic-gradient(from 0deg,var(--sun),transparent 20%,var(--sun) 40%,transparent 60%,var(--sun) 80%,transparent);opacity:.55;animation:spin 6s linear infinite;z-index:-1}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* claw machine */
+.claw-m{position:absolute;inset:0;display:flex;flex-direction:column}
+.claw-glass{position:relative;flex:1;border:6px solid var(--g12);border-bottom:0;border-radius:20px 20px 0 0;background:linear-gradient(#e9f7ff,#cdeeff);overflow:hidden}
+.claw-rail{position:absolute;top:10px;left:8px;right:8px;height:6px;border-radius:3px;background:#9aa8b8}
+.claw{position:absolute;top:12px;left:24px;width:44px;display:flex;flex-direction:column;align-items:center}
+.claw .cable{width:3px;height:26px;background:#6b7787}
+.claw .head{width:26px;height:12px;border-radius:6px 6px 3px 3px;background:#6b7787}
+.claw .fingers{position:relative;width:40px;height:22px}
+.claw .fingers i{position:absolute;top:0;width:5px;height:22px;background:#6b7787;border-radius:3px}
+.claw .fingers i:first-child{left:6px;transform-origin:top;transform:rotate(22deg)}
+.claw .fingers i:last-child{right:6px;transform-origin:top;transform:rotate(-22deg)}
+.claw .caught{position:absolute;top:58px;width:34px;height:34px;border-radius:50%;opacity:0}
+.plushes{position:absolute;left:0;right:0;bottom:0;height:70px}
+.plushes i{position:absolute;bottom:0;width:38px;height:38px;border-radius:50%;box-shadow:inset -5px -6px 0 rgba(0,0,0,.12)}
+.claw-base{height:54px;background:var(--g12);border-radius:0 0 16px 16px;display:flex;align-items:center;justify-content:space-between;padding:0 18px}
+.chute{width:52px;height:30px;border-radius:8px;background:rgba(0,0,0,.25)}
+.claw-btn{width:30px;height:30px;border-radius:50%;background:var(--sun);box-shadow:0 4px 0 #b88a10}
+.run .claw{animation:clawRun 3s ease-in-out forwards}
+.run .claw .fingers i:first-child{animation:gripL 3s forwards}
+.run .claw .fingers i:last-child{animation:gripR 3s forwards}
+.run .claw .caught{animation:caught 3s forwards}
+@keyframes clawRun{0%{transform:translate(0,0)}22%{transform:translate(118px,0)}42%{transform:translate(118px,118px)}55%{transform:translate(118px,118px)}75%{transform:translate(118px,0)}92%,100%{transform:translate(0,0)}}
+@keyframes gripL{0%,46%{transform:rotate(22deg)}52%,100%{transform:rotate(-6deg)}}
+@keyframes gripR{0%,46%{transform:rotate(-22deg)}52%,100%{transform:rotate(6deg)}}
+@keyframes caught{0%,50%{opacity:0}52%,92%{opacity:1;transform:translateY(0)}100%{opacity:0;transform:translateY(90px)}}
+
+/* capsule machine */
+.gacha-m{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center}
+.dome{position:relative;width:190px;height:150px;border-radius:95px 95px 18px 18px;background:radial-gradient(circle at 35% 30%,#ffffffcc,#d8f1ff 55%);border:6px solid var(--g9);overflow:hidden}
+.dome i{position:absolute;width:40px;height:40px;border-radius:50%;background:linear-gradient(var(--c) 50%,#fff 50%);box-shadow:inset 0 0 0 2px rgba(0,0,0,.08)}
+.gbody{width:210px;height:96px;background:var(--g9);border-radius:12px 12px 22px 22px;position:relative}
+.knob{position:absolute;left:30px;top:22px;width:46px;height:46px;border-radius:50%;background:#fff;border:5px solid var(--sun)}
+.knob::after{content:"";position:absolute;left:50%;top:6px;bottom:6px;width:8px;margin-left:-4px;border-radius:4px;background:var(--sun)}
+.gslot{position:absolute;right:30px;top:28px;width:58px;height:40px;border-radius:10px;background:rgba(0,0,0,.28)}
+.cap-out{position:absolute;right:52px;top:186px;width:44px;height:44px;opacity:0}
+.cap-out i{position:absolute;left:0;width:44px;height:22px}
+.cap-out i:first-child{top:0;border-radius:22px 22px 0 0;background:var(--c)}
+.cap-out i:last-child{bottom:0;border-radius:0 0 22px 22px;background:#fff;box-shadow:inset 0 -3px 0 rgba(0,0,0,.08)}
+.run .knob{animation:knob 1.3s ease-in-out forwards}
+.run .dome i{animation:jiggle .35s 3 alternate}
+.run .cap-out{animation:capDrop 1.1s 1.3s cubic-bezier(.3,1.6,.5,1) forwards}
+.run .cap-out i:first-child{animation:capTop .6s 2.6s forwards}
+.run .cap-out i:last-child{animation:capBot .6s 2.6s forwards}
+@keyframes knob{to{transform:rotate(720deg)}}
+@keyframes jiggle{to{transform:translate(3px,-4px) rotate(8deg)}}
+@keyframes capDrop{0%{opacity:1;transform:translate(0,-30px) scale(.6)}100%{opacity:1;transform:translate(-60px,20px) scale(1.3)}}
+@keyframes capTop{to{transform:translate(-10px,-30px) rotate(-30deg)}}
+@keyframes capBot{to{transform:translate(8px,10px) rotate(12deg)}}
+
+/* treasure chest */
+.chest-m{position:absolute;inset:0;display:grid;place-items:center}
+.rays{position:absolute;width:240px;height:240px;border-radius:50%;background:repeating-conic-gradient(var(--sun) 0 12deg,transparent 12deg 30deg);opacity:0}
+.chest{position:relative;width:170px;height:130px;margin-top:40px}
+.chest .box{position:absolute;bottom:0;left:0;right:0;height:84px;background:#b8743a;border-radius:6px 6px 14px 14px;border:5px solid #7a4a20}
+.chest .box::before{content:"";position:absolute;left:-5px;right:-5px;top:22px;height:12px;background:var(--sun)}
+.chest .lock{position:absolute;left:50%;top:12px;width:28px;height:34px;margin-left:-14px;background:var(--sun);border-radius:6px;border:4px solid #b88a10;z-index:1}
+.chest .lid{position:absolute;bottom:80px;left:0;right:0;height:52px;background:#c98446;border:5px solid #7a4a20;border-radius:60px 60px 6px 6px;transform-origin:10% 100%}
+.chest .lid::after{content:"";position:absolute;left:-5px;right:-5px;bottom:8px;height:10px;background:var(--sun)}
+.run .chest{animation:chestShake 1.4s ease-in-out}
+.run .chest .lid{animation:lidOpen .6s 1.5s cubic-bezier(.3,1.6,.5,1) forwards}
+.run .rays{animation:rays 1.2s 1.6s forwards}
+@keyframes chestShake{0%,100%{transform:rotate(0)}10%,30%,50%,70%{transform:rotate(-5deg)}20%,40%,60%,80%{transform:rotate(5deg)}}
+@keyframes lidOpen{to{transform:rotate(-38deg) translate(-6px,-14px)}}
+@keyframes rays{0%{opacity:0;transform:scale(.4) rotate(0)}100%{opacity:.75;transform:scale(1.1) rotate(60deg)}}
+
+/* art + book + tappable words */
+.av canvas{display:block;width:100%;height:100%;image-rendering:pixelated;border-radius:50%}
+.av.ghost svg,.av.ghost canvas{filter:grayscale(1) brightness(.45) contrast(.7);opacity:.3}
+.art-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:10px}
+@media (max-width:440px){.art-row{justify-content:center}}
+.art-btn{font:inherit;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;background:var(--surface);border:2px solid var(--line);border-radius:14px;padding:5px 6px 3px;color:var(--ink);font-size:.78rem;font-weight:700}
+.art-btn .av{width:40px;height:40px}
+.art-btn[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft);color:var(--accent)}
+.view-tabs{display:flex;gap:4px;background:var(--sunk);padding:4px;border-radius:14px}
+.view-tab{flex:1;font:inherit;font-family:var(--round);font-size:1.05rem;border:0;background:none;color:var(--muted);padding:8px;border-radius:10px;cursor:pointer}
+.view-tab[aria-selected="true"]{background:var(--surface);color:var(--accent);box-shadow:0 2px 0 var(--line)}
+.book-wrap{display:flex;flex-direction:column;gap:16px}
+.book-top{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.book-count{font-family:"Baloo 2",var(--body);font-weight:800;font-size:2.2rem;color:var(--accent);line-height:1}
+.ms-row{display:flex;gap:8px;overflow-x:auto;padding:6px 6px 8px}
+.ms{font:inherit;flex:none;display:flex;flex-direction:column;align-items:center;gap:0;padding:6px 12px;border-radius:14px;border:2px dashed var(--line);background:var(--surface);color:var(--muted);line-height:1.3}
+.ms b{font-size:.85rem}.ms span{font-size:.75rem}
+.ms.ready{border:2px solid var(--sun);background:var(--gold-soft);color:var(--gold);cursor:pointer;box-shadow:0 3px 0 var(--sun);animation:msGlow 1.4s ease-in-out infinite}
+@keyframes msGlow{50%{box-shadow:0 3px 0 var(--sun),0 0 0 5px color-mix(in srgb,var(--sun) 45%,transparent)}}
+.ms.done{border-style:solid;color:var(--ok);background:var(--ok-soft)}
+.ms:disabled{cursor:default}
+.book-sec{display:flex;flex-direction:column;gap:10px}
+.item.book{cursor:default;padding:8px 4px}
+.book-sec .items{grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px}
+.item.book .av{width:58px;height:58px}
+.item.book .nm{font-size:.85rem}.item.book .st{font-size:.7rem;line-height:1.3}
+.item.book.missing .nm{color:var(--muted)}
+.tap-sent{line-height:1.9}
+.wtok{font:inherit;background:none;border:0;padding:0 1px;margin:0;border-radius:5px;color:inherit;cursor:pointer;border-bottom:1.5px dotted var(--line)}
+.wtok:hover,.wtok:focus-visible{background:var(--accent-soft);color:var(--accent);outline:none}
+.wtok.hit{background:var(--sun);color:#3b2a1e;padding:0 4px;border-bottom:0}
+@media (prefers-reduced-motion:reduce){.ms.ready{animation:none}}
+
+/* cloud + plaza */
+.cloud-box{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:10px;background:var(--sunk);border-radius:14px;padding:8px 12px;text-align:left}
+.cloud-box.setup{flex-direction:column;align-items:stretch;gap:8px;background:var(--gold-soft);border:2px solid var(--sun)}
+.cloud-box .err{min-height:0}
+.cloud-dot{width:10px;height:10px;border-radius:50%;background:var(--ok);flex:none}
+.cloud-dot.syncing{background:var(--sun)}.cloud-dot.net,.cloud-dot.locked{background:var(--muted)}.cloud-dot.pin{background:var(--bad)}
+.plaza-scene{border-radius:20px;overflow:hidden;border:2px solid var(--line);background:#a9dd8f}
+.plaza-scene .sky{position:relative;height:88px;background:linear-gradient(#9fd8ff,#d6f0ff)}
+.plaza-scene .sun{position:absolute;right:22px;top:14px;width:40px;height:40px;border-radius:50%;background:#ffd86b;box-shadow:0 0 0 8px rgba(255,216,107,.35)}
+.plaza-scene .cloud{position:absolute;height:18px;border-radius:10px;background:#fff;opacity:.9}
+.plaza-scene .cloud::before{content:"";position:absolute;left:12px;top:-10px;width:26px;height:24px;border-radius:50%;background:#fff}
+.plaza-scene .c1{left:8%;top:22px;width:62px;animation:drift 18s linear infinite alternate}
+.plaza-scene .c2{left:44%;top:40px;width:48px;animation:drift 24s linear infinite alternate-reverse}
+@keyframes drift{to{transform:translateX(40px)}}
+.plaza-scene .tree{position:absolute;bottom:-6px;width:34px;height:34px;border-radius:50%;background:#5dbb63;box-shadow:12px 6px 0 -2px #4fa856}
+.plaza-scene .tree::after{content:"";position:absolute;left:14px;top:30px;width:7px;height:12px;background:#9a6a3a}
+.plaza-scene .t1{left:4%}.plaza-scene .t2{left:30%;transform:scale(.8)}.plaza-scene .t3{right:20%;transform:scale(.9)}
+.plaza-scene .ground{display:grid;grid-template-columns:repeat(auto-fill,minmax(74px,1fr));gap:18px 6px;padding:22px 10px 20px;
+  background:radial-gradient(circle at 1px 1px,rgba(255,255,255,.35) 1.5px,transparent 0) 0 0/18px 18px,linear-gradient(#a9dd8f,#93d07a)}
+.dweller{font:inherit;position:relative;border:0;background:none;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;padding:0;color:#3b2a1e;
+  transform:translateY(var(--dy));animation:bob 2.4s ease-in-out var(--dl) infinite}
+.dweller .av{width:58px;height:58px;box-shadow:0 6px 0 -2px rgba(0,0,0,.15)}
+.dweller .tag{font-size:.72rem;font-weight:700;background:rgba(255,255,255,.88);padding:1px 7px;border-radius:999px;max-width:74px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dweller.me .av{box-shadow:0 0 0 3px #fff,0 0 0 6px var(--accent)}
+.dweller.picked .tag{background:var(--accent);color:var(--on-accent)}
+.dweller .you{position:absolute;top:-12px;z-index:1;background:var(--accent);color:var(--on-accent);font-size:.7rem;font-weight:800;padding:0 7px;border-radius:999px}
+.dweller:focus-visible{outline:3px solid var(--accent);outline-offset:4px;border-radius:12px}
+@keyframes bob{50%{transform:translateY(calc(var(--dy) - 4px))}}
+.pick-card{display:flex;flex-direction:column;gap:10px;background:var(--accent-soft);border-radius:16px;padding:12px 14px}
+.pick-info{display:flex;align-items:center;gap:12px}
+.pick-info .av{width:56px;height:56px}
+.picker{display:flex;flex-direction:column;gap:10px;align-items:flex-start;background:var(--surface);border-radius:14px;padding:12px;width:100%}
+.phrases{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px;width:100%}
+.phrase{display:flex;align-items:center;gap:6px;min-width:0}
+.phrase .icon-btn{width:34px;height:34px}
+.ph-send{font:inherit;flex:1;min-width:0;text-align:left;display:flex;flex-direction:column;gap:0;padding:7px 12px;border-radius:12px;border:2px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;box-shadow:0 2px 0 var(--line)}
+.ph-send:hover{border-color:var(--accent)}
+.ph-send b{font-family:"Baloo 2",var(--body);font-size:1rem;line-height:1.3}
+.ph-send span{font-size:.8rem;color:var(--muted)}
+.moves{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;width:100%}
+.move{font:inherit;display:flex;flex-direction:column;align-items:center;gap:0;padding:8px 4px;border-radius:14px;border:2px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;box-shadow:0 3px 0 var(--line)}
+.move:hover:not(:disabled){border-color:var(--accent);transform:translateY(-2px)}
+.mv-e{font-size:1.9rem;line-height:1.2}
+.move b{font-family:"Baloo 2",var(--body)}.move span:last-child{font-size:.78rem;color:var(--muted)}
+.small-moves .mv-e{font-size:1.5rem}
+.bubble{position:absolute;bottom:calc(100% + 2px);left:50%;transform:translateX(-50%);z-index:2;background:#fff;color:#3b2a1e;border:2px solid #3b2a1e;border-radius:12px;padding:2px 8px;font-family:"Baloo 2",var(--body);font-weight:700;font-size:.74rem;line-height:1.25;width:max-content;max-width:120px;white-space:normal;cursor:pointer;animation:pop .35s}
+.bubble::after{content:"";position:absolute;left:50%;top:100%;margin-left:-5px;border:5px solid transparent;border-top-color:#3b2a1e}
+.bubble small{font-weight:500;color:#8a6d58}
+.plaza-scene .ground{row-gap:44px!important;padding:44px 20px 20px!important}
+.msgs{display:flex;flex-direction:column;gap:8px}
+.msg{border-radius:14px;padding:10px 12px;background:var(--sunk);display:flex;flex-direction:column;gap:6px}
+.msg.in{background:var(--accent-soft)}
+.msg.hot{background:var(--gold-soft);border:2px solid var(--sun)}
+.msg.win{background:var(--ok-soft)}.msg.lose{background:var(--bad-soft)}
+.m-line{display:flex;justify-content:space-between;gap:8px;font-size:.85rem;font-weight:700}
+.ago{color:var(--muted);font-weight:500;font-size:.78rem;white-space:nowrap}
+.m-say{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.m-say .icon-btn{width:32px;height:32px}
+.m-say b{font-family:"Baloo 2",var(--body);font-size:1.05rem}
+.m-replies{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.chip-btn{font:inherit;font-family:"Baloo 2",var(--body);font-weight:700;font-size:.85rem;padding:3px 12px;border-radius:999px;border:2px solid var(--accent);background:var(--surface);color:var(--accent);cursor:pointer}
+.chip-btn:hover:not(:disabled){background:var(--accent);color:var(--on-accent)}
+.m-rps{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-family:"Baloo 2",var(--body);font-size:1.05rem}
+.m-rps b{margin-left:auto;font-family:var(--round);font-weight:400}
+.boards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.board ol{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-direction:column;gap:6px;counter-reset:r}
+.board li{display:flex;align-items:center;gap:8px;counter-increment:r;background:var(--sunk);border-radius:12px;padding:4px 10px 4px 6px}
+.board li::before{content:counter(r);font-family:"Baloo 2",var(--body);font-weight:800;color:var(--accent);width:1.2em;text-align:center}
+.board li.me{background:var(--accent-soft)}
+.board li .av{width:30px;height:30px}
+.board .bn{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:.9rem}
+.board b{font-variant-numeric:tabular-nums;font-size:.9rem}
+@media (max-width:440px){nav button{font-size:.86rem;padding:8px 0}}
+@media (prefers-reduced-motion:reduce){.dweller,.plaza-scene .cloud{animation:none}}
+
+/* atayal + seasons */
+.glow.ur::before{background:conic-gradient(from 0deg,#b5262c,transparent 20%,#f2c14e 40%,transparent 60%,#b5262c 80%,transparent)}
+.culture-note{margin:0;max-width:30ch;font-size:.88rem;color:var(--ink);background:var(--gold-soft);border-radius:12px;padding:8px 12px;text-align:left}
+details.culture{width:100%;text-align:left}
+details.culture summary{cursor:pointer;font-size:.72rem;font-weight:700;color:#b5262c;text-align:center}
+details.culture p{margin:4px 0 0;font-size:.72rem;line-height:1.5;color:var(--ink)}
+.item.book.atayal{border-color:#e7b4a8}
+.season{border-color:var(--sun);background:linear-gradient(var(--gold-soft),var(--surface) 90px)}
+.season.off{background:var(--surface);border-color:var(--line)}
+.season-in{display:flex;flex-direction:column;gap:10px}
+.season-items{display:flex;gap:10px;overflow-x:auto;padding-bottom:4px}
+.s-item{flex:none;width:92px;display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center;font-weight:700;font-size:.85rem}
+.s-item .av{width:64px;height:64px}
+.s-item small{font-weight:500;color:var(--muted);font-size:.7rem}
+.s-item.got .av{box-shadow:0 0 0 3px var(--ok)}
+
+.achieve{display:flex;gap:14px;align-items:center;flex-wrap:wrap;border-radius:18px;padding:14px;color:#fff;
+  background:repeating-linear-gradient(135deg,#b5262c 0 14px,#9e1f25 14px 16px);box-shadow:inset 0 0 0 3px #f2c14e}
+.achieve-avs{display:flex;gap:6px}.achieve .av{width:64px;height:64px;box-shadow:0 0 0 3px #fff}
+.achieve>div:last-child{flex:1;min-width:200px;display:flex;flex-direction:column;gap:6px;align-items:flex-start}
+.achieve strong{font-family:var(--round);font-weight:400;font-size:1.15rem}
+.achieve p{margin:0;font-size:.88rem;opacity:.95}
+
+/* learning modes */
+.learn-tabs .view-tab{font-size:.98rem;padding:8px 4px}
+@media (max-width:440px){.learn-tabs .view-tab{font-size:.86rem}}
+.chip-btn.on{background:var(--accent);color:var(--on-accent)}
+.fc-card{position:relative;min-height:260px;border-radius:22px;border:2px solid var(--line);background:var(--surface);box-shadow:0 6px 0 var(--line);
+  display:flex;align-items:center;justify-content:center;padding:44px 20px 36px;cursor:pointer;text-align:center;
+  background-image:repeating-linear-gradient(transparent 0 31px,color-mix(in srgb,var(--accent) 12%,transparent) 31px 32px)}
+.fc-card:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.fc-card.flipped{border-color:var(--accent);animation:flipIn .35s ease}
+@keyframes flipIn{0%{transform:rotateY(90deg)}100%{transform:rotateY(0)}}
+.fc-face{display:flex;flex-direction:column;align-items:center;gap:10px;min-width:0}
+.fc-word{font-family:"Baloo 2",var(--body);font-weight:800;font-size:clamp(2.2rem,9vw,3rem);line-height:1.1;color:var(--accent);word-break:break-word}
+.fc-zh{font-family:var(--round);font-size:1.7rem}
+.fc-ex{display:flex;flex-direction:column;gap:2px;background:var(--sunk);border-radius:14px;padding:8px 12px;max-width:34rem;text-align:left}
+.fc-ex .tap-sent{margin:0}
+.fc-spk{position:absolute;top:10px;right:10px}
+.fc-left{position:absolute;top:16px;left:16px}
+.fc-acts{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.big-choice{flex-direction:column;gap:0!important;padding:12px!important}
+.big-choice b{font-family:var(--round);font-weight:400;font-size:1.2rem}
+.big-choice span{font-size:.8rem;font-weight:500;opacity:.8}
+.big-choice.again{border-color:var(--bad);color:var(--bad);box-shadow:0 3px 0 var(--bad)}
+.big-choice.know{border-color:var(--ok);background:var(--ok);color:#fff;box-shadow:0 3px 0 color-mix(in srgb,var(--ok) 60%,#000)}
+.match-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+@media (max-width:520px){.match-grid{grid-template-columns:repeat(3,1fr)}}
+.tile{font:inherit;min-height:74px;padding:8px;border-radius:16px;border:2px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;box-shadow:0 3px 0 var(--line);word-break:break-word;line-height:1.3;transition:transform .12s,opacity .3s}
+.tile.en{font-family:"Baloo 2",var(--body);font-weight:700;font-size:1.05rem}
+.tile.zh{font-family:var(--round);font-size:1rem;background:var(--sunk)}
+.tile:hover:not(:disabled){transform:translateY(-2px);border-color:var(--accent)}
+.tile.sel{border-color:var(--accent);background:var(--accent-soft);box-shadow:0 3px 0 var(--accent)}
+.tile.bad{border-color:var(--bad);background:var(--bad-soft);animation:shake .35s}
+.tile.done{opacity:.25;border-color:var(--ok);background:var(--ok-soft);cursor:default;box-shadow:none}
+.ap-card{min-height:240px;border-radius:22px;background:var(--accent-soft);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:24px 18px;text-align:center}
+.ap-word{font-family:"Baloo 2",var(--body);font-weight:800;font-size:clamp(2.4rem,10vw,3.4rem);line-height:1.05;color:var(--accent);word-break:break-word}
+.ap-zh{font-family:var(--round);font-size:1.6rem;transition:opacity .3s}
+.ap-ex{display:flex;flex-direction:column;gap:2px;max-width:34rem;transition:opacity .3s}
+.ap-ex .tap-sent{margin:0}
+.ap .hide{opacity:0}
+.ap-ctrl{display:grid;grid-template-columns:1fr 1.4fr 1fr;gap:10px}
+.ap-main{font-size:1.15rem!important}
+.ap-ctrl .btn{white-space:nowrap;padding:10px 6px}
+.ap-opt{display:inline-flex;align-items:center;gap:6px;font-size:.9rem;font-weight:700;cursor:pointer}
+.ap-opt input{width:18px;height:18px;accent-color:var(--accent)}
+
+/* tasks + teacher */
+.tasks{border-color:var(--accent)}
+.task-list{display:flex;flex-direction:column;gap:10px}
+.task{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;background:var(--sunk);border-radius:16px;padding:12px 14px}
+.task.done{background:var(--ok-soft)}.task.late{background:var(--bad-soft)}
+.task-info{display:flex;flex-direction:column;gap:3px;min-width:0;flex:1}
+.task-info strong{font-family:var(--round);font-weight:400;font-size:1.1rem}
+.task-check{width:36px;height:36px;border-radius:50%;background:var(--ok);color:#fff;display:grid;place-items:center;font-weight:800}
+.task-result{display:flex;align-items:center;gap:10px;flex-wrap:wrap;border-radius:16px;padding:12px 14px;border:2px solid}
+.task-result.ok{background:var(--ok-soft);border-color:var(--ok);color:var(--ok)}
+.task-result.no{background:var(--gold-soft);border-color:var(--sun);color:var(--gold)}
+.task-result strong{font-family:var(--round);font-weight:400;font-size:1.1rem;flex:1;min-width:180px}
+.link-btn{font:inherit;background:none;border:0;color:var(--muted);text-decoration:underline;cursor:pointer;align-self:center;font-size:.85rem}
+.teacher{display:flex;flex-direction:column;gap:16px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+.tile-stat{background:var(--sunk);border-radius:16px;padding:12px 14px;display:flex;flex-direction:column;gap:2px;font-variant-numeric:tabular-nums}
+.tile-stat b{font-family:"Baloo 2",var(--body);font-size:1.8rem;line-height:1.1;color:var(--accent)}
+.tile-stat.warn b{color:var(--bad)}
+.table-wrap{overflow-x:auto;border:2px solid var(--line);border-radius:14px}
+.ttable{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:.9rem}
+.ttable th{background:var(--sunk);text-align:left;padding:8px 10px;white-space:nowrap;font-size:.8rem;color:var(--muted)}
+.ttable td{padding:8px 10px;border-top:1px solid var(--line);white-space:nowrap}
+.ttable tr.idle td{background:color-mix(in srgb,var(--bad-soft) 55%,transparent)}
+.ttable td.low{color:var(--bad);font-weight:700}
+.ttable td.tc{text-align:center;color:var(--ok);font-weight:800}
+.tag-bad{font-size:.75rem;font-weight:700;color:var(--bad);background:var(--bad-soft);padding:2px 8px;border-radius:999px}
+.wrong-list{margin:0;padding-left:1.4em;display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:6px 16px}
+.wrong-list li{display:flex;align-items:center;gap:8px}
+.wrong-list .icon-btn{width:30px;height:30px}
+.tform{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px}
+.tform .wide{grid-column:1/-1}
+.tform select,.tform input{width:100%}
+.task.admin{align-items:flex-start}
+.not-done{background:var(--surface);border-radius:10px;padding:6px 10px;margin-top:4px;white-space:normal}
+
+/* reward + send */
+.reward{display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:var(--gold-soft);border:2px solid var(--sun);border-radius:18px;padding:12px 14px}
+.reward svg{width:42px;height:42px;color:var(--gold);flex:none}
+.reward div{flex:1;min-width:160px;display:flex;flex-direction:column}
+.reward strong{font-family:var(--round);font-weight:400;font-size:1.15rem;color:var(--gold)}
+.send{border:2px solid var(--accent);background:var(--accent-soft);border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:12px}
+.send-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.send-head .av{width:44px;height:44px}
+.send-txt{display:flex;flex-direction:column;flex:1;min-width:140px}
+.send-txt strong{font-family:var(--round);font-weight:400;font-size:1.15rem}
+.send-main{display:flex;flex-direction:column;gap:6px;align-items:stretch}
+.big-submit{font-size:1.15rem!important;padding:13px 18px!important}
+.more summary{cursor:pointer;color:var(--muted);font-size:.9rem;font-weight:700}
+.more[open]{display:flex;flex-direction:column;gap:10px}
+.more textarea{min-height:150px;margin-top:8px}
+.hist{display:flex;flex-direction:column}
+.hist-row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:10px 0;border-top:2px dashed var(--line)}
+.hist-row:first-child{border-top:0}
+.hist-info{display:flex;flex-direction:column;min-width:0}
+.note{background:var(--sunk);border-radius:14px;padding:10px 14px;font-size:.88rem;color:var(--muted);margin:0}
+nav button{white-space:nowrap}
+@media (max-width:440px){nav button{font-size:.92rem;padding:8px 2px}}
+</style>
+<style>
+.grades.g3{grid-template-columns:repeat(3,1fr)}
+.back-link{position:relative;display:inline-flex;align-items:center;gap:6px;background:#fff;color:#3b2a1e;text-decoration:none;font-weight:700;font-size:.9rem;
+  padding:6px 14px;border-radius:999px;box-shadow:0 3px 0 rgba(168,101,10,.3)}
+.back-link:hover{transform:translateY(-1px)}
+.me-plain{position:relative;display:flex;flex-direction:column;align-items:flex-end;gap:2px;font-size:.85rem}
+.me-plain b{font-size:.95rem}
+.me-plain .nums{display:flex;gap:8px;font-family:"Baloo 2",var(--body);font-weight:800;font-variant-numeric:tabular-nums}
+.me-plain .nums span{background:#fff;color:#a8650a;border-radius:999px;padding:1px 10px}
+.pat-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
+.pat-card{font:inherit;text-align:left;cursor:pointer;border:2px solid var(--line);background:var(--surface);color:var(--ink);border-radius:18px;padding:12px 14px;
+  display:flex;flex-direction:column;gap:6px;box-shadow:0 4px 0 var(--line);transition:transform .15s}
+.pat-card:hover{transform:translateY(-2px);border-color:var(--accent)}
+.pat-card .num{font-family:"Baloo 2",var(--body);font-weight:800;color:var(--accent);font-size:.85rem}
+.pat-card h3{font-size:1rem;line-height:1.35}
+.pat-card .fx{font-family:"Baloo 2",var(--body);font-size:.9rem;color:var(--muted);line-height:1.35}
+.pat-card .best{align-self:flex-start;font-size:.75rem;font-weight:700;padding:1px 9px;border-radius:999px;background:var(--sunk);color:var(--muted)}
+.pat-card .best.good{background:var(--ok-soft);color:var(--ok)}
+.formula{font-family:"Baloo 2",var(--body);font-weight:700;font-size:1.25rem;background:var(--accent-soft);color:var(--ink);border-left:6px solid var(--accent);
+  border-radius:12px;padding:10px 14px;line-height:1.4}
+.explain{margin:0;padding-left:1.2em;display:flex;flex-direction:column;gap:4px}
+.ex-row{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-top:1px dashed var(--line)}
+.ex-row:first-child{border-top:0}
+.ex-row .en{font-family:"Baloo 2",var(--body);font-weight:700;font-size:1.08rem;line-height:1.35}
+.ex-row .zh{color:var(--muted);font-size:.9rem}
+.icon-btn{flex:none;width:36px;height:36px;border-radius:50%;border:2px solid var(--line);background:var(--surface);color:var(--accent);display:grid;place-items:center;cursor:pointer;padding:0}
+.icon-btn svg{width:18px;height:18px}
+.icon-btn:hover{border-color:var(--accent)}
+.sent{font-family:"Baloo 2",var(--body);font-weight:700;font-size:1.3rem;line-height:1.5;text-align:center;text-wrap:balance}
+.sent .blank{display:inline-block;min-width:3.5em;border-bottom:3px solid var(--accent);color:var(--accent)}
+.q-inst{text-align:center;color:var(--muted);font-size:.95rem}
+.q-zh{text-align:center;font-family:var(--round);font-size:1.25rem}
+.opts1{display:grid;grid-template-columns:1fr;gap:10px}
+.opts1 .opt{font-size:1.1rem}
+.rw-input{font:inherit;font-family:"Baloo 2",var(--body);font-size:1.15rem;width:100%;min-height:3.2em;padding:10px 12px;border-radius:14px;border:2px solid var(--line);resize:vertical;color:var(--ink);background:var(--surface)}
+.rw-input:focus{outline:none;border-color:var(--accent)}
+.err-line{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+.err-line .tok{font-family:"Baloo 2",var(--body);font-weight:700;font-size:1.1rem}
+.err-line .tok.hit{border-color:var(--ok);background:var(--ok-soft);box-shadow:0 2px 0 var(--ok)}
+.err-line .tok.miss{border-color:var(--bad);background:var(--bad-soft);box-shadow:0 2px 0 var(--bad);animation:shake .35s}
+.err-line .tok.span{border-color:var(--ok);background:var(--ok-soft)}
+.err-line .tok:disabled{cursor:default}
+.fb-detail{display:flex;flex-direction:column;gap:4px;width:100%;color:var(--ink)}
+.fb-detail .en{font-family:"Baloo 2",var(--body);font-weight:700;font-size:1.05rem}
+.type-chips{display:flex;flex-wrap:wrap;gap:8px}
+.wrong-list{display:flex;flex-direction:column;gap:8px;margin:0;padding:0;list-style:none}
+.wrong-list li{background:var(--sunk);border-radius:12px;padding:8px 12px;display:flex;flex-direction:column;gap:2px}
+.wrong-list .en{font-family:"Baloo 2",var(--body);font-weight:700}
+input,select,textarea{font:inherit}
+</style>
+
+<div class="app">
+  <header>
+    <div class="brand">
+      <span class="logo" aria-hidden="true">Ss</span>
+      <div class="brand-text"><h1>句型練習站</h1><span>看懂句型、填空改寫，把句子說對寫對</span></div>
+    </div>
+    <div class="row" style="position:relative;gap:10px;flex-wrap:wrap;justify-content:flex-end">
+      <div class="me-plain" id="me"></div>
+      <a class="back-link" id="backLink" href="./">← 單字練習站</a>
+    </div>
+  </header>
+  <div class="grades g3" id="gradeBar" role="tablist" aria-label="選擇年級"></div>
+  <main id="view"></main>
+</div>
+<div class="toast" id="toast" hidden></div>
+
+<script>
+const PATS=[{"id":"7-01","g":7,"t":"be 動詞 am / is / are","f":"I am… / He is… / They are…","d":["主詞是 I 用 am；he、she、it 和單數名詞用 is；you、we、they 和複數名詞用 are。","口訣：I 用 am，you 用 are，is 跟著 he、she、it。"],"ex":[["I am a junior high school student.","我是國中生。"],["My sister is a nurse.","我姊姊是護理師。"],["Tom and Amy are good friends.","Tom 和 Amy 是好朋友。"]],"q":[{"k":"F","s":"My brother ___ twelve years old.","o":["is","are","am"],"why":"my brother 是單數，用 is。"},{"k":"F","s":"You and I ___ in the same class.","o":["are","is","am"],"why":"You and I 是複數，用 are。"},{"k":"F","s":"I ___ very hungry now.","o":["am","is","are"],"why":"主詞 I 用 am。"},{"k":"F","s":"The books on the desk ___ mine.","o":["are","is","am"],"why":"books 是複數，用 are。"},{"k":"R","i":"改成否定句","s":"She is a teacher.","a":["She is not a teacher."]},{"k":"R","i":"改成疑問句","s":"They are in the library.","a":["Are they in the library?"]},{"k":"R","i":"改成疑問句","s":"Your father is busy today.","a":["Is your father busy today?"]},{"k":"O","zh":"我的貓很可愛。","s":"My cat is very cute."},{"k":"O","zh":"他們是我的同學。","s":"They are my classmates."},{"k":"O","zh":"你是新同學嗎？","s":"Are you a new student?"},{"k":"E","s":"He are my best friend.","bad":"are","o":["is","am","be"],"why":"主詞 he 是第三人稱單數，用 is。"},{"k":"E","s":"My parents is at home now.","bad":"is","o":["are","am","be"],"why":"parents 是複數，用 are。"},{"k":"E","s":"I is from Hualien.","bad":"is","o":["am","are","be"],"why":"主詞 I 用 am。"}]},{"id":"7-02","g":7,"t":"人稱代名詞與所有格","f":"I / me / my / mine","d":["主格放在動詞前面當主詞（I, he, she…）；受格放在動詞或介系詞後面（me, him, her…）。","所有格後面一定接名詞（my book）；所有格代名詞自己就能代替「誰的東西」（mine, his, hers）。"],"ex":[["This is my bag, and that bag is yours.","這是我的包包，那個包包是你的。"],["I like her, and she likes me too.","我喜歡她，她也喜歡我。"],["Their house is bigger than ours.","他們的房子比我們的大。"]],"q":[{"k":"F","s":"This is Amy. ___ is my cousin.","o":["She","Her","Hers"],"why":"放在句首當主詞，用主格 She。"},{"k":"F","s":"Please give ___ the book.","o":["me","I","my"],"why":"動詞 give 後面用受格 me。"},{"k":"F","s":"Is this ___ pen?","o":["your","you","yours"],"why":"後面接名詞 pen，用所有格 your。"},{"k":"F","s":"That bike is not mine. It's ___.","o":["his","him","he"],"why":"後面沒有名詞，用所有格代名詞 his。"},{"k":"R","i":"把畫線的部分改成代名詞（Tom and I）","s":"Tom and I are good friends.","a":["We are good friends."]},{"k":"R","i":"用所有格代名詞改寫（my eraser）","s":"This is my eraser.","a":["This eraser is mine."]},{"k":"R","i":"把畫線的部分改成代名詞（the dog）","s":"I love the dog.","a":["I love it."]},{"k":"O","zh":"那是他們的教室。","s":"That is their classroom."},{"k":"O","zh":"她每天都幫助我。","s":"She helps me every day."},{"k":"O","zh":"這本書是我的。","s":"This book is mine."},{"k":"E","s":"Him is my brother.","bad":"Him","o":["He","His","Himself"],"why":"放在句首當主詞，要用主格 He。"},{"k":"E","s":"Please help I with my homework.","bad":"I","o":["me","my","mine"],"why":"動詞 help 後面用受格 me。"},{"k":"E","s":"This is her's pencil case.","bad":"her's","o":["her","hers","she"],"why":"所有格 her 後面直接接名詞，沒有 her's。"}]},{"id":"7-03","g":7,"t":"指示代名詞 this / that / these / those","f":"This is… / Those are…","d":["this（這個）、that（那個）指單數；these（這些）、those（那些）指複數。","近的用 this / these，遠的用 that / those。後面的 be 動詞和名詞要配合單複數。"],"ex":[["This is my new phone.","這是我的新手機。"],["Those are my grandparents.","那些是我的祖父母。"],["Are these your shoes?","這些是你的鞋子嗎？"]],"q":[{"k":"F","s":"___ are my friends over there.","o":["Those","That","This"],"why":"在遠處而且是複數 friends，用 Those。"},{"k":"F","s":"Look at ___ birds in the tree.","o":["those","that","this"],"why":"birds 是複數，在樹上（遠處），用 those。"},{"k":"F","s":"___ is my seat. Please don't sit here.","o":["This","These","Those"],"why":"seat 是單數，就在這裡，用 This。"},{"k":"F","s":"These apples ___ very sweet.","o":["are","is","am"],"why":"These apples 是複數，用 are。"},{"k":"R","i":"改成複數句","s":"This is a book.","a":["These are books."]},{"k":"R","i":"改成複數句","s":"That is my cousin.","a":["Those are my cousins."]},{"k":"R","i":"改成疑問句","s":"These are your socks.","a":["Are these your socks?"]},{"k":"O","zh":"那些是誰的狗？","s":"Whose dogs are those?"},{"k":"O","zh":"這是你的雨傘嗎？","s":"Is this your umbrella?"},{"k":"O","zh":"這些花很漂亮。","s":"These flowers are beautiful."},{"k":"E","s":"These is my pencils.","bad":"is","o":["are","am","be"],"why":"these 是複數，用 are。"},{"k":"E","s":"That are my teacher.","bad":"are","o":["is","am","be"],"why":"that 是單數，用 is。"},{"k":"E","s":"Look at this shoes!","bad":"this","o":["these","that","it"],"why":"shoes 是複數，用 these。"}]},{"id":"7-04","g":7,"t":"現在簡單式（一般動詞）","f":"He plays… / They play…","d":["描述習慣、事實或經常做的事，常搭配 every day、on Sundays 等時間。","主詞是第三人稱單數（he, she, it, Tom）時，動詞要加 -s / -es；其他主詞用原形動詞。"],"ex":[["I get up at six every morning.","我每天早上六點起床。"],["My mother cooks dinner for us.","我媽媽為我們煮晚餐。"],["Amy watches TV after school.","Amy 放學後看電視。"]],"q":[{"k":"F","s":"My dad ___ to work by bus.","o":["goes","go","going"],"why":"主詞 my dad 是第三人稱單數，go 要加 -es。"},{"k":"F","s":"We ___ English on Mondays.","o":["have","has","having"],"why":"主詞 we 用原形 have。"},{"k":"F","s":"The cat ___ on the sofa every afternoon.","o":["sleeps","sleep","sleeping"],"why":"the cat 是第三人稱單數，加 -s。"},{"k":"F","s":"My brother ___ his homework after dinner.","o":["does","do","doing"],"why":"第三人稱單數，do 變成 does。"},{"k":"R","i":"把主詞改成 She","s":"I like music.","a":["She likes music."]},{"k":"R","i":"把主詞改成 My sister","s":"We study in the library.","a":["My sister studies in the library."]},{"k":"R","i":"把主詞改成 Tom","s":"They watch movies on Fridays.","a":["Tom watches movies on Fridays."]},{"k":"O","zh":"他每天早上喝牛奶。","s":"He drinks milk every morning."},{"k":"O","zh":"我們星期六去游泳。","s":"We go swimming on Saturdays."},{"k":"O","zh":"她很會說英文。","s":"She speaks English very well."},{"k":"E","s":"She go to school by bike.","bad":"go","o":["goes","going","went"],"why":"主詞 she 是第三人稱單數，動詞加 -es。"},{"k":"E","s":"My friends likes basketball.","bad":"likes","o":["like","liking","to like"],"why":"friends 是複數，用原形 like。"},{"k":"E","s":"He study English every night.","bad":"study","o":["studies","studying","studys"],"why":"第三人稱單數，study 改成 studies。"}]},{"id":"7-05","g":7,"t":"現在簡單式的否定與疑問（do / does）","f":"I don't… / Does he…?","d":["否定：主詞 + don't / doesn't + 原形動詞。疑問：Do / Does + 主詞 + 原形動詞？","主詞是第三人稱單數用 does / doesn't，而且後面的動詞要回到原形（不加 -s）。"],"ex":[["I don't like carrots.","我不喜歡紅蘿蔔。"],["Does your brother play basketball?","你哥哥打籃球嗎？"],["She doesn't eat meat.","她不吃肉。"]],"q":[{"k":"F","s":"___ your sister like cats?","o":["Does","Do","Is"],"why":"主詞 your sister 是單數，用 Does。"},{"k":"F","s":"We ___ have class on Sundays.","o":["don't","doesn't","aren't"],"why":"主詞 we 用 don't。"},{"k":"F","s":"He doesn't ___ coffee.","o":["drink","drinks","drinking"],"why":"doesn't 後面接原形動詞 drink。"},{"k":"F","s":"___ you know the answer?","o":["Do","Does","Are"],"why":"主詞 you 用 Do。"},{"k":"R","i":"改成否定句","s":"He likes apples.","a":["He doesn't like apples."]},{"k":"R","i":"改成疑問句","s":"They live in Taipei.","a":["Do they live in Taipei?"]},{"k":"R","i":"改成疑問句","s":"Amy plays the piano.","a":["Does Amy play the piano?"]},{"k":"O","zh":"我爸爸不抽菸。","s":"My father doesn't smoke."},{"k":"O","zh":"你每天走路上學嗎？","s":"Do you walk to school every day?"},{"k":"O","zh":"她不喜歡下雨天。","s":"She doesn't like rainy days."},{"k":"E","s":"Does she likes music?","bad":"likes","o":["like","liking","liked"],"why":"Does 後面的動詞用原形 like。"},{"k":"E","s":"He don't have a bike.","bad":"don't","o":["doesn't","isn't","didn't"],"why":"主詞 he 是第三人稱單數，用 doesn't。"},{"k":"E","s":"Do your mother cook every day?","bad":"Do","o":["Does","Is","Are"],"why":"主詞 your mother 是單數，用 Does。"}]},{"id":"7-06","g":7,"t":"Wh- 疑問詞","f":"What / Who / Where / When / How…?","d":["what 問「什麼」、who 問「誰」、where 問「哪裡」、when 問「什麼時候」、how 問「如何、怎麼樣」、why 問「為什麼」。","疑問詞放句首，後面接 be 動詞或 do / does + 主詞。"],"ex":[["What is your name?","你叫什麼名字？"],["Where do you live?","你住在哪裡？"],["How do you go to school?","你怎麼去上學？"]],"q":[{"k":"F","s":"___ is your birthday? It's in May.","o":["When","Where","Who"],"why":"回答是時間，用 When。"},{"k":"F","s":"___ is that girl? She is my sister.","o":["Who","What","Where"],"why":"回答是人，用 Who。"},{"k":"F","s":"___ do you like English? Because it's fun.","o":["Why","What","How"],"why":"回答用 Because，問原因用 Why。"},{"k":"F","s":"___ is the bookstore? It's next to the bank.","o":["Where","When","What"],"why":"回答是地點，用 Where。"},{"k":"R","i":"針對畫線部分發問（by bus）","s":"She goes to school by bus.","a":["How does she go to school?"]},{"k":"R","i":"針對畫線部分發問（in Hualien）","s":"They live in Hualien.","a":["Where do they live?"]},{"k":"R","i":"針對畫線部分發問（at seven）","s":"We have dinner at seven.","a":["When do you have dinner?","What time do you have dinner?"]},{"k":"O","zh":"你最喜歡的顏色是什麼？","s":"What is your favorite color?"},{"k":"O","zh":"誰是你的英文老師？","s":"Who is your English teacher?"},{"k":"O","zh":"你為什麼遲到？","s":"Why are you late?"},{"k":"E","s":"Where you live?","bad":"you","o":["do you","are you","does you"],"why":"一般動詞的問句要加 do：Where do you live?"},{"k":"E","s":"What does he likes?","bad":"likes","o":["like","liking","to like"],"why":"does 後面接原形動詞 like。"},{"k":"E","s":"Who are that man?","bad":"are","o":["is","am","do"],"why":"that man 是單數，用 is。"}]},{"id":"7-07","g":7,"t":"There is / There are","f":"There is a… / There are some…","d":["表示「某處有某物」。單數或不可數名詞用 There is；複數名詞用 There are。","否定：There isn't / There aren't；疑問：Is there…? / Are there…?"],"ex":[["There is a cat under the table.","桌子底下有一隻貓。"],["There are thirty students in my class.","我們班有三十個學生。"],["Is there any milk in the fridge?","冰箱裡有牛奶嗎？"]],"q":[{"k":"F","s":"There ___ two banks on this street.","o":["are","is","am"],"why":"two banks 是複數，用 are。"},{"k":"F","s":"There ___ some water in the bottle.","o":["is","are","be"],"why":"water 是不可數名詞，用 is。"},{"k":"F","s":"___ there a park near your house?","o":["Is","Are","Do"],"why":"a park 是單數，用 Is。"},{"k":"F","s":"There ___ any students in the classroom now.","o":["aren't","isn't","don't"],"why":"students 是複數，否定用 aren't。"},{"k":"R","i":"改成否定句","s":"There is a dog in the yard.","a":["There isn't a dog in the yard.","There is not a dog in the yard."]},{"k":"R","i":"改成疑問句","s":"There are some apples on the table.","a":["Are there any apples on the table?"]},{"k":"R","i":"改成複數句（three）","s":"There is a bird in the tree.","a":["There are three birds in the tree."]},{"k":"O","zh":"我家附近有一家便利商店。","s":"There is a convenience store near my house."},{"k":"O","zh":"盒子裡有很多鉛筆。","s":"There are many pencils in the box."},{"k":"O","zh":"你的房間裡有電腦嗎？","s":"Is there a computer in your room?"},{"k":"E","s":"There are a book on the desk.","bad":"are","o":["is","am","be"],"why":"a book 是單數，用 is。"},{"k":"E","s":"There is five people in my family.","bad":"is","o":["are","am","be"],"why":"five people 是複數，用 are。"},{"k":"E","s":"There have many trees in the park.","bad":"have","o":["are","is","has"],"why":"表示「某處有」要用 There are，不用 have。"}]},{"id":"7-08","g":7,"t":"現在進行式","f":"be 動詞 + V-ing","d":["表示「現在正在做」的動作，常搭配 now、look、listen。","結構：主詞 + am / is / are + V-ing。字尾 e 去 e 加 ing（make → making）；短母音要重複字尾（run → running）。"],"ex":[["I am doing my homework now.","我現在正在寫功課。"],["Look! The baby is sleeping.","你看！寶寶正在睡覺。"],["Are they playing basketball?","他們正在打籃球嗎？"]],"q":[{"k":"F","s":"Listen! Someone ___ at the door.","o":["is knocking","knocks","knock"],"why":"Listen! 表示正在發生，用現在進行式 is knocking。"},{"k":"F","s":"My parents ___ dinner in the kitchen now.","o":["are cooking","is cooking","cook"],"why":"now 表示正在做，主詞複數用 are cooking。"},{"k":"F","s":"Tom is ___ in the pool.","o":["swimming","swiming","swim"],"why":"swim 要重複 m 再加 ing。"},{"k":"F","s":"What ___ you doing?","o":["are","do","is"],"why":"現在進行式的疑問句：What are you doing?"},{"k":"R","i":"改成現在進行式（now）","s":"She reads a book.","a":["She is reading a book now."]},{"k":"R","i":"改成否定句","s":"They are watching TV.","a":["They aren't watching TV.","They are not watching TV."]},{"k":"R","i":"改成疑問句","s":"He is writing a letter.","a":["Is he writing a letter?"]},{"k":"O","zh":"我妹妹正在畫畫。","s":"My sister is drawing a picture."},{"k":"O","zh":"你們現在在做什麼？","s":"What are you doing now?"},{"k":"O","zh":"外面正在下雨。","s":"It is raining outside."},{"k":"E","s":"Look! The boy is run fast.","bad":"run","o":["running","runs","ran"],"why":"進行式要用 V-ing：running。"},{"k":"E","s":"She cooking dinner now.","bad":"cooking","o":["is cooking","cooks","cook"],"why":"進行式需要 be 動詞：is cooking。"},{"k":"E","s":"We are makeing a cake.","bad":"makeing","o":["making","make","makes"],"why":"make 去 e 再加 ing：making。"}]},{"id":"7-09","g":7,"t":"祈使句","f":"Please… / Don't… / Let's…","d":["直接用原形動詞開頭，表示命令、請求或建議。加 Please 比較有禮貌。","否定用 Don't + 原形動詞；邀請大家一起做用 Let's + 原形動詞。"],"ex":[["Please open the window.","請打開窗戶。"],["Don't run in the hallway.","不要在走廊奔跑。"],["Let's go to the movies tonight.","我們今晚去看電影吧。"]],"q":[{"k":"F","s":"___ quiet, please. The baby is sleeping.","o":["Be","Is","Are"],"why":"祈使句用原形，be 動詞的原形是 Be。"},{"k":"F","s":"___ be late for school.","o":["Don't","Not","Doesn't"],"why":"否定祈使句用 Don't。"},{"k":"F","s":"Let's ___ a song together.","o":["sing","singing","to sing"],"why":"Let's 後面接原形動詞。"},{"k":"F","s":"Please ___ your books to page ten.","o":["open","opens","opening"],"why":"祈使句用原形動詞 open。"},{"k":"R","i":"改成否定祈使句","s":"Talk in class.","a":["Don't talk in class."]},{"k":"R","i":"改成 Let's 開頭的句子","s":"We can play basketball.","a":["Let's play basketball."]},{"k":"R","i":"加上 Please 改成有禮貌的請求","s":"Close the door.","a":["Please close the door.","Close the door, please."]},{"k":"O","zh":"請坐下。","s":"Please sit down."},{"k":"O","zh":"不要在這裡游泳。","s":"Don't swim here."},{"k":"O","zh":"我們一起吃午餐吧。","s":"Let's have lunch together."},{"k":"E","s":"Don't to touch the dog.","bad":"to touch","o":["touch","touching","touches"],"why":"Don't 後面接原形動詞 touch。"},{"k":"E","s":"Let's goes home.","bad":"goes","o":["go","going","to go"],"why":"Let's 後面接原形動詞 go。"},{"k":"E","s":"Please is careful.","bad":"is","o":["be","are","am"],"why":"祈使句用原形 be：Please be careful."}]},{"id":"7-10","g":7,"t":"助動詞 can","f":"can + 原形動詞","d":["can 表示「能夠、會」，也可以用來請求許可（Can I…?）。","不管主詞是誰，can 後面都接原形動詞。否定是 can't（cannot）。"],"ex":[["My brother can swim very fast.","我哥哥游泳游得很快。"],["I can't speak Japanese.","我不會說日文。"],["Can I use your pen?","我可以用你的筆嗎？"]],"q":[{"k":"F","s":"She can ___ the piano well.","o":["play","plays","playing"],"why":"can 後面接原形動詞 play。"},{"k":"F","s":"___ you help me, please?","o":["Can","Do","Are"],"why":"請求幫忙用 Can you…?"},{"k":"F","s":"Penguins ___ fly.","o":["can't","don't can","not can"],"why":"can 的否定是 can't。"},{"k":"F","s":"Can he ___ Chinese?","o":["speak","speaks","speaking"],"why":"Can 問句的動詞用原形。"},{"k":"R","i":"改成否定句","s":"My cat can open the door.","a":["My cat can't open the door.","My cat cannot open the door."]},{"k":"R","i":"改成疑問句","s":"They can come to the party.","a":["Can they come to the party?"]},{"k":"R","i":"用 can 改寫（I know how to ride a bike）","s":"I know how to ride a bike.","a":["I can ride a bike."]},{"k":"O","zh":"我可以借你的字典嗎？","s":"Can I borrow your dictionary?"},{"k":"O","zh":"她會做蛋糕。","s":"She can make cakes."},{"k":"O","zh":"我今天不能出去玩。","s":"I can't go out to play today."},{"k":"E","s":"He can plays the guitar.","bad":"plays","o":["play","playing","to play"],"why":"can 後面接原形動詞 play。"},{"k":"E","s":"Do you can swim?","bad":"Do you can","o":["Can you","Are you can","Can do you"],"why":"can 本身就能放句首發問：Can you swim?"},{"k":"E","s":"She cans dance well.","bad":"cans","o":["can","could","is can"],"why":"can 不因主詞改變，不加 s。"}]},{"id":"7-11","g":7,"t":"頻率副詞","f":"always / usually / often / sometimes / never","d":["表示「多常」做一件事：always（總是）> usually（通常）> often（常常）> sometimes（有時）> never（從不）。","位置：放在一般動詞前面、be 動詞後面。"],"ex":[["I always brush my teeth before bed.","我睡前總是會刷牙。"],["He is often late for school.","他上學常常遲到。"],["We sometimes eat out on weekends.","我們週末有時候會外出吃飯。"]],"q":[{"k":"F","s":"She ___ drinks coffee. She doesn't like it.","o":["never","always","usually"],"why":"她不喜歡咖啡，所以是從不喝：never。"},{"k":"F","s":"I ___ walk to school. I take the bus every day.","o":["never","always","usually"],"why":"每天都搭公車，所以從不走路：never。"},{"k":"F","s":"___ do you go to the library? Twice a week.","o":["How often","How long","How many"],"why":"問「多常」用 How often。"},{"k":"F","s":"Tom ___ walks to school, but today he takes a bus.","o":["usually","never","not"],"why":"平常走路，今天例外，所以用 usually。"},{"k":"R","i":"把 always 放進句中正確位置","s":"I get up early.","a":["I always get up early."]},{"k":"R","i":"把 often 放進句中正確位置","s":"She is happy.","a":["She is often happy."]},{"k":"R","i":"針對畫線部分發問（three times a week）","s":"He plays tennis three times a week.","a":["How often does he play tennis?"]},{"k":"O","zh":"我們從不在教室吃東西。","s":"We never eat in the classroom."},{"k":"O","zh":"我媽媽通常七點做晚餐。","s":"My mother usually makes dinner at seven."},{"k":"O","zh":"你多常打掃房間？","s":"How often do you clean your room?"},{"k":"E","s":"She goes always to bed at ten.","bad":"goes always","o":["always goes","goes alway","always go"],"why":"頻率副詞放在一般動詞前面：always goes。"},{"k":"E","s":"He never is late.","bad":"never is","o":["is never","never are","is nevers"],"why":"頻率副詞放在 be 動詞後面：is never。"},{"k":"E","s":"I sometimes am tired after school.","bad":"sometimes am","o":["am sometimes","sometime am","am sometime"],"why":"頻率副詞放在 be 動詞後面：am sometimes。"}]},{"id":"7-12","g":7,"t":"How many / How much","f":"How many + 複數名詞 / How much + 不可數名詞","d":["How many 問「可數名詞」的數量，後面接複數名詞。How much 問「不可數名詞」的量，也可以問價錢。","例如：How many books…? / How much water…? / How much is this shirt?"],"ex":[["How many students are there in your class?","你們班有多少學生？"],["How much milk do you drink every day?","你每天喝多少牛奶？"],["How much is this T-shirt?","這件 T 恤多少錢？"]],"q":[{"k":"F","s":"How ___ apples do you want?","o":["many","much","long"],"why":"apples 是可數複數，用 How many。"},{"k":"F","s":"How ___ money do you have?","o":["much","many","old"],"why":"money 不可數，用 How much。"},{"k":"F","s":"How much ___ these shoes?","o":["are","is","do"],"why":"問價錢，shoes 是複數，用 are。"},{"k":"F","s":"How many ___ do you have?","o":["brothers","brother","brothers's"],"why":"How many 後面接複數名詞。"},{"k":"R","i":"針對數量發問（five）","s":"I have five pencils.","a":["How many pencils do you have?"]},{"k":"R","i":"針對價錢發問（200 dollars）","s":"The book is 200 dollars.","a":["How much is the book?"]},{"k":"R","i":"針對數量發問（a lot of）","s":"There is a lot of juice in the bottle.","a":["How much juice is there in the bottle?"]},{"k":"O","zh":"你家有幾個人？","s":"How many people are there in your family?"},{"k":"O","zh":"那支手機多少錢？","s":"How much is that phone?"},{"k":"O","zh":"你需要多少時間？","s":"How much time do you need?"},{"k":"E","s":"How much books do you read?","bad":"much","o":["many","more","lot"],"why":"books 是可數名詞，用 many。"},{"k":"E","s":"How many water do you drink?","bad":"many","o":["much","more","lots"],"why":"water 不可數，用 much。"},{"k":"E","s":"How many student are there?","bad":"student","o":["students","studentes","a student"],"why":"How many 後面接複數名詞。"}]},{"id":"8-01","g":8,"t":"be 動詞過去式 was / were","f":"I was… / They were…","d":["表示過去的狀態。I、he、she、it 和單數名詞用 was；you、we、they 和複數名詞用 were。","常搭配 yesterday、last week、two days ago 等過去時間。"],"ex":[["I was sick yesterday.","我昨天生病了。"],["They were at the beach last weekend.","他們上週末在海邊。"],["Was the movie interesting?","那部電影有趣嗎？"]],"q":[{"k":"F","s":"My grandfather ___ a farmer thirty years ago.","o":["was","were","is"],"why":"過去時間、單數主詞，用 was。"},{"k":"F","s":"We ___ very tired after the game yesterday.","o":["were","was","are"],"why":"過去時間、主詞 we，用 were。"},{"k":"F","s":"___ you at home last night?","o":["Were","Was","Did"],"why":"主詞 you 用 Were。"},{"k":"F","s":"The streets ___ wet this morning because it rained.","o":["were","was","are"],"why":"streets 是複數、過去時間，用 were。"},{"k":"R","i":"改成過去式（yesterday）","s":"She is busy today.","a":["She was busy yesterday."]},{"k":"R","i":"改成否定句","s":"They were in the classroom.","a":["They weren't in the classroom.","They were not in the classroom."]},{"k":"R","i":"改成疑問句","s":"The test was difficult.","a":["Was the test difficult?"]},{"k":"O","zh":"昨天天氣很冷。","s":"It was very cold yesterday."},{"k":"O","zh":"你上週去哪裡了？","s":"Where were you last week?"},{"k":"O","zh":"我的鉛筆不在書包裡。","s":"My pencils were not in my bag."},{"k":"E","s":"I were late for school yesterday.","bad":"were","o":["was","am","is"],"why":"主詞 I 的過去式用 was。"},{"k":"E","s":"My friends was happy last night.","bad":"was","o":["were","are","is"],"why":"friends 是複數，用 were。"},{"k":"E","s":"Is he at the park yesterday?","bad":"Is","o":["Was","Were","Did"],"why":"yesterday 是過去時間，用 Was。"}]},{"id":"8-02","g":8,"t":"過去簡單式（一般動詞）","f":"V-ed / 不規則動詞","d":["表示過去發生、已經結束的動作。規則動詞加 -ed（play → played, study → studied, stop → stopped）。","常見不規則動詞：go → went、eat → ate、see → saw、buy → bought、take → took、have → had。"],"ex":[["I visited my grandma last Sunday.","我上週日去看我奶奶。"],["We went to Taroko two years ago.","我們兩年前去了太魯閣。"],["She bought a new dress yesterday.","她昨天買了一件新洋裝。"]],"q":[{"k":"F","s":"My family ___ to Taitung last summer.","o":["went","go","goes"],"why":"last summer 是過去時間，go 的過去式是 went。"},{"k":"F","s":"He ___ his homework an hour ago.","o":["finished","finishes","finish"],"why":"an hour ago 用過去式 finished。"},{"k":"F","s":"They ___ the bus this morning.","o":["missed","miss","misses"],"why":"this morning（已過去）用過去式 missed。"},{"k":"F","s":"I ___ a bad dream last night.","o":["had","have","has"],"why":"have 的過去式是 had。"},{"k":"R","i":"改成過去式（yesterday）","s":"I eat noodles for lunch.","a":["I ate noodles for lunch yesterday."]},{"k":"R","i":"改成過去式（last night）","s":"She watches TV.","a":["She watched TV last night."]},{"k":"R","i":"改成過去式（last week）","s":"We take a trip.","a":["We took a trip last week."]},{"k":"O","zh":"我昨天看到一隻大狗。","s":"I saw a big dog yesterday."},{"k":"O","zh":"她上週末打掃了房間。","s":"She cleaned her room last weekend."},{"k":"O","zh":"他們三天前到達台北。","s":"They arrived in Taipei three days ago."},{"k":"E","s":"We goed to the zoo last Saturday.","bad":"goed","o":["went","go","gone"],"why":"go 是不規則動詞，過去式是 went。"},{"k":"E","s":"He study hard last night.","bad":"study","o":["studied","studies","studyed"],"why":"last night 要用過去式 studied。"},{"k":"E","s":"I buyed a cake for my mom.","bad":"buyed","o":["bought","buy","buys"],"why":"buy 的過去式是 bought。"}]},{"id":"8-03","g":8,"t":"過去式的否定與疑問（did）","f":"didn't + 原形 / Did…?","d":["否定：主詞 + didn't + 原形動詞。疑問：Did + 主詞 + 原形動詞？","用了 did 之後，後面的動詞要改回原形，不能再用過去式。"],"ex":[["I didn't watch TV last night.","我昨晚沒有看電視。"],["Did you finish your homework?","你寫完功課了嗎？"],["Where did you go yesterday?","你昨天去了哪裡？"]],"q":[{"k":"F","s":"She didn't ___ to the party.","o":["come","came","comes"],"why":"didn't 後面接原形 come。"},{"k":"F","s":"___ they play soccer after school yesterday?","o":["Did","Do","Were"],"why":"過去式一般動詞的問句用 Did。"},{"k":"F","s":"What did you ___ for breakfast?","o":["have","had","has"],"why":"did 後面接原形 have。"},{"k":"F","s":"I ___ see Tom at school today. He was sick.","o":["didn't","don't","wasn't"],"why":"過去的一般動詞否定用 didn't。"},{"k":"R","i":"改成否定句","s":"He went to the library.","a":["He didn't go to the library.","He did not go to the library."]},{"k":"R","i":"改成疑問句","s":"They visited the museum.","a":["Did they visit the museum?"]},{"k":"R","i":"針對畫線部分發問（at the store）","s":"She bought the bag at the store.","a":["Where did she buy the bag?"]},{"k":"O","zh":"你昨天有打電話給我嗎？","s":"Did you call me yesterday?"},{"k":"O","zh":"我們上週沒有上英文課。","s":"We didn't have English class last week."},{"k":"O","zh":"你上週末做了什麼？","s":"What did you do last weekend?"},{"k":"E","s":"Did you went to school yesterday?","bad":"went","o":["go","going","goes"],"why":"Did 後面接原形 go。"},{"k":"E","s":"She didn't ate breakfast.","bad":"ate","o":["eat","eats","eating"],"why":"didn't 後面接原形 eat。"},{"k":"E","s":"He don't come to class yesterday.","bad":"don't","o":["didn't","doesn't","wasn't"],"why":"yesterday 是過去時間，用 didn't。"}]},{"id":"8-04","g":8,"t":"未來式 will / be going to","f":"will + 原形 / be going to + 原形","d":["will + 原形動詞：表示未來會發生的事、臨時決定或預測。","be going to + 原形動詞：表示已經計畫好要做的事。常搭配 tomorrow、next week、soon。"],"ex":[["It will rain tomorrow.","明天會下雨。"],["I am going to visit my uncle next week.","我下週要去拜訪我叔叔。"],["Will you come to my birthday party?","你會來我的生日派對嗎？"]],"q":[{"k":"F","s":"I ___ call you tonight.","o":["will","am","did"],"why":"未來的事用 will + 原形。"},{"k":"F","s":"We are going to ___ a picnic this Sunday.","o":["have","has","had"],"why":"be going to 後面接原形 have。"},{"k":"F","s":"She ___ going to take the test next Monday.","o":["is","will","does"],"why":"be going to：主詞 she 用 is。"},{"k":"F","s":"___ they be here tomorrow?","o":["Will","Do","Are"],"why":"未來式疑問句：Will they be…?"},{"k":"R","i":"改成未來式（tomorrow，用 will）","s":"He plays basketball.","a":["He will play basketball tomorrow."]},{"k":"R","i":"改成否定句","s":"I will go shopping.","a":["I won't go shopping.","I will not go shopping."]},{"k":"R","i":"用 be going to 改寫","s":"They will move to Hualien.","a":["They are going to move to Hualien."]},{"k":"O","zh":"明天會是晴天。","s":"It will be sunny tomorrow."},{"k":"O","zh":"我這個暑假要去學游泳。","s":"I am going to learn to swim this summer."},{"k":"O","zh":"你下週六會去看電影嗎？","s":"Will you go to the movies next Saturday?"},{"k":"E","s":"She will goes to Japan next year.","bad":"goes","o":["go","going","went"],"why":"will 後面接原形 go。"},{"k":"E","s":"We going to have a test tomorrow.","bad":"going","o":["are going","will going","goes"],"why":"be going to 需要 be 動詞：We are going to…"},{"k":"E","s":"I will to buy a new bike.","bad":"to buy","o":["buy","buying","bought"],"why":"will 後面直接接原形動詞，不加 to。"}]},{"id":"8-05","g":8,"t":"比較級","f":"形容詞-er / more + 形容詞 + than","d":["比較兩者：A + be + 比較級 + than + B。","短形容詞加 -er（tall → taller、big → bigger、easy → easier）；長形容詞前加 more（more beautiful）。不規則：good → better、bad → worse。"],"ex":[["My brother is taller than me.","我哥哥比我高。"],["This book is more interesting than that one.","這本書比那本有趣。"],["Her English is better than mine.","她的英文比我的好。"]],"q":[{"k":"F","s":"An elephant is ___ than a dog.","o":["bigger","big","biggest"],"why":"比較兩者用比較級 bigger（重複 g）。"},{"k":"F","s":"Math is ___ difficult than English for me.","o":["more","most","much"],"why":"difficult 是長形容詞，用 more difficult。"},{"k":"F","s":"Today is ___ than yesterday.","o":["hotter","hot","more hot"],"why":"hot 的比較級是 hotter。"},{"k":"F","s":"My test score is ___ than last time.","o":["better","gooder","more good"],"why":"good 的比較級是 better。"},{"k":"R","i":"用比較級合併（Tom 170 cm；Ben 165 cm）","s":"Tom is tall. Ben is short.","a":["Tom is taller than Ben.","Ben is shorter than Tom."]},{"k":"R","i":"用比較級改寫（than this one）","s":"That box is heavy.","a":["That box is heavier than this one."]},{"k":"R","i":"改成相反意思（cheap）","s":"This shirt is more expensive than that one.","a":["This shirt is cheaper than that one."]},{"k":"O","zh":"夏天比冬天熱。","s":"Summer is hotter than winter."},{"k":"O","zh":"這部電影比那部更受歡迎。","s":"This movie is more popular than that one."},{"k":"O","zh":"搭火車比搭公車快。","s":"Taking the train is faster than taking the bus."},{"k":"E","s":"My bag is more heavy than yours.","bad":"more heavy","o":["heavier","heavyer","most heavy"],"why":"heavy 是短形容詞，比較級是 heavier。"},{"k":"E","s":"She is taller then her mother.","bad":"then","o":["than","that","to"],"why":"比較級後面用 than，不是 then。"},{"k":"E","s":"This question is easyer than that one.","bad":"easyer","o":["easier","more easy","easiest"],"why":"easy 去 y 加 ier：easier。"}]},{"id":"8-06","g":8,"t":"最高級","f":"the + 形容詞-est / the most + 形容詞","d":["三者以上比較，表示「最…」：the + 最高級 + in / of…。","短形容詞加 -est（tall → the tallest）；長形容詞前加 the most（the most important）。不規則：good → the best、bad → the worst。"],"ex":[["Taipei 101 is the tallest building in Taiwan.","台北101是台灣最高的建築。"],["This is the most beautiful beach I have ever seen.","這是我看過最美的海灘。"],["Amy is the best singer in our class.","Amy 是我們班最會唱歌的人。"]],"q":[{"k":"F","s":"Jade Mountain is the ___ mountain in Taiwan.","o":["highest","higher","high"],"why":"在台灣所有山中比較，用最高級 the highest。"},{"k":"F","s":"This is the ___ expensive watch in the store.","o":["most","more","much"],"why":"expensive 是長形容詞，用 the most。"},{"k":"F","s":"He is the ___ student of the three.","o":["youngest","younger","young"],"why":"三者比較用最高級 youngest。"},{"k":"F","s":"That was the ___ day of my life.","o":["worst","baddest","most bad"],"why":"bad 的最高級是 worst。"},{"k":"R","i":"用最高級改寫（in my family）","s":"My dad is taller than everyone in my family.","a":["My dad is the tallest in my family.","My dad is the tallest person in my family."]},{"k":"R","i":"用最高級改寫（of all the subjects）","s":"English is more interesting than the other subjects.","a":["English is the most interesting of all the subjects.","English is the most interesting subject."]},{"k":"R","i":"改成相反意思（the cheapest）","s":"This is the most expensive bag in the shop.","a":["This is the cheapest bag in the shop."]},{"k":"O","zh":"他是我們學校跑最快的學生。","s":"He is the fastest student in our school."},{"k":"O","zh":"這是今年最熱的一天。","s":"This is the hottest day of the year."},{"k":"O","zh":"健康是最重要的事。","s":"Health is the most important thing."},{"k":"E","s":"She is the most tall girl in the class.","bad":"most tall","o":["tallest","taller","more tall"],"why":"tall 是短形容詞，最高級是 tallest。"},{"k":"E","s":"This is the goodest pizza in town.","bad":"goodest","o":["best","better","most good"],"why":"good 的最高級是 best。"},{"k":"E","s":"He is fastest runner in our school.","bad":"fastest","o":["the fastest","faster","most fast"],"why":"最高級前面要加 the。"}]},{"id":"8-07","g":8,"t":"不定詞 to + 原形動詞","f":"want / need / plan / decide + to V","d":["want、need、hope、plan、decide、would like 等動詞後面接 to + 原形動詞。","to V 也可以表示「目的」：I go to the library to read books.（為了看書）"],"ex":[["I want to be a doctor in the future.","我將來想當醫生。"],["We decided to take a taxi.","我們決定搭計程車。"],["She went to the store to buy some milk.","她去商店買牛奶。"]],"q":[{"k":"F","s":"I need ___ my homework now.","o":["to finish","finishing","finished"],"why":"need 後面接 to + 原形。"},{"k":"F","s":"They hope ___ the game.","o":["to win","win","winning"],"why":"hope 後面接 to + 原形。"},{"k":"F","s":"He got up early ___ the first train.","o":["to catch","catch","catches"],"why":"表示目的「為了趕上」，用 to catch。"},{"k":"F","s":"Would you like ___ some tea?","o":["to have","have","having"],"why":"would like 後面接 to + 原形。"},{"k":"R","i":"用 to V 合併兩句","s":"I went to the bookstore. I wanted to buy a dictionary.","a":["I went to the bookstore to buy a dictionary."]},{"k":"R","i":"改成否定句","s":"She wants to go home.","a":["She doesn't want to go home.","She does not want to go home."]},{"k":"R","i":"用 decide to 改寫（過去式）","s":"We chose to stay at home.","a":["We decided to stay at home."]},{"k":"O","zh":"我計畫明年去學日文。","s":"I plan to learn Japanese next year."},{"k":"O","zh":"他需要多喝水。","s":"He needs to drink more water."},{"k":"O","zh":"我們去公園打籃球。","s":"We went to the park to play basketball."},{"k":"E","s":"I want go to the zoo.","bad":"go","o":["to go","going","went"],"why":"want 後面接 to + 原形：to go。"},{"k":"E","s":"She decided to buying a new phone.","bad":"buying","o":["buy","bought","buys"],"why":"to 後面接原形動詞 buy。"},{"k":"E","s":"He needs studying harder.","bad":"studying","o":["to study","study","studies"],"why":"need 後面接 to + 原形：to study。"}]},{"id":"8-08","g":8,"t":"動名詞 V-ing","f":"enjoy / finish / keep / like + V-ing","d":["enjoy、finish、keep、practice、mind、stop（停止做）後面接 V-ing。","動名詞也可以當主詞（Swimming is fun.），介系詞後面的動詞也要用 V-ing（good at singing）。"],"ex":[["I enjoy reading comic books.","我喜歡看漫畫。"],["Swimming is good for your health.","游泳對健康有益。"],["She is good at drawing.","她很擅長畫畫。"]],"q":[{"k":"F","s":"Have you finished ___ the report?","o":["writing","to write","write"],"why":"finish 後面接 V-ing。"},{"k":"F","s":"My dad stopped ___ last year.","o":["smoking","to smoke","smoke"],"why":"stop 停止做某事，接 V-ing。"},{"k":"F","s":"Thank you for ___ me.","o":["helping","help","to help"],"why":"介系詞 for 後面接 V-ing。"},{"k":"F","s":"___ English songs is a good way to learn English.","o":["Singing","Sing","Sings"],"why":"動名詞可以當主詞：Singing。"},{"k":"R","i":"用動名詞當主詞改寫","s":"It is fun to play basketball.","a":["Playing basketball is fun."]},{"k":"R","i":"用 enjoy 改寫","s":"I like to cook very much.","a":["I enjoy cooking.","I enjoy cooking very much."]},{"k":"R","i":"用 be good at 改寫","s":"He dances very well.","a":["He is good at dancing."]},{"k":"O","zh":"他一直說話。","s":"He keeps talking."},{"k":"O","zh":"你介意開窗嗎？","s":"Do you mind opening the window?"},{"k":"O","zh":"早起對我來說很難。","s":"Getting up early is hard for me."},{"k":"E","s":"I enjoy to listen to music.","bad":"to listen","o":["listening","listen","listened"],"why":"enjoy 後面接 V-ing：listening。"},{"k":"E","s":"She is good at sing.","bad":"sing","o":["singing","to sing","sings"],"why":"介系詞 at 後面接 V-ing：singing。"},{"k":"E","s":"Read books is my hobby.","bad":"Read","o":["Reading","To reads","Reads"],"why":"當主詞要用動名詞 Reading。"}]},{"id":"8-09","g":8,"t":"連接詞 because / so / when / if","f":"子句 + because… / If…, …","d":["because 說明原因（因為）；so 說明結果（所以）。英文中 because 和 so 不能同時用在一句。","when 表示「當…的時候」；if 表示「如果」。if 子句講未來時用現在式（If it rains tomorrow, …）。"],"ex":[["I stayed home because I was sick.","我待在家，因為我生病了。"],["It was raining, so we didn't go out.","在下雨，所以我們沒有出門。"],["If you are tired, you can take a rest.","如果你累了，可以休息一下。"]],"q":[{"k":"F","s":"I was late ___ I missed the bus.","o":["because","so","but"],"why":"說明遲到的原因，用 because。"},{"k":"F","s":"She was hungry, ___ she ate two sandwiches.","o":["so","because","if"],"why":"說明結果，用 so。"},{"k":"F","s":"___ I was a child, I lived in Hualien.","o":["When","If","So"],"why":"表示「當…的時候」用 When。"},{"k":"F","s":"If it ___ tomorrow, we will stay at home.","o":["rains","will rain","rained"],"why":"if 子句講未來用現在式 rains。"},{"k":"R","i":"用 because 合併","s":"I am happy. I got a good grade.","a":["I am happy because I got a good grade."]},{"k":"R","i":"用 so 合併","s":"It was very cold. We wore our jackets.","a":["It was very cold, so we wore our jackets."]},{"k":"R","i":"用 if 合併","s":"You study hard. You will pass the test.","a":["If you study hard, you will pass the test.","You will pass the test if you study hard."]},{"k":"O","zh":"因為下大雨，所以比賽取消了。","s":"The game was canceled because it rained heavily."},{"k":"O","zh":"當我到家時，我媽媽正在煮飯。","s":"When I got home, my mother was cooking."},{"k":"O","zh":"如果你有空，請打電話給我。","s":"If you are free, please call me."},{"k":"E","s":"Because it was late, so I went to bed.","bad":"so","o":["(刪除 so)","because","but"],"why":"英文中 because 和 so 不能同時用，要刪掉 so。"},{"k":"E","s":"If it will rain tomorrow, we won't go hiking.","bad":"will rain","o":["rains","rained","rain"],"why":"if 子句講未來用現在式 rains。"},{"k":"E","s":"I like him so he is kind.","bad":"so","o":["because","but","if"],"why":"「因為他很親切」說明原因，用 because。"}]},{"id":"8-10","g":8,"t":"過去進行式","f":"was / were + V-ing","d":["表示「過去某個時間點正在做」的動作：was / were + V-ing。","常和 when 或 while 一起用：I was sleeping when the phone rang.（較長的動作用進行式，突然發生的用過去式）"],"ex":[["I was taking a shower at nine last night.","我昨晚九點在洗澡。"],["What were you doing when I called you?","我打給你的時候你在做什麼？"],["They were playing soccer when it started to rain.","開始下雨時，他們正在踢足球。"]],"q":[{"k":"F","s":"At eight last night, I ___ my homework.","o":["was doing","did","am doing"],"why":"過去某個時間點正在做，用 was doing。"},{"k":"F","s":"We ___ dinner when the lights went out.","o":["were having","had","are having"],"why":"停電時正在吃晚餐，用 were having。"},{"k":"F","s":"She was reading when her friend ___.","o":["came","was coming","comes"],"why":"突然發生的動作用過去式 came。"},{"k":"F","s":"What ___ he doing at that time?","o":["was","were","did"],"why":"主詞 he 用 was。"},{"k":"R","i":"改成過去進行式（at that time）","s":"He plays the piano.","a":["He was playing the piano at that time."]},{"k":"R","i":"改成疑問句","s":"They were watching a movie.","a":["Were they watching a movie?"]},{"k":"R","i":"改成否定句","s":"I was sleeping at ten.","a":["I wasn't sleeping at ten.","I was not sleeping at ten."]},{"k":"O","zh":"昨天下午三點你在做什麼？","s":"What were you doing at three yesterday afternoon?"},{"k":"O","zh":"我在走路回家時看到一隻貓。","s":"I saw a cat when I was walking home."},{"k":"O","zh":"當時我們正在等公車。","s":"We were waiting for the bus at that time."},{"k":"E","s":"I was watch TV when you called.","bad":"watch","o":["watching","watched","to watch"],"why":"過去進行式是 was + V-ing：watching。"},{"k":"E","s":"They was playing basketball at four.","bad":"was","o":["were","are","is"],"why":"主詞 they 用 were。"},{"k":"E","s":"She cooked dinner when I was getting home.","bad":"was getting","o":["got","get","gets"],"why":"「到家」是突然發生的短動作，用過去式 got。"}]},{"id":"8-11","g":8,"t":"連綴動詞 + 形容詞","f":"look / sound / smell / taste / feel + adj.","d":["look（看起來）、sound（聽起來）、smell（聞起來）、taste（嚐起來）、feel（感覺）後面接形容詞，不接副詞。","如果要接名詞，要用 look like / sound like。"],"ex":[["You look tired today.","你今天看起來很累。"],["This soup tastes delicious.","這碗湯嚐起來很美味。"],["That sounds like a good idea.","聽起來是個好主意。"]],"q":[{"k":"F","s":"The flowers smell ___.","o":["sweet","sweetly","sweetness"],"why":"smell 後面接形容詞 sweet。"},{"k":"F","s":"Your plan sounds ___.","o":["great","greatly","well done"],"why":"sound 後面接形容詞 great。"},{"k":"F","s":"She looks ___ a movie star.","o":["like","as","to"],"why":"look 後面接名詞要用 look like。"},{"k":"F","s":"I feel ___ after a long day at school.","o":["tired","tiredly","tire"],"why":"feel 後面接形容詞 tired。"},{"k":"R","i":"用 look 改寫","s":"She seems very happy.","a":["She looks very happy."]},{"k":"R","i":"用 sound like 改寫","s":"I think going hiking is a good idea.","a":["Going hiking sounds like a good idea."]},{"k":"R","i":"用 taste 改寫","s":"This cake is sweet when you eat it.","a":["This cake tastes sweet."]},{"k":"O","zh":"這件外套摸起來很柔軟。","s":"This jacket feels soft."},{"k":"O","zh":"那隻狗看起來像一隻熊。","s":"That dog looks like a bear."},{"k":"O","zh":"這音樂聽起來很美。","s":"This music sounds beautiful."},{"k":"E","s":"The pizza smells well.","bad":"well","o":["good","goodly","nicely"],"why":"smell 後面接形容詞 good。"},{"k":"E","s":"You look like happy today.","bad":"look like","o":["look","looks like","looking"],"why":"後面接形容詞 happy，不用 like。"},{"k":"E","s":"This milk tastes badly.","bad":"badly","o":["bad","worse","badness"],"why":"taste 後面接形容詞 bad。"}]},{"id":"8-12","g":8,"t":"授與動詞","f":"give / send / buy / show + 人 + 物","d":["有兩個受詞的動詞：主詞 + 動詞 + 人 + 物，或 主詞 + 動詞 + 物 + to / for + 人。","give、send、show、lend、tell 用 to；buy、make、cook 用 for。"],"ex":[["My mom gave me a new watch.","我媽媽給了我一支新手錶。"],["He sent a card to his teacher.","他寄了一張卡片給他的老師。"],["Dad bought a bike for my brother.","爸爸買了一台腳踏車給我弟弟。"]],"q":[{"k":"F","s":"Can you lend ___ your eraser?","o":["me","I","to me"],"why":"lend + 人 + 物，人用受格 me。"},{"k":"F","s":"She made a cake ___ her grandmother.","o":["for","to","at"],"why":"make 搭配 for。"},{"k":"F","s":"Please show the photos ___ us.","o":["to","for","with"],"why":"show 搭配 to。"},{"k":"F","s":"My uncle ___ me a story every night when I was little.","o":["told","said","spoke"],"why":"tell + 人 + 物（故事），過去式 told。"},{"k":"R","i":"改寫成「物 + to / for + 人」","s":"I gave Amy a gift.","a":["I gave a gift to Amy."]},{"k":"R","i":"改寫成「物 + to / for + 人」","s":"Mom cooked us dinner.","a":["Mom cooked dinner for us."]},{"k":"R","i":"改寫成「人 + 物」","s":"He sent an email to me.","a":["He sent me an email."]},{"k":"O","zh":"請把鹽遞給我。","s":"Please pass me the salt."},{"k":"O","zh":"我爸爸買了一支新手機給我。","s":"My father bought me a new phone."},{"k":"O","zh":"老師給我們很多功課。","s":"The teacher gives us a lot of homework."},{"k":"E","s":"She gave a book me.","bad":"me","o":["to me","for me","I"],"why":"「物 + 人」的順序要加 to：gave a book to me。"},{"k":"E","s":"Dad bought a new bag to me.","bad":"to","o":["for","at","with"],"why":"buy 要搭配 for。"},{"k":"E","s":"Please give I the pen.","bad":"I","o":["me","my","mine"],"why":"give 後面的人用受格 me。"}]},{"id":"9-01","g":9,"t":"現在完成式","f":"have / has + p.p.","d":["表示從過去持續到現在，或過去發生、對現在有影響的事：have / has + 過去分詞（p.p.）。","主詞是第三人稱單數用 has。常見過去分詞：go → gone、see → seen、eat → eaten、do → done、be → been。"],"ex":[["I have lived in Hualien for ten years.","我已經住在花蓮十年了。"],["She has lost her key.","她把鑰匙弄丟了。"],["Have you ever been to Japan?","你去過日本嗎？"]],"q":[{"k":"F","s":"My brother ___ finished his homework.","o":["has","have","is"],"why":"主詞 my brother 是單數，用 has。"},{"k":"F","s":"We have ___ this movie before.","o":["seen","saw","see"],"why":"現在完成式用過去分詞 seen。"},{"k":"F","s":"They ___ known each other for five years.","o":["have","has","are"],"why":"主詞 they 用 have。"},{"k":"F","s":"I have ___ my lunch.","o":["eaten","ate","eat"],"why":"eat 的過去分詞是 eaten。"},{"k":"R","i":"改成否定句","s":"He has visited Kenting.","a":["He hasn't visited Kenting.","He has not visited Kenting."]},{"k":"R","i":"改成疑問句","s":"You have read this book.","a":["Have you read this book?"]},{"k":"R","i":"改成現在完成式（since 2020）","s":"I study English.","a":["I have studied English since 2020."]},{"k":"O","zh":"我已經學英文三年了。","s":"I have learned English for three years."},{"k":"O","zh":"她剛剛離開辦公室。","s":"She has just left the office."},{"k":"O","zh":"你看過這部電影嗎？","s":"Have you seen this movie?"},{"k":"E","s":"She have been to Tainan twice.","bad":"have","o":["has","is","had"],"why":"主詞 she 用 has。"},{"k":"E","s":"I have went to the museum.","bad":"went","o":["gone","go","going"],"why":"have 後面接過去分詞 gone（或 been）。"},{"k":"E","s":"We has finished the project.","bad":"has","o":["have","are","is"],"why":"主詞 we 用 have。"}]},{"id":"9-02","g":9,"t":"完成式常用字 since / for / ever / never / already / yet","f":"since + 時間點 / for + 一段時間","d":["since + 時間點（since 2019、since last year）；for + 一段時間（for two years、for a long time）。","ever（曾經，用在問句）、never（從未）、already（已經，肯定句）、yet（還沒／已經，用在否定句和疑問句句尾）。"],"ex":[["She has worked here since 2018.","她從2018年起就在這裡工作。"],["I have never eaten durian.","我從來沒吃過榴槤。"],["Have you finished your report yet?","你的報告寫完了嗎？"]],"q":[{"k":"F","s":"They have lived here ___ 2015.","o":["since","for","ago"],"why":"2015 是時間點，用 since。"},{"k":"F","s":"I have waited for you ___ an hour.","o":["for","since","ago"],"why":"an hour 是一段時間，用 for。"},{"k":"F","s":"I haven't cleaned my room ___.","o":["yet","already","ever"],"why":"否定句句尾用 yet。"},{"k":"F","s":"Have you ___ seen a whale?","o":["ever","yet","since"],"why":"問「曾經」用 ever。"},{"k":"R","i":"用 already 改寫肯定句","s":"I haven't done my homework yet.","a":["I have already done my homework."]},{"k":"R","i":"用 for 改寫（since 三年前）","s":"He has played the guitar since three years ago.","a":["He has played the guitar for three years."]},{"k":"R","i":"改成 never 的句子","s":"I have not ever ridden a horse.","a":["I have never ridden a horse."]},{"k":"O","zh":"我已經吃過晚餐了。","s":"I have already had dinner."},{"k":"O","zh":"你曾經去過綠島嗎？","s":"Have you ever been to Green Island?"},{"k":"O","zh":"自從去年，我就沒見過他。","s":"I haven't seen him since last year."},{"k":"E","s":"I have known her since five years.","bad":"since","o":["for","ago","in"],"why":"five years 是一段時間，用 for。"},{"k":"E","s":"She hasn't arrived already.","bad":"already","o":["yet","ever","since"],"why":"否定句用 yet。"},{"k":"E","s":"He has lived here for 2010.","bad":"for","o":["since","in","ago"],"why":"2010 是時間點，用 since。"}]},{"id":"9-03","g":9,"t":"被動語態","f":"be 動詞 + p.p. (+ by…)","d":["主詞是「被…」的對象時用被動語態：be 動詞 + 過去分詞。做動作的人用 by 帶出（不重要時可省略）。","現在式用 am / is / are + p.p.；過去式用 was / were + p.p.；未來式用 will be + p.p.。"],"ex":[["English is spoken in many countries.","很多國家都說英文。"],["This book was written by a Taiwanese writer.","這本書是一位台灣作家寫的。"],["The bridge will be finished next year.","這座橋明年會完工。"]],"q":[{"k":"F","s":"This window was ___ by Tom.","o":["broken","broke","break"],"why":"被動語態用過去分詞 broken。"},{"k":"F","s":"Rice ___ grown in Hualien.","o":["is","are","does"],"why":"rice 不可數，用 is。"},{"k":"F","s":"The letters ___ sent yesterday.","o":["were","was","are"],"why":"letters 複數、過去，用 were。"},{"k":"F","s":"The party will ___ held next Friday.","o":["be","is","been"],"why":"未來被動：will be + p.p.。"},{"k":"R","i":"改成被動語態","s":"Many people love this song.","a":["This song is loved by many people."]},{"k":"R","i":"改成被動語態","s":"My dad cleaned the car.","a":["The car was cleaned by my dad."]},{"k":"R","i":"改成被動語態（省略 by…）","s":"They will build a new school here.","a":["A new school will be built here."]},{"k":"O","zh":"這張照片是我姊姊拍的。","s":"This picture was taken by my sister."},{"k":"O","zh":"這間教室每天都有人打掃。","s":"This classroom is cleaned every day."},{"k":"O","zh":"這個問題會在明天被討論。","s":"This problem will be discussed tomorrow."},{"k":"E","s":"The cake was made from my mom.","bad":"from","o":["by","of","with"],"why":"被動語態中做動作的人用 by。"},{"k":"E","s":"This song is sing by many people.","bad":"sing","o":["sung","sang","singing"],"why":"被動語態用過去分詞 sung。"},{"k":"E","s":"The house built in 1990.","bad":"built","o":["was built","is build","builded"],"why":"被動語態需要 be 動詞：was built。"}]},{"id":"9-04","g":9,"t":"關係代名詞 who / which / that","f":"名詞 + who / which / that + 子句","d":["用來形容前面的名詞。人用 who（或 that）；事物、動物用 which（或 that）。","關係代名詞當主詞時，後面的動詞要配合前面的名詞單複數：the boy who is…／the boys who are…。"],"ex":[["The girl who is singing is my sister.","正在唱歌的那個女孩是我妹妹。"],["I like the bag which you bought.","我喜歡你買的那個包包。"],["He is the man that helped me.","他就是幫助我的那個人。"]],"q":[{"k":"F","s":"The man ___ lives next door is a doctor.","o":["who","which","what"],"why":"先行詞是人，用 who。"},{"k":"F","s":"This is the cat ___ I found in the park.","o":["which","who","where"],"why":"先行詞是動物，用 which。"},{"k":"F","s":"Students who ___ late will be punished.","o":["are","is","be"],"why":"先行詞 students 是複數，用 are。"},{"k":"F","s":"Do you know the girl ___ is talking to Tom?","o":["who","which","whose"],"why":"先行詞是人，用 who。"},{"k":"R","i":"用 who 合併","s":"I have a friend. He can speak French.","a":["I have a friend who can speak French.","I have a friend that can speak French."]},{"k":"R","i":"用 which 合併","s":"This is the book. I bought it yesterday.","a":["This is the book which I bought yesterday.","This is the book that I bought yesterday.","This is the book I bought yesterday."]},{"k":"R","i":"用 who 合併","s":"The woman is my teacher. She is wearing a red dress.","a":["The woman who is wearing a red dress is my teacher.","The woman that is wearing a red dress is my teacher."]},{"k":"O","zh":"我喜歡會說故事的老師。","s":"I like teachers who tell stories."},{"k":"O","zh":"這是我最喜歡的歌。","s":"This is the song which I like best."},{"k":"O","zh":"那個戴眼鏡的男孩是我哥哥。","s":"The boy who wears glasses is my brother."},{"k":"E","s":"The boy which won the race is my classmate.","bad":"which","o":["who","whom","what"],"why":"先行詞是人，用 who。"},{"k":"E","s":"I like the house who has a big garden.","bad":"who","o":["which","whose","where"],"why":"先行詞是房子（事物），用 which。"},{"k":"E","s":"The girls who is dancing are my friends.","bad":"is","o":["are","am","be"],"why":"先行詞 girls 是複數，用 are。"}]},{"id":"9-05","g":9,"t":"間接問句","f":"I don't know + 疑問詞 + 主詞 + 動詞","d":["把問句放進另一句子中時，要改成「疑問詞 + 主詞 + 動詞」的直述句語序，不再用 do / does / did。","Yes / No 問句變成間接問句時，用 if 或 whether 連接。"],"ex":[["I don't know where he lives.","我不知道他住在哪裡。"],["Can you tell me what time it is?","你可以告訴我現在幾點嗎？"],["I wonder if she will come.","我想知道她會不會來。"]],"q":[{"k":"F","s":"Do you know where ___?","o":["the station is","is the station","does the station"],"why":"間接問句用直述句語序：the station is。"},{"k":"F","s":"I don't know what ___.","o":["he wants","does he want","he want"],"why":"間接問句：what he wants，不用 does。"},{"k":"F","s":"Can you tell me ___ she is from Japan?","o":["if","what","that"],"why":"Yes / No 問句用 if 連接。"},{"k":"F","s":"I wonder why ___ late.","o":["she was","was she","did she"],"why":"直述句語序：she was。"},{"k":"R","i":"改成間接問句（I don't know）","s":"Where does Amy live?","a":["I don't know where Amy lives."]},{"k":"R","i":"改成間接問句（Can you tell me）","s":"What is your name?","a":["Can you tell me what your name is?"]},{"k":"R","i":"改成間接問句（I wonder）","s":"Will it rain tomorrow?","a":["I wonder if it will rain tomorrow.","I wonder whether it will rain tomorrow."]},{"k":"O","zh":"你知道他為什麼哭嗎？","s":"Do you know why he is crying?"},{"k":"O","zh":"請告訴我車站在哪裡。","s":"Please tell me where the station is."},{"k":"O","zh":"我不確定他明天會不會來。","s":"I'm not sure if he will come tomorrow."},{"k":"E","s":"I don't know what does he like.","bad":"does he like","o":["he likes","he like","likes he"],"why":"間接問句用直述句語序：what he likes。"},{"k":"E","s":"Do you know where is the library?","bad":"is the library","o":["the library is","the library","library is"],"why":"間接問句：where the library is。"},{"k":"E","s":"Can you tell me what time did the movie start?","bad":"did the movie start","o":["the movie started","the movie start","started the movie"],"why":"間接問句：what time the movie started。"}]},{"id":"9-06","g":9,"t":"附加問句","f":"…, isn't it? / …, don't you?","d":["在句尾加上簡短問句，表示確認：肯定句 → 否定附加問句；否定句 → 肯定附加問句。","附加問句的助動詞要配合前句（be 動詞、do / does / did、can、will…），主詞用代名詞。"],"ex":[["It's a nice day, isn't it?","天氣很好，不是嗎？"],["You like dogs, don't you?","你喜歡狗，對吧？"],["She can't swim, can she?","她不會游泳，對吧？"]],"q":[{"k":"F","s":"Tom is your cousin, ___?","o":["isn't he","is he","doesn't he"],"why":"肯定句、be 動詞 is，附加問句用 isn't he。"},{"k":"F","s":"They didn't come, ___?","o":["did they","didn't they","were they"],"why":"否定句、did，附加問句用 did they。"},{"k":"F","s":"Your sister plays the violin, ___?","o":["doesn't she","isn't she","don't she"],"why":"一般動詞現在式、主詞 she，用 doesn't she。"},{"k":"F","s":"You will help me, ___?","o":["won't you","will you","don't you"],"why":"will 的否定是 won't：won't you。"},{"k":"R","i":"加上附加問句","s":"You are a new student.","a":["You are a new student, aren't you?"]},{"k":"R","i":"加上附加問句","s":"He went to the party.","a":["He went to the party, didn't he?"]},{"k":"R","i":"加上附加問句","s":"They can't speak Chinese.","a":["They can't speak Chinese, can they?"]},{"k":"O","zh":"這是你的書包，不是嗎？","s":"This is your bag, isn't it?"},{"k":"O","zh":"你昨天沒有去學校，對吧？","s":"You didn't go to school yesterday, did you?"},{"k":"O","zh":"她會來，對吧？","s":"She will come, won't she?"},{"k":"E","s":"She likes music, isn't she?","bad":"isn't","o":["doesn't","don't","didn't"],"why":"前句是一般動詞 likes，用 doesn't she。"},{"k":"E","s":"You aren't busy, aren't you?","bad":"aren't","o":["are","do","don't"],"why":"否定句的附加問句用肯定：are you。"},{"k":"E","s":"Tom can drive, can't Tom?","bad":"Tom","o":["he","him","his"],"why":"附加問句的主詞要用代名詞 he。"}]},{"id":"9-07","g":9,"t":"使役動詞 make / let / have","f":"make / let / have + 人 + 原形動詞","d":["make（迫使）、let（讓、允許）、have（叫、要求）後面接「受詞 + 原形動詞」，不加 to。","help 後面可以接原形或 to V：help me (to) carry the box。"],"ex":[["My mom made me clean my room.","我媽媽叫我打掃房間。"],["Let me help you.","讓我幫你。"],["The teacher had us read the story aloud.","老師要我們大聲朗讀故事。"]],"q":[{"k":"F","s":"My parents let me ___ out late on weekends.","o":["stay","to stay","staying"],"why":"let 後面接原形 stay。"},{"k":"F","s":"The joke made everyone ___.","o":["laugh","to laugh","laughing"],"why":"make 後面接原形 laugh。"},{"k":"F","s":"Please let ___ know if you need help.","o":["me","I","my"],"why":"let + 受格 me。"},{"k":"F","s":"I'll have him ___ you back later.","o":["call","to call","calls"],"why":"have + 人 + 原形 call。"},{"k":"R","i":"用 let 改寫","s":"My dad allowed me to use his computer.","a":["My dad let me use his computer."]},{"k":"R","i":"用 make 改寫","s":"The teacher asked us to write a report, and we had to do it.","a":["The teacher made us write a report."]},{"k":"R","i":"改成否定句","s":"Mom lets me play video games.","a":["Mom doesn't let me play video games.","Mom does not let me play video games."]},{"k":"O","zh":"這部電影讓我哭了。","s":"This movie made me cry."},{"k":"O","zh":"讓我們想一想。","s":"Let us think about it."},{"k":"O","zh":"請讓他進來。","s":"Please let him come in."},{"k":"E","s":"She made me to wash the dishes.","bad":"to wash","o":["wash","washing","washed"],"why":"make 後面接原形 wash。"},{"k":"E","s":"Let me to introduce myself.","bad":"to introduce","o":["introduce","introducing","introduced"],"why":"let 後面接原形 introduce。"},{"k":"E","s":"The coach had us running ten laps.","bad":"running","o":["run","to run","ran"],"why":"have + 人 + 原形 run。"}]},{"id":"9-08","g":9,"t":"too…to / enough to","f":"too + adj. + to V / adj. + enough + to V","d":["too + 形容詞 + to V：「太…而不能…」（含有否定意思）。","形容詞 + enough + to V：「夠…可以…」。注意 enough 放在形容詞後面。"],"ex":[["The box is too heavy for me to carry.","這箱子太重了，我搬不動。"],["He is old enough to drive.","他年紀夠大可以開車了。"],["It's too cold to go swimming.","天氣太冷，不能去游泳。"]],"q":[{"k":"F","s":"She is ___ young to watch this movie.","o":["too","enough","very"],"why":"太年輕而不能看，用 too…to。"},{"k":"F","s":"Is the water warm ___ to swim in?","o":["enough","too","so"],"why":"夠溫暖可以游泳：warm enough。"},{"k":"F","s":"The tea is too hot ___.","o":["to drink","drinking","drink"],"why":"too…to + 原形 drink。"},{"k":"F","s":"He is ___ to reach the top shelf.","o":["tall enough","enough tall","too tall"],"why":"enough 放在形容詞後面：tall enough。"},{"k":"R","i":"用 too…to 改寫","s":"He is very tired. He can't walk any more.","a":["He is too tired to walk any more."]},{"k":"R","i":"用 enough to 改寫","s":"She is very smart. She can solve the problem.","a":["She is smart enough to solve the problem."]},{"k":"R","i":"用 too…to 改寫","s":"The shoes are very small. I can't wear them.","a":["The shoes are too small for me to wear.","The shoes are too small to wear."]},{"k":"O","zh":"這題太難了，我答不出來。","s":"This question is too difficult for me to answer."},{"k":"O","zh":"他跑得夠快，可以贏得比賽。","s":"He runs fast enough to win the race."},{"k":"O","zh":"我太累了，不能出去。","s":"I am too tired to go out."},{"k":"E","s":"He is enough strong to lift the box.","bad":"enough strong","o":["strong enough","too strong","so strong"],"why":"enough 要放在形容詞後面。"},{"k":"E","s":"The soup is too hot to eating.","bad":"eating","o":["eat","eaten","ate"],"why":"too…to 後面接原形 eat。"},{"k":"E","s":"It's too late going out.","bad":"going","o":["to go","go","goes"],"why":"too…to 後面接 to + 原形：to go。"}]},{"id":"9-09","g":9,"t":"so…that / such…that","f":"so + adj. + that… / such + (a) + adj. + N + that…","d":["「如此…以致於…」：so + 形容詞／副詞 + that + 子句；such + (a/an) + 形容詞 + 名詞 + that + 子句。","so 後面接形容詞或副詞；such 後面要有名詞。"],"ex":[["The movie was so funny that we laughed a lot.","電影太好笑了，我們笑個不停。"],["It was such a nice day that we went hiking.","天氣好到我們去爬山了。"],["She spoke so fast that I couldn't understand her.","她說得太快，我聽不懂。"]],"q":[{"k":"F","s":"He was ___ tired that he fell asleep in class.","o":["so","such","too"],"why":"後面只有形容詞 tired，用 so。"},{"k":"F","s":"It was ___ an easy test that everyone passed.","o":["such","so","very"],"why":"後面有名詞 test，用 such。"},{"k":"F","s":"The music was so loud ___ I couldn't sleep.","o":["that","to","because"],"why":"so…that 的句型。"},{"k":"F","s":"They are ___ kind people that everyone likes them.","o":["such","so","too"],"why":"後面是複數名詞 people，用 such。"},{"k":"R","i":"用 so…that 合併","s":"The box was very heavy. I couldn't move it.","a":["The box was so heavy that I couldn't move it."]},{"k":"R","i":"用 such…that 合併","s":"It was a very good book. I read it twice.","a":["It was such a good book that I read it twice."]},{"k":"R","i":"用 so…that 改寫（too…to）","s":"He is too young to go to school.","a":["He is so young that he can't go to school.","He is so young that he cannot go to school."]},{"k":"O","zh":"天氣熱到我們都不想出門。","s":"It was so hot that we didn't want to go out."},{"k":"O","zh":"她是個好老師，所以學生都愛她。","s":"She is such a good teacher that all students love her."},{"k":"O","zh":"他跑得太快，我追不上他。","s":"He ran so fast that I couldn't catch him."},{"k":"E","s":"It was so a cold day that we stayed home.","bad":"so","o":["such","too","very"],"why":"後面有名詞 day，用 such。"},{"k":"E","s":"She is such smart that she got full marks.","bad":"such","o":["so","too","very"],"why":"後面只有形容詞 smart，用 so。"},{"k":"E","s":"The bag was so expensive to I didn't buy it.","bad":"to","o":["that","so","because"],"why":"so…that 句型，用 that 接子句。"}]},{"id":"9-10","g":9,"t":"分詞形容詞 -ing / -ed","f":"interesting / interested","d":["-ing 形容詞描述「事物本身」帶給人的感覺：The movie is boring.（電影很無聊）","-ed 形容詞描述「人」的感受：I am bored.（我覺得無聊）。常見：exciting / excited、surprising / surprised、tiring / tired。"],"ex":[["The game was exciting.","那場比賽很刺激。"],["I am interested in science.","我對科學有興趣。"],["We were surprised by the news.","我們對這個消息感到驚訝。"]],"q":[{"k":"F","s":"I'm ___ in learning Atayal.","o":["interested","interesting","interest"],"why":"描述人的感受，用 interested。"},{"k":"F","s":"The story was very ___.","o":["touching","touched","touch"],"why":"描述故事本身，用 touching。"},{"k":"F","s":"The students felt ___ after the long test.","o":["tired","tiring","tire"],"why":"描述人的感受，用 tired。"},{"k":"F","s":"It's ___ that he didn't come.","o":["surprising","surprised","surprise"],"why":"描述事情本身令人驚訝，用 surprising。"},{"k":"R","i":"改成以人當主詞（I）","s":"The class is boring to me.","a":["I am bored in the class.","I am bored with the class."]},{"k":"R","i":"改成以事物當主詞（The news）","s":"We were shocked by the news.","a":["The news was shocking.","The news was shocking to us."]},{"k":"R","i":"改成以人當主詞（He）","s":"The result made him disappointed.","a":["He was disappointed with the result.","He was disappointed by the result."]},{"k":"O","zh":"這本書很有趣。","s":"This book is interesting."},{"k":"O","zh":"我對這趟旅行感到很興奮。","s":"I am very excited about the trip."},{"k":"O","zh":"那部電影讓人很困惑。","s":"That movie was confusing."},{"k":"E","s":"I was very exciting about the concert.","bad":"exciting","o":["excited","excite","excitement"],"why":"描述人的感受用 excited。"},{"k":"E","s":"The math class is bored.","bad":"bored","o":["boring","bore","boredom"],"why":"描述課程本身用 boring。"},{"k":"E","s":"He felt surprising when he saw me.","bad":"surprising","o":["surprised","surprise","surprises"],"why":"描述人的感受用 surprised。"}]},{"id":"9-11","g":9,"t":"花費的說法 It takes / cost / spend","f":"It takes + 人 + 時間 + to V / 物 + cost + 錢 / 人 + spend + 時間/錢 + V-ing","d":["It takes (人) + 時間 + to V：做某事花多少時間。","物 + cost + (人) + 錢：某物花多少錢。人 + spend + 時間/錢 + on 物 / V-ing：人花時間或錢。"],"ex":[["It takes me twenty minutes to walk to school.","我走路上學要二十分鐘。"],["This jacket cost me 1,000 dollars.","這件外套花了我一千元。"],["She spends two hours practicing the piano every day.","她每天花兩小時練鋼琴。"]],"q":[{"k":"F","s":"It ___ him an hour to finish the work.","o":["took","spent","cost"],"why":"It takes + 人 + 時間 + to V，過去式 took。"},{"k":"F","s":"How much did the shoes ___?","o":["cost","take","spend"],"why":"物當主詞，用 cost。"},{"k":"F","s":"I spent all my money ___ books.","o":["on","for","to"],"why":"spend + 錢 + on 物。"},{"k":"F","s":"He spends a lot of time ___ video games.","o":["playing","to play","play"],"why":"spend + 時間 + V-ing。"},{"k":"R","i":"用 It takes 改寫","s":"I spend thirty minutes doing my homework.","a":["It takes me thirty minutes to do my homework."]},{"k":"R","i":"用 cost 改寫","s":"I spent 500 dollars on this bag.","a":["This bag cost me 500 dollars.","This bag cost 500 dollars."]},{"k":"R","i":"用 spend 改寫","s":"It took her two hours to clean the house.","a":["She spent two hours cleaning the house."]},{"k":"O","zh":"從花蓮到台北搭火車要兩小時。","s":"It takes two hours to go from Hualien to Taipei by train."},{"k":"O","zh":"這本字典多少錢？","s":"How much does this dictionary cost?"},{"k":"O","zh":"他花很多錢買衣服。","s":"He spends a lot of money on clothes."},{"k":"E","s":"It spends me ten minutes to get there.","bad":"spends","o":["takes","costs","pays"],"why":"It takes + 人 + 時間 + to V。"},{"k":"E","s":"I spent two hours to do the project.","bad":"to do","o":["doing","do","did"],"why":"spend + 時間 + V-ing：doing。"},{"k":"E","s":"The book took me 300 dollars.","bad":"took","o":["cost","spent","paid"],"why":"物 + cost + 錢。"}]},{"id":"9-12","g":9,"t":"條件句 if（真實條件與與現在事實相反）","f":"If + 現在式, will + V / If + 過去式, would + V","d":["真實條件（可能發生）：If + 現在式, 主詞 + will + 原形。","與現在事實相反（不可能或想像）：If + 過去式（be 動詞一律用 were）, 主詞 + would / could + 原形。"],"ex":[["If you hurry, you will catch the bus.","如果你快一點，就趕得上公車。"],["If I were you, I would tell the truth.","如果我是你，我會說實話。"],["If I had a lot of money, I would travel around the world.","如果我有很多錢，我會環遊世界。"]],"q":[{"k":"F","s":"If it ___ sunny tomorrow, we will go to the beach.","o":["is","will be","were"],"why":"真實條件，if 子句用現在式 is。"},{"k":"F","s":"If I ___ a bird, I would fly to you.","o":["were","am","will be"],"why":"與事實相反，be 動詞用 were。"},{"k":"F","s":"If I had time, I ___ help you.","o":["would","will","can"],"why":"與現在事實相反，主句用 would。"},{"k":"F","s":"If you don't study, you ___ fail the test.","o":["will","would","were"],"why":"真實條件，主句用 will。"},{"k":"R","i":"改成與現在事實相反的假設（If I…）","s":"I don't have a car, so I can't drive you home.","a":["If I had a car, I could drive you home.","If I had a car, I would drive you home."]},{"k":"R","i":"用 if 合併（真實條件）","s":"Don't eat too much. You will get sick.","a":["If you eat too much, you will get sick.","You will get sick if you eat too much."]},{"k":"R","i":"改成與現在事實相反的假設","s":"I am not tall, so I can't play on the basketball team.","a":["If I were tall, I could play on the basketball team.","If I were tall, I would play on the basketball team."]},{"k":"O","zh":"如果明天下雨，我們就待在家。","s":"If it rains tomorrow, we will stay at home."},{"k":"O","zh":"如果我是老師，我不會出功課。","s":"If I were a teacher, I wouldn't give homework."},{"k":"O","zh":"如果你需要幫忙，我會幫你。","s":"If you need help, I will help you."},{"k":"E","s":"If I will see him, I will tell him.","bad":"will see","o":["see","saw","seen"],"why":"真實條件的 if 子句用現在式 see。"},{"k":"E","s":"If I was you, I would go.","bad":"was","o":["were","am","be"],"why":"與事實相反的假設，be 動詞用 were。"},{"k":"E","s":"If I had wings, I will fly.","bad":"will","o":["would","shall","can"],"why":"與現在事實相反，主句用 would。"}]}];
+const GR=[{id:"7",name:"七年級",sub:"基礎句型"},{id:"8",name:"八年級",sub:"時態與比較"},{id:"9",name:"九年級",sub:"進階句型"}];
+const QT={F:{name:"句型填空",pts:10},O:{name:"中翻英重組",pts:15},E:{name:"找出錯誤",pts:15},R:{name:"句子改寫",pts:20}};
+const ICON_SPK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>';
+
+/* ---------- 共用帳號：跟單字練習站同一份資料 ---------- */
+let S;
+function loadS(){try{S=JSON.parse(localStorage.getItem("vocab-site"))||{}}catch(e){S={}}S.profiles=S.profiles||{}}
+loadS();
+const P=()=>S.who&&S.profiles[S.who]||null;
+const save=(dirty=true)=>{if(dirty){const p=P();if(p)p.u=Date.now()}
+  try{const cur=JSON.parse(localStorage.getItem("vocab-site")||"{}");cur.profiles=cur.profiles||{};
+    if(S.who)cur.profiles[S.who]=S.profiles[S.who];localStorage.setItem("vocab-site",JSON.stringify(cur))}catch(e){}
+  if(dirty)scheduleSync()};
+window.addEventListener("storage",e=>{if(e.key!=="vocab-site")return;const who=S.who;loadS();
+  if(S.who!==who){quiz=null;view="home"}if(!(quiz&&!quiz.done))render();else updateHeader()});
+
+/* ---------- helpers ---------- */
+function h(tag,attrs={},...kids){const e=document.createElement(tag);
+  for(const[k,v]of Object.entries(attrs)){if(v==null||v===false)continue;
+    if(k.startsWith("on"))e.addEventListener(k.slice(2),v);else if(k==="class")e.className=v;else if(k==="text")e.textContent=v;else if(k==="html")e.innerHTML=v;else e.setAttribute(k,v===true?(k.startsWith("aria-")?"true":""):v)}
+  kids.flat().forEach(c=>c!=null&&c!==false&&e.append(c));return e}
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+let toastT;function toast(t){const el=document.getElementById("toast");el.textContent=t;el.hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>el.hidden=true,2600)}
+const today=()=>{const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`};
+
+/* ---------- 發音 ---------- */
+let voices=[];
+function loadVoices(){try{voices=speechSynthesis.getVoices()}catch(e){}}
+if("speechSynthesis"in window){loadVoices();speechSynthesis.onvoiceschanged=loadVoices}
+const VOICE_RANK=[/natural/i,/google us english/i,/(premium|enhanced)/i,/google uk english/i,/(aria|jenny|guy|ava|andrew|emma|brian)/i,/(samantha|alex|karen|daniel|moira)/i];
+const enVoices=()=>voices.filter(v=>/^en([-_]|$)/i.test(v.lang));
+function pickVoice(){const list=enVoices();if(S.voice){const v=list.find(v=>v.name===S.voice);if(v)return v}
+  const us=list.filter(v=>/en[-_]US/i.test(v.lang));
+  for(const re of VOICE_RANK){const v=us.find(v=>re.test(v.name))||list.find(v=>re.test(v.name));if(v)return v}
+  return us[0]||list[0]||null}
+function say(text,rate=.9){
+  if(!("speechSynthesis"in window)){toast("這個瀏覽器不支援發音");return}
+  if(!voices.length)loadVoices();
+  speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);const v=pickVoice();
+  u.lang=v?v.lang:"en-US";if(v)u.voice=v;u.rate=rate;speechSynthesis.speak(u)}
+const spk=(text,label="播放發音")=>h("button",{class:"icon-btn","aria-label":label,title:label,html:ICON_SPK,onclick:e=>{e.stopPropagation();say(text)}});
+
+/* ---------- 雲端（只在 GitHub Pages 啟用） ---------- */
+const CLOUD={url:"https://script.google.com/macros/s/AKfycbz7_x5_evFDC67VHQZtVzKkpaKZdLqwvBieZK32TCoOd8obkP13DGPxbl0CyN-N74RKRQ/exec"};
+const CLOUD_ON=()=>!!CLOUD.url&&/\.github\.io$/i.test(location.hostname);
+const cloudGet=params=>fetch(CLOUD.url+"?"+new URLSearchParams(params)).then(r=>r.json());
+const cloudPost=obj=>fetch(CLOUD.url,{method:"POST",body:JSON.stringify(obj)}).then(r=>r.json());
+const PKEYS=["points","earned","tickets","owned","wear","art","best","review","log","claimed","created","quizCount","rpsPaid","rpsDay","matchBest","matchDay","tasksDone","patBest"];
+function packProfile(p){const d={};PKEYS.forEach(k=>d[k]=p[k]);d.log=(p.log||[]).slice(0,20).map(e=>{const x=Object.assign({},e);delete x.report;return x});return d}
+let syncTimer=null;
+function scheduleSync(){if(!CLOUD_ON())return;const p=P();if(!p||!p.pinH)return;clearTimeout(syncTimer);syncTimer=setTimeout(syncUp,2500)}
+function syncUp(){const p=P(),id=S.who;if(!CLOUD_ON()||!p||!p.pinH)return Promise.resolve();
+  return cloudPost({action:"save",id,pin:p.pinH,name:p.name,cls:p.cls,seat:p.seat,u:p.u||Date.now(),data:packProfile(p),
+    plaza:{w:p.wear,a:p.art,o:(p.owned||[]).length,t:(p.log||[]).map(x=>x.id).filter(Boolean).slice(0,30)}})
+    .then(r=>{if(r.ok){p.syncAt=Date.now();save(false)}else if(r.error==="stale")return syncDown()})
+    .catch(()=>{clearTimeout(syncTimer);syncTimer=setTimeout(syncUp,30000)})}
+function syncDown(){const p=P(),id=S.who;if(!CLOUD_ON()||!p||!p.pinH)return Promise.resolve();
+  return cloudGet({action:"restore",id,pin:p.pinH}).then(r=>{if(S.who!==id||!r.ok)return;
+    if((r.u||0)>(p.u||0)){PKEYS.forEach(k=>{if(r.data[k]!==undefined)p[k]=r.data[k]});p.u=r.u;save(false);if(!(quiz&&!quiz.done))render();else updateHeader()}
+    else if((r.u||0)<(p.u||0))return syncUp()}).catch(()=>{})}
+
+/* ---------- 比對答案 ---------- */
+function normAns(s){
+  s=" "+s.toLowerCase().replace(/[’‘`]/g,"'").replace(/[.,!?;:"“”]/g," ")+" ";
+  const rep=[[/\bwon't\b/g,"will not"],[/\bcan't\b/g,"can not"],[/\bcannot\b/g,"can not"],[/\bshan't\b/g,"shall not"],[/n't\b/g," not"],
+    [/\bi'm\b/g,"i am"],[/'re\b/g," are"],[/'ve\b/g," have"],[/'ll\b/g," will"],[/\blet's\b/g,"let us"],
+    [/\b(it|that|he|she|there|what|here|who|where|this)'s\b/g,"$1 is"]];
+  rep.forEach(([a,b])=>s=s.replace(a,b));
+  return s.replace(/\s+/g," ").trim()}
+const sameAns=(a,list)=>{const x=normAns(a);return list.some(t=>normAns(t)===x)};
+/* 找出錯誤：找出錯誤片段在句子中的位置（同一個字出現兩次時取最後一次） */
+function errTokens(q){
+  const toks=q.s.split(" ");const bad=q.bad.split(" ");
+  const strip=t=>t.replace(/[.,!?;:]+$/,"");
+  let at=-1;for(let i=0;i+bad.length<=toks.length;i++){if(bad.every((b,j)=>strip(toks[i+j])===b))at=i}
+  return {toks,from:at,to:at+bad.length-1}}
+function fixedSentence(q,opt){
+  const i=q.s.lastIndexOf(q.bad);const rep=/^\(刪除/.test(opt)?"":opt;
+  return (q.s.slice(0,i)+rep+q.s.slice(i+q.bad.length)).replace(/\s{2,}/g," ").replace(/\s+([,.!?])/g,"$1").replace(/,\s*,/g,",")}
+const fullFill=(q)=>q.s.replace("___",q.o[0]);
+const answerText=q=>q.k==="F"?fullFill(q):q.k==="R"?q.a[0]:q.k==="O"?q.s:fixedSentence(q,q.o[0]);
+
+/* ---------- 狀態 ---------- */
+let grade=S.patGrade&&GR.some(g=>g.id===S.patGrade)?S.patGrade:"7";
+let view="home",curPat=null,typeFilter="all",quiz=null;
+const patById=id=>PATS.find(p=>p.id===id);
+const bestOf=id=>{const p=P();return p&&p.patBest&&p.patBest[id]||null};
+
+/* ---------- 畫面 ---------- */
+function updateHeader(){const me=document.getElementById("me");const p=P();
+  if(!p){me.replaceChildren();return}
+  me.replaceChildren(h("b",{text:`${p.cls}-${p.seat} ${p.name}`}),h("span",{class:"nums"},h("span",{text:`★ ${p.points||0} 點`}),h("span",{text:`券 ${p.tickets||0} 張`})))}
+function render(){
+  const p=P();document.body.dataset.grade=grade;updateHeader();
+  const gb=document.getElementById("gradeBar");gb.hidden=!p||!!quiz;
+  gb.replaceChildren(...GR.map(g=>h("button",{class:"grade",role:"tab","data-g":g.id,"aria-selected":g.id===grade,
+    onclick:()=>{grade=g.id;S.patGrade=g.id;save(false);view="home";curPat=null;render()}},h("b",{text:g.name}),h("small",{text:g.sub}))));
+  const v=document.getElementById("view");
+  if(!p){v.replaceChildren(h("section",{class:"panel empty"},h("span",{class:"badge",text:"Hi"}),h("h2",{text:"請先登入"}),
+    h("p",{class:"muted",text:"句型練習和單字練習站用同一個帳號，點數和抽獎券也會一起累積。"}),
+    h("div",{class:"row",style:"justify-content:center"},h("a",{class:"btn primary",href:"./",text:"到單字練習站登入"}))));return}
+  v.replaceChildren(quiz?(quiz.done?Results():Question()):view==="pat"&&curPat?PatView(curPat):Home());
+  window.scrollTo({top:0})}
+
+function Home(){
+  const list=PATS.filter(x=>String(x.g)===grade);
+  const g=GR.find(x=>x.id===grade);
+  const done=list.filter(x=>bestOf(x.id)).length;
+  return h("div",{style:"display:flex;flex-direction:column;gap:16px"},
+    h("section",{class:"panel"},
+      h("div",{class:"row spread"},h("h2",{text:`${g.name}句型（${list.length} 個）`}),h("span",{class:"small muted",text:`已練習 ${done} / ${list.length}`})),
+      h("p",{class:"muted small",style:"margin:0",text:"先點一個句型看說明和例句，再開始練習。答對一半以上可以拿到抽獎券，也會算進練習次數。"}),
+      h("div",{class:"row"},h("button",{class:"btn primary",text:`${g.name}綜合練習（10 題）`,onclick:()=>startQuiz(list.map(x=>x.id),"all",`${g.name}綜合`)}))),
+    h("div",{class:"pat-grid"},...list.map(x=>{const b=bestOf(x.id);
+      return h("button",{class:"pat-card",onclick:()=>{curPat=x.id;view="pat";typeFilter="all";render()}},
+        h("span",{class:"num",text:x.id}),h("h3",{text:x.t}),h("span",{class:"fx",text:x.f}),
+        h("span",{class:"best"+(b&&b.r===b.n?" good":""),text:b?`最佳：答對 ${b.r} / ${b.n}`:"還沒練習"}))})))}
+
+function PatView(id){
+  const x=patById(id);
+  const counts={all:x.q.length};Object.keys(QT).forEach(k=>counts[k]=x.q.filter(q=>q.k===k).length);
+  const chips=h("div",{class:"type-chips"},...[["all","全部混合"],...Object.entries(QT).map(([k,t])=>[k,t.name])].map(([k,n])=>
+    h("button",{class:"chip-btn"+(typeFilter===k?" on":""),"aria-pressed":typeFilter===k,onclick:()=>{typeFilter=k;render()}},`${n}（${k==="all"?Math.min(10,counts.all):counts[k]} 題）`)));
+  return h("div",{style:"display:flex;flex-direction:column;gap:16px"},
+    h("div",{class:"row"},h("button",{class:"btn",text:"← 回到句型列表",onclick:()=>{view="home";curPat=null;render()}})),
+    h("section",{class:"panel"},
+      h("span",{class:"chip",style:"align-self:flex-start",text:`句型 ${x.id}`}),
+      h("h2",{text:x.t}),
+      h("div",{class:"formula",text:x.f}),
+      h("ul",{class:"explain"},...x.d.map(t=>h("li",{text:t}))),
+      h("h3",{text:"例句"}),
+      h("div",{},...x.ex.map(([en,zh])=>h("div",{class:"ex-row"},spk(en),h("div",{},h("div",{class:"en",text:en}),h("div",{class:"zh",text:zh})))))),
+    h("section",{class:"panel"},
+      h("h3",{text:"開始練習"}),
+      h("p",{class:"small muted",style:"margin:0",text:"填空 10 點、重組 15 點、找錯 15 點、改寫 20 點。"}),
+      chips,
+      h("div",{class:"row"},h("button",{class:"btn primary",text:"開始練習",onclick:()=>startQuiz([x.id],typeFilter,`${x.id} ${x.t}`)}))))}
+
+/* ---------- 出題 ---------- */
+function startQuiz(ids,filter,label){
+  let pool=[];ids.forEach(id=>patById(id).q.forEach(q=>pool.push(Object.assign({pid:id},q))));
+  if(filter!=="all")pool=pool.filter(q=>q.k===filter);
+  let qs;
+  if(filter!=="all")qs=shuffle(pool);
+  else{const by={};shuffle(pool).forEach(q=>(by[q.k]=by[q.k]||[]).push(q));
+    qs=[];const order=shuffle(Object.keys(by));
+    while(qs.length<10&&order.some(k=>by[k].length))order.forEach(k=>{if(qs.length<10&&by[k].length)qs.push(by[k].shift())});
+    qs=shuffle(qs)}
+  quiz={ids,filter,label,qs,i:0,score:0,right:0,max:qs.reduce((a,q)=>a+QT[q.k].pts,0),wrongs:[],answered:false,done:false};
+  render()}
+
+function Question(){
+  const q=quiz.qs[quiz.i],t=QT[q.k];
+  const box=h("section",{class:"panel"});
+  const fb=h("div",{"aria-live":"polite"});
+  const next=h("button",{class:"btn primary",text:quiz.i+1<quiz.qs.length?"下一題":"看結果",hidden:true,onclick:()=>{
+    quiz.i++;quiz.answered=false;if(quiz.i>=quiz.qs.length)quiz.done=true;render()}});
+  const finish=(ok,given)=>{
+    if(quiz.answered)return;quiz.answered=true;
+    const p=P();
+    if(ok){quiz.score+=t.pts;quiz.right++;p.points=(p.points||0)+t.pts;p.earned=(p.earned||0)+t.pts;save();updateHeader()}
+    else quiz.wrongs.push({q,given});
+    const ans=answerText(q);
+    fb.replaceChildren(h("div",{class:"feedback "+(ok?"ok":"no")},
+      h("strong",{text:ok?`答對了！+${t.pts} 點`:"再想想看"}),
+      h("div",{class:"fb-detail"},
+        !ok&&given?h("span",{class:"small",text:"你的答案："+given}):null,
+        h("div",{class:"row",style:"gap:8px;flex-wrap:nowrap;align-items:center"},spk(ans,"聽正確的句子"),h("span",{class:"en",text:(ok?"":"正確答案：")+ans})),
+        q.k==="R"&&q.a.length>1?h("span",{class:"small muted",text:"也可以寫成："+q.a.slice(1).join(" / ")}):null,
+        q.why?h("span",{class:"small",text:q.why}):null)));
+    next.hidden=false;next.focus()};
+  box.append(h("div",{class:"q-meta"},h("span",{class:"chip",text:t.name}),
+      h("span",{class:"small muted",text:`第 ${quiz.i+1} / ${quiz.qs.length} 題・句型 ${q.pid}`}),h("span",{class:"pts",text:`${t.pts} 點`})),
+    h("div",{class:"bar"},h("span",{style:`width:${quiz.i/quiz.qs.length*100}%`})));
+
+  if(q.k==="F"){
+    const parts=q.s.split("___");
+    box.append(h("div",{class:"q-inst",text:"選出正確的字詞填入空格"}),
+      h("div",{class:"sent"},parts[0],h("span",{class:"blank",text:" "}),parts[1]));
+    const opts=h("div",{class:"options"});
+    shuffle(q.o.map((o,i)=>({o,i}))).forEach(({o,i})=>opts.append(h("button",{class:"opt",text:o,onclick:e=>{
+      if(quiz.answered)return;const ok=i===0;e.currentTarget.classList.add(ok?"right":"wrong");
+      if(!ok)[...opts.children].find(b=>b.textContent===q.o[0]).classList.add("right");
+      [...opts.children].forEach(b=>b.disabled=true);box.querySelector(".blank").textContent=q.o[0];
+      finish(ok,ok?"":o)}})));
+    box.append(opts)}
+
+  else if(q.k==="R"){
+    const inp=h("textarea",{class:"rw-input",rows:"2",autocomplete:"off",autocapitalize:"sentences",spellcheck:"false","aria-label":"寫出改寫後的句子"});
+    const go=h("button",{class:"btn primary",text:"檢查",onclick:()=>{const v=inp.value.trim();if(!v){inp.focus();return}
+      inp.disabled=true;go.disabled=true;finish(sameAns(v,q.a),v)}});
+    inp.addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();go.click()}});
+    box.append(h("div",{class:"q-inst",text:q.i}),
+      h("div",{class:"row",style:"justify-content:center;gap:8px;flex-wrap:nowrap"},spk(q.s),h("div",{class:"sent",text:q.s})),
+      inp,h("div",{class:"row",style:"justify-content:space-between"},h("span",{class:"small muted",text:"大小寫和標點不影響對錯，縮寫（don't / do not）都可以"}),go));
+    setTimeout(()=>inp.focus(),50)}
+
+  else if(q.k==="O"){
+    const toks=q.s.split(" ").map((t,i)=>({t,i}));
+    let bankList=shuffle(toks);if(bankList.length>1&&bankList.every((x,i)=>x.i===i))bankList.reverse();
+    const ans=[];const bank=h("div",{class:"tray bank"}),out=h("div",{class:"tray","aria-label":"你排出的句子"});
+    const go=h("button",{class:"btn primary",text:"檢查",disabled:true,onclick:()=>{
+      const mine=ans.map(x=>x.t).join(" ");[...bank.children,...out.children].forEach(b=>b.disabled=true);clr.disabled=true;go.disabled=true;
+      finish(normAns(mine)===normAns(q.s),mine)}});
+    const clr=h("button",{class:"btn",text:"全部清除",onclick:()=>{bankList.push(...ans.splice(0));draw()}});
+    const draw=()=>{if(quiz.answered)return;
+      out.replaceChildren(...(ans.length?ans.map(x=>h("button",{class:"tok",text:x.t,onclick:()=>{ans.splice(ans.indexOf(x),1);bankList.push(x);draw()}})):[h("span",{class:"small muted",style:"padding:6px",text:"依照中文意思，點下面的字詞排成英文句子"})]));
+      bank.replaceChildren(...bankList.map(x=>h("button",{class:"tok",text:x.t,onclick:()=>{bankList.splice(bankList.indexOf(x),1);ans.push(x);draw()}})));
+      go.disabled=bankList.length>0};
+    draw();
+    box.append(h("div",{class:"q-inst",text:"把字詞排成正確的英文句子"}),h("div",{class:"q-zh",text:q.zh}),out,bank,
+      h("div",{class:"row",style:"justify-content:flex-end"},clr,go))}
+
+  else if(q.k==="E"){
+    const {toks,from,to}=errTokens(q);
+    let step1=null;
+    const line=h("div",{class:"err-line"});
+    const step2=h("div",{class:"opts1",hidden:true});
+    const inst=h("div",{class:"q-inst",text:"第 1 步：點出句子裡錯誤的地方"});
+    toks.forEach((t,i)=>line.append(h("button",{class:"tok",text:t,onclick:e=>{
+      if(step1!==null)return;step1=i>=from&&i<=to;
+      [...line.children].forEach((b,j)=>{b.disabled=true;if(j>=from&&j<=to)b.classList.add(step1?"hit":"span")});
+      if(!step1)e.currentTarget.classList.add("miss");
+      inst.textContent=step1?`找到了！第 2 步：「${q.bad}」應該改成什麼？`:`錯誤的地方是「${q.bad}」。第 2 步：應該改成什麼？`;
+      step2.hidden=false}})));
+    shuffle(q.o.map((o,i)=>({o,i}))).forEach(({o,i})=>step2.append(h("button",{class:"opt",text:o,onclick:e=>{
+      if(quiz.answered)return;const ok2=i===0;e.currentTarget.classList.add(ok2?"right":"wrong");
+      if(!ok2)[...step2.children].find(b=>b.textContent===q.o[0]).classList.add("right");
+      [...step2.children].forEach(b=>b.disabled=true);
+      finish(step1&&ok2,step1&&ok2?"":(step1?"":"沒找到錯誤位置；")+(ok2?"":"改成 "+o))}})));
+    box.append(inst,line,step2)}
+
+  box.append(fb,h("div",{class:"row spread"},h("button",{class:"btn",text:"結束練習",onclick:()=>{if(quiz.i>0&&!confirm("確定要結束這次練習嗎？已經答的題目不會算成績。"))return;quiz=null;render()}}),next));
+  return box}
+
+/* ---------- 結果 ---------- */
+function Results(){
+  const p=P(),n=quiz.qs.length;
+  if(!quiz.rewarded){quiz.rewarded=true;
+    quiz.tickets=quiz.right*2>=n?(quiz.right===n?2:1):0;p.tickets=(p.tickets||0)+quiz.tickets;
+    if(quiz.right*2>=n)p.quizCount=(p.quizCount||0)+1;
+    p.patBest=p.patBest||{};
+    if(quiz.ids.length===1){const id=quiz.ids[0],b=p.patBest[id];
+      if(!b||quiz.right/n>b.r/b.n||(quiz.right/n===b.r/b.n&&n>b.n))p.patBest[id]={r:quiz.right,n,d:today()}}
+    save();updateHeader();logResult()}
+  const ratio=quiz.right/n;
+  return h("section",{class:"panel"},
+    h("h2",{text:quiz.right===n?"全部答對，太強了！":ratio>=.6?"做得好！繼續保持":"再練一下，下次會更好"}),
+    h("div",{class:"row",style:"align-items:baseline;gap:14px"},h("span",{class:"score-big",text:quiz.score}),h("span",{class:"muted",text:`/ ${quiz.max} 點 · 答對 ${quiz.right} / ${n} 題`})),
+    h("p",{style:"margin:0",text:quiz.tickets?`獲得 ${quiz.tickets} 張抽獎券，回到單字練習站就能抽獎！`:"答對一半以上就能拿到抽獎券，再試一次吧！"}),
+    quiz.wrongs.length?h("div",{style:"display:flex;flex-direction:column;gap:8px"},h("h3",{text:"答錯的題目"}),
+      h("ul",{class:"wrong-list"},...quiz.wrongs.map(({q})=>h("li",{},h("span",{class:"small muted",text:`${QT[q.k].name}・句型 ${q.pid}`}),
+        h("div",{class:"row",style:"gap:8px;flex-wrap:nowrap"},spk(answerText(q)),h("span",{class:"en",text:answerText(q)})))))):null,
+    h("div",{class:"row"},
+      quiz.wrongs.length?h("button",{class:"btn primary",text:"只練答錯的題目",onclick:()=>{const w=quiz.wrongs.map(x=>x.q);const old=quiz;
+        quiz={ids:old.ids,filter:"retry",label:old.label+"（錯題）",qs:shuffle(w),i:0,score:0,right:0,max:w.reduce((a,q)=>a+QT[q.k].pts,0),wrongs:[],answered:false,done:false,retry:true};render()}}):null,
+      h("button",{class:quiz.wrongs.length?"btn":"btn primary",text:"再練一次",onclick:()=>startQuiz(quiz.ids,quiz.filter==="retry"?"all":quiz.filter,quiz.label)}),
+      h("button",{class:"btn",text:"回到句型列表",onclick:()=>{quiz=null;view=curPat?"pat":"home";render()}})))}
+function logResult(){
+  const p=P();if(!CLOUD_ON()||!p||!p.pinH||!quiz)return;
+  const id=quiz.ids.length===1?quiz.ids[0]:"G"+grade;
+  cloudPost({action:"result",id:S.who,pin:p.pinH,r:{setId:"PAT-"+id,setName:"句型 "+quiz.label,
+    mode:quiz.filter==="all"||quiz.filter==="retry"?"句型練習":"句型・"+QT[quiz.filter].name,
+    score:quiz.score,max:quiz.max,right:quiz.right,n:quiz.qs.length,wrong:quiz.wrongs.map(w=>`${w.q.pid} ${QT[w.q.k].name}：${answerText(w.q)}`.slice(0,80)),task:""}}).catch(()=>{})}
+
+render();
+if(P())syncDown();
+</script>
+</body></html>
