@@ -1,0 +1,239 @@
+@P 7-01|be 動詞 am / is / are|I am… / He is… / They are…
+!主詞是 I 用 am；he、she、it 和單數名詞用 is；you、we、they 和複數名詞用 are。
+!口訣：I 用 am，you 用 are，is 跟著 he、she、it。
+EX|I am a junior high school student.|我是國中生。
+EX|My sister is a nurse.|我姊姊是護理師。
+EX|Tom and Amy are good friends.|Tom 和 Amy 是好朋友。
+F|My brother ___ twelve years old.|is;are;am|0|my brother 是單數，用 is。
+F|You and I ___ in the same class.|are;is;am|0|You and I 是複數，用 are。
+F|I ___ very hungry now.|am;is;are|0|主詞 I 用 am。
+F|The books on the desk ___ mine.|are;is;am|0|books 是複數，用 are。
+R|改成否定句|She is a teacher.|She is not a teacher.
+R|改成疑問句|They are in the library.|Are they in the library?
+R|改成疑問句|Your father is busy today.|Is your father busy today?
+O|我的貓很可愛。|My cat is very cute.
+O|他們是我的同學。|They are my classmates.
+O|你是新同學嗎？|Are you a new student?
+E|He are my best friend.|are|is;am;be|主詞 he 是第三人稱單數，用 is。
+E|My parents is at home now.|is|are;am;be|parents 是複數，用 are。
+E|I is from Hualien.|is|am;are;be|主詞 I 用 am。
+
+@P 7-02|人稱代名詞與所有格|I / me / my / mine
+!主格放在動詞前面當主詞（I, he, she…）；受格放在動詞或介系詞後面（me, him, her…）。
+!所有格後面一定接名詞（my book）；所有格代名詞自己就能代替「誰的東西」（mine, his, hers）。
+EX|This is my bag, and that bag is yours.|這是我的包包，那個包包是你的。
+EX|I like her, and she likes me too.|我喜歡她，她也喜歡我。
+EX|Their house is bigger than ours.|他們的房子比我們的大。
+F|This is Amy. ___ is my cousin.|She;Her;Hers|0|放在句首當主詞，用主格 She。
+F|Please give ___ the book.|me;I;my|0|動詞 give 後面用受格 me。
+F|Is this ___ pen?|your;you;yours|0|後面接名詞 pen，用所有格 your。
+F|That bike is not mine. It's ___.|his;him;he|0|後面沒有名詞，用所有格代名詞 his。
+R|把畫線的部分改成代名詞（Tom and I）|Tom and I are good friends.|We are good friends.
+R|用所有格代名詞改寫（my eraser）|This is my eraser.|This eraser is mine.
+R|把畫線的部分改成代名詞（the dog）|I love the dog.|I love it.
+O|那是他們的教室。|That is their classroom.
+O|她每天都幫助我。|She helps me every day.
+O|這本書是我的。|This book is mine.
+E|Him is my brother.|Him|He;His;Himself|放在句首當主詞，要用主格 He。
+E|Please help I with my homework.|I|me;my;mine|動詞 help 後面用受格 me。
+E|This is her's pencil case.|her's|her;hers;she|所有格 her 後面直接接名詞，沒有 her's。
+
+@P 7-03|指示代名詞 this / that / these / those|This is… / Those are…
+!this（這個）、that（那個）指單數；these（這些）、those（那些）指複數。
+!近的用 this / these，遠的用 that / those。後面的 be 動詞和名詞要配合單複數。
+EX|This is my new phone.|這是我的新手機。
+EX|Those are my grandparents.|那些是我的祖父母。
+EX|Are these your shoes?|這些是你的鞋子嗎？
+F|___ are my friends over there.|Those;That;This|0|在遠處而且是複數 friends，用 Those。
+F|Look at ___ birds in the tree.|those;that;this|0|birds 是複數，在樹上（遠處），用 those。
+F|___ is my seat. Please don't sit here.|This;These;Those|0|seat 是單數，就在這裡，用 This。
+F|These apples ___ very sweet.|are;is;am|0|These apples 是複數，用 are。
+R|改成複數句|This is a book.|These are books.
+R|改成複數句|That is my cousin.|Those are my cousins.
+R|改成疑問句|These are your socks.|Are these your socks?
+O|那些是誰的狗？|Whose dogs are those?
+O|這是你的雨傘嗎？|Is this your umbrella?
+O|這些花很漂亮。|These flowers are beautiful.
+E|These is my pencils.|is|are;am;be|these 是複數，用 are。
+E|That are my teacher.|are|is;am;be|that 是單數，用 is。
+E|Look at this shoes!|this|these;that;it|shoes 是複數，用 these。
+
+@P 7-04|現在簡單式（一般動詞）|He plays… / They play…
+!描述習慣、事實或經常做的事，常搭配 every day、on Sundays 等時間。
+!主詞是第三人稱單數（he, she, it, Tom）時，動詞要加 -s / -es；其他主詞用原形動詞。
+EX|I get up at six every morning.|我每天早上六點起床。
+EX|My mother cooks dinner for us.|我媽媽為我們煮晚餐。
+EX|Amy watches TV after school.|Amy 放學後看電視。
+F|My dad ___ to work by bus.|goes;go;going|0|主詞 my dad 是第三人稱單數，go 要加 -es。
+F|We ___ English on Mondays.|have;has;having|0|主詞 we 用原形 have。
+F|The cat ___ on the sofa every afternoon.|sleeps;sleep;sleeping|0|the cat 是第三人稱單數，加 -s。
+F|My brother ___ his homework after dinner.|does;do;doing|0|第三人稱單數，do 變成 does。
+R|把主詞改成 She|I like music.|She likes music.
+R|把主詞改成 My sister|We study in the library.|My sister studies in the library.
+R|把主詞改成 Tom|They watch movies on Fridays.|Tom watches movies on Fridays.
+O|他每天早上喝牛奶。|He drinks milk every morning.
+O|我們星期六去游泳。|We go swimming on Saturdays.
+O|她很會說英文。|She speaks English very well.
+E|She go to school by bike.|go|goes;going;went|主詞 she 是第三人稱單數，動詞加 -es。
+E|My friends likes basketball.|likes|like;liking;to like|friends 是複數，用原形 like。
+E|He study English every night.|study|studies;studying;studys|第三人稱單數，study 改成 studies。
+
+@P 7-05|現在簡單式的否定與疑問（do / does）|I don't… / Does he…?
+!否定：主詞 + don't / doesn't + 原形動詞。疑問：Do / Does + 主詞 + 原形動詞？
+!主詞是第三人稱單數用 does / doesn't，而且後面的動詞要回到原形（不加 -s）。
+EX|I don't like carrots.|我不喜歡紅蘿蔔。
+EX|Does your brother play basketball?|你哥哥打籃球嗎？
+EX|She doesn't eat meat.|她不吃肉。
+F|___ your sister like cats?|Does;Do;Is|0|主詞 your sister 是單數，用 Does。
+F|We ___ have class on Sundays.|don't;doesn't;aren't|0|主詞 we 用 don't。
+F|He doesn't ___ coffee.|drink;drinks;drinking|0|doesn't 後面接原形動詞 drink。
+F|___ you know the answer?|Do;Does;Are|0|主詞 you 用 Do。
+R|改成否定句|He likes apples.|He doesn't like apples.
+R|改成疑問句|They live in Taipei.|Do they live in Taipei?
+R|改成疑問句|Amy plays the piano.|Does Amy play the piano?
+O|我爸爸不抽菸。|My father doesn't smoke.
+O|你每天走路上學嗎？|Do you walk to school every day?
+O|她不喜歡下雨天。|She doesn't like rainy days.
+E|Does she likes music?|likes|like;liking;liked|Does 後面的動詞用原形 like。
+E|He don't have a bike.|don't|doesn't;isn't;didn't|主詞 he 是第三人稱單數，用 doesn't。
+E|Do your mother cook every day?|Do|Does;Is;Are|主詞 your mother 是單數，用 Does。
+
+@P 7-06|Wh- 疑問詞|What / Who / Where / When / How…?
+!what 問「什麼」、who 問「誰」、where 問「哪裡」、when 問「什麼時候」、how 問「如何、怎麼樣」、why 問「為什麼」。
+!疑問詞放句首，後面接 be 動詞或 do / does + 主詞。
+EX|What is your name?|你叫什麼名字？
+EX|Where do you live?|你住在哪裡？
+EX|How do you go to school?|你怎麼去上學？
+F|___ is your birthday? It's in May.|When;Where;Who|0|回答是時間，用 When。
+F|___ is that girl? She is my sister.|Who;What;Where|0|回答是人，用 Who。
+F|___ do you like English? Because it's fun.|Why;What;How|0|回答用 Because，問原因用 Why。
+F|___ is the bookstore? It's next to the bank.|Where;When;What|0|回答是地點，用 Where。
+R|針對畫線部分發問（by bus）|She goes to school by bus.|How does she go to school?
+R|針對畫線部分發問（in Hualien）|They live in Hualien.|Where do they live?
+R|針對畫線部分發問（at seven）|We have dinner at seven.|When do you have dinner?||What time do you have dinner?
+O|你最喜歡的顏色是什麼？|What is your favorite color?
+O|誰是你的英文老師？|Who is your English teacher?
+O|你為什麼遲到？|Why are you late?
+E|Where you live?|you|do you;are you;does you|一般動詞的問句要加 do：Where do you live?
+E|What does he likes?|likes|like;liking;to like|does 後面接原形動詞 like。
+E|Who are that man?|are|is;am;do|that man 是單數，用 is。
+
+@P 7-07|There is / There are|There is a… / There are some…
+!表示「某處有某物」。單數或不可數名詞用 There is；複數名詞用 There are。
+!否定：There isn't / There aren't；疑問：Is there…? / Are there…?
+EX|There is a cat under the table.|桌子底下有一隻貓。
+EX|There are thirty students in my class.|我們班有三十個學生。
+EX|Is there any milk in the fridge?|冰箱裡有牛奶嗎？
+F|There ___ two banks on this street.|are;is;am|0|two banks 是複數，用 are。
+F|There ___ some water in the bottle.|is;are;be|0|water 是不可數名詞，用 is。
+F|___ there a park near your house?|Is;Are;Do|0|a park 是單數，用 Is。
+F|There ___ any students in the classroom now.|aren't;isn't;don't|0|students 是複數，否定用 aren't。
+R|改成否定句|There is a dog in the yard.|There isn't a dog in the yard.||There is not a dog in the yard.
+R|改成疑問句|There are some apples on the table.|Are there any apples on the table?
+R|改成複數句（three）|There is a bird in the tree.|There are three birds in the tree.
+O|我家附近有一家便利商店。|There is a convenience store near my house.
+O|盒子裡有很多鉛筆。|There are many pencils in the box.
+O|你的房間裡有電腦嗎？|Is there a computer in your room?
+E|There are a book on the desk.|are|is;am;be|a book 是單數，用 is。
+E|There is five people in my family.|is|are;am;be|five people 是複數，用 are。
+E|There have many trees in the park.|have|are;is;has|表示「某處有」要用 There are，不用 have。
+
+@P 7-08|現在進行式|be 動詞 + V-ing
+!表示「現在正在做」的動作，常搭配 now、look、listen。
+!結構：主詞 + am / is / are + V-ing。字尾 e 去 e 加 ing（make → making）；短母音要重複字尾（run → running）。
+EX|I am doing my homework now.|我現在正在寫功課。
+EX|Look! The baby is sleeping.|你看！寶寶正在睡覺。
+EX|Are they playing basketball?|他們正在打籃球嗎？
+F|Listen! Someone ___ at the door.|is knocking;knocks;knock|0|Listen! 表示正在發生，用現在進行式 is knocking。
+F|My parents ___ dinner in the kitchen now.|are cooking;is cooking;cook|0|now 表示正在做，主詞複數用 are cooking。
+F|Tom is ___ in the pool.|swimming;swiming;swim|0|swim 要重複 m 再加 ing。
+F|What ___ you doing?|are;do;is|0|現在進行式的疑問句：What are you doing?
+R|改成現在進行式（now）|She reads a book.|She is reading a book now.
+R|改成否定句|They are watching TV.|They aren't watching TV.||They are not watching TV.
+R|改成疑問句|He is writing a letter.|Is he writing a letter?
+O|我妹妹正在畫畫。|My sister is drawing a picture.
+O|你們現在在做什麼？|What are you doing now?
+O|外面正在下雨。|It is raining outside.
+E|Look! The boy is run fast.|run|running;runs;ran|進行式要用 V-ing：running。
+E|She cooking dinner now.|cooking|is cooking;cooks;cook|進行式需要 be 動詞：is cooking。
+E|We are makeing a cake.|makeing|making;make;makes|make 去 e 再加 ing：making。
+
+@P 7-09|祈使句|Please… / Don't… / Let's…
+!直接用原形動詞開頭，表示命令、請求或建議。加 Please 比較有禮貌。
+!否定用 Don't + 原形動詞；邀請大家一起做用 Let's + 原形動詞。
+EX|Please open the window.|請打開窗戶。
+EX|Don't run in the hallway.|不要在走廊奔跑。
+EX|Let's go to the movies tonight.|我們今晚去看電影吧。
+F|___ quiet, please. The baby is sleeping.|Be;Is;Are|0|祈使句用原形，be 動詞的原形是 Be。
+F|___ be late for school.|Don't;Not;Doesn't|0|否定祈使句用 Don't。
+F|Let's ___ a song together.|sing;singing;to sing|0|Let's 後面接原形動詞。
+F|Please ___ your books to page ten.|open;opens;opening|0|祈使句用原形動詞 open。
+R|改成否定祈使句|Talk in class.|Don't talk in class.
+R|改成 Let's 開頭的句子|We can play basketball.|Let's play basketball.
+R|加上 Please 改成有禮貌的請求|Close the door.|Please close the door.||Close the door, please.
+O|請坐下。|Please sit down.
+O|不要在這裡游泳。|Don't swim here.
+O|我們一起吃午餐吧。|Let's have lunch together.
+E|Don't to touch the dog.|to touch|touch;touching;touches|Don't 後面接原形動詞 touch。
+E|Let's goes home.|goes|go;going;to go|Let's 後面接原形動詞 go。
+E|Please is careful.|is|be;are;am|祈使句用原形 be：Please be careful.
+
+@P 7-10|助動詞 can|can + 原形動詞
+!can 表示「能夠、會」，也可以用來請求許可（Can I…?）。
+!不管主詞是誰，can 後面都接原形動詞。否定是 can't（cannot）。
+EX|My brother can swim very fast.|我哥哥游泳游得很快。
+EX|I can't speak Japanese.|我不會說日文。
+EX|Can I use your pen?|我可以用你的筆嗎？
+F|She can ___ the piano well.|play;plays;playing|0|can 後面接原形動詞 play。
+F|___ you help me, please?|Can;Do;Are|0|請求幫忙用 Can you…?
+F|Penguins ___ fly.|can't;don't can;not can|0|can 的否定是 can't。
+F|Can he ___ Chinese?|speak;speaks;speaking|0|Can 問句的動詞用原形。
+R|改成否定句|My cat can open the door.|My cat can't open the door.||My cat cannot open the door.
+R|改成疑問句|They can come to the party.|Can they come to the party?
+R|用 can 改寫（I know how to ride a bike）|I know how to ride a bike.|I can ride a bike.
+O|我可以借你的字典嗎？|Can I borrow your dictionary?
+O|她會做蛋糕。|She can make cakes.
+O|我今天不能出去玩。|I can't go out to play today.
+E|He can plays the guitar.|plays|play;playing;to play|can 後面接原形動詞 play。
+E|Do you can swim?|Do you can|Can you;Are you can;Can do you|can 本身就能放句首發問：Can you swim?
+E|She cans dance well.|cans|can;could;is can|can 不因主詞改變，不加 s。
+
+@P 7-11|頻率副詞|always / usually / often / sometimes / never
+!表示「多常」做一件事：always（總是）> usually（通常）> often（常常）> sometimes（有時）> never（從不）。
+!位置：放在一般動詞前面、be 動詞後面。
+EX|I always brush my teeth before bed.|我睡前總是會刷牙。
+EX|He is often late for school.|他上學常常遲到。
+EX|We sometimes eat out on weekends.|我們週末有時候會外出吃飯。
+F|She ___ drinks coffee. She doesn't like it.|never;always;usually|0|她不喜歡咖啡，所以是從不喝：never。
+F|I ___ walk to school. I take the bus every day.|never;always;usually|0|每天都搭公車，所以從不走路：never。
+F|___ do you go to the library? Twice a week.|How often;How long;How many|0|問「多常」用 How often。
+F|Tom ___ walks to school, but today he takes a bus.|usually;never;not|0|平常走路，今天例外，所以用 usually。
+R|把 always 放進句中正確位置|I get up early.|I always get up early.
+R|把 often 放進句中正確位置|She is happy.|She is often happy.
+R|針對畫線部分發問（three times a week）|He plays tennis three times a week.|How often does he play tennis?
+O|我們從不在教室吃東西。|We never eat in the classroom.
+O|我媽媽通常七點做晚餐。|My mother usually makes dinner at seven.
+O|你多常打掃房間？|How often do you clean your room?
+E|She goes always to bed at ten.|goes always|always goes;goes alway;always go|頻率副詞放在一般動詞前面：always goes。
+E|He never is late.|never is|is never;never are;is nevers|頻率副詞放在 be 動詞後面：is never。
+E|I sometimes am tired after school.|sometimes am|am sometimes;sometime am;am sometime|頻率副詞放在 be 動詞後面：am sometimes。
+
+@P 7-12|How many / How much|How many + 複數名詞 / How much + 不可數名詞
+!How many 問「可數名詞」的數量，後面接複數名詞。How much 問「不可數名詞」的量，也可以問價錢。
+!例如：How many books…? / How much water…? / How much is this shirt?
+EX|How many students are there in your class?|你們班有多少學生？
+EX|How much milk do you drink every day?|你每天喝多少牛奶？
+EX|How much is this T-shirt?|這件 T 恤多少錢？
+F|How ___ apples do you want?|many;much;long|0|apples 是可數複數，用 How many。
+F|How ___ money do you have?|much;many;old|0|money 不可數，用 How much。
+F|How much ___ these shoes?|are;is;do|0|問價錢，shoes 是複數，用 are。
+F|How many ___ do you have?|brothers;brother;brothers's|0|How many 後面接複數名詞。
+R|針對數量發問（five）|I have five pencils.|How many pencils do you have?
+R|針對價錢發問（200 dollars）|The book is 200 dollars.|How much is the book?
+R|針對數量發問（a lot of）|There is a lot of juice in the bottle.|How much juice is there in the bottle?
+O|你家有幾個人？|How many people are there in your family?
+O|那支手機多少錢？|How much is that phone?
+O|你需要多少時間？|How much time do you need?
+E|How much books do you read?|much|many;more;lot|books 是可數名詞，用 many。
+E|How many water do you drink?|many|much;more;lots|water 不可數，用 much。
+E|How many student are there?|student|students;studentes;a student|How many 後面接複數名詞。

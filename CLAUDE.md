@@ -1,0 +1,68 @@
+# 單字練習站／句型練習站
+
+花蓮國中英文老師給學生用的練習網站，部署在 GitHub Pages：
+- 單字練習站：https://lucy9590850.github.io/vocab/
+- 句型練習站：https://lucy9590850.github.io/vocab/patterns.html
+- 老師後台：https://lucy9590850.github.io/vocab/#teacher
+
+使用者是老師，用繁體中文（台灣用語）溝通。回覆用淺白的話說明做了什麼，不要丟一堆技術名詞。給學生看的文字要親切、簡短、鼓勵性。
+
+## 檔案在哪裡
+
+| 檔案 | 用途 |
+|---|---|
+| `src/vocab.html` | **單字練習站的原始碼**（HTML＋CSS＋JS 全在一個檔，沒有 doctype/head）。所有單字資料也在這裡。 |
+| `src/patterns/page.html` | 句型練習頁的樣板。`/*VOCAB_CSS*/` 會換成 vocab.html 的 `<style>`，`/*PAT_JSON*/` 會換成句型資料。 |
+| `src/patterns/g7.txt` `g8.txt` `g9.txt` | 七、八、九年級句型與題目（格式見下方）。 |
+| `cloud/Code.gs` | Google Apps Script 後端（雲端帳號、廣場、練習紀錄、老師任務）。密碼是佔位字，**不要把老師真正的密碼寫進來**。 |
+| `tools/build.py` | 檢查內容並建置 `index.html`、`patterns.html`。 |
+| `index.html` `patterns.html` | **建置出來的檔案**，GitHub Pages 直接提供給學生。不要手改，改 `src/` 再建置。 |
+
+## 工作流程
+
+1. 只改 `src/` 和 `cloud/` 裡的檔案。
+2. 執行 `python3 tools/build.py`。它會檢查句型格式、兩頁 JS 語法、兩頁雲端網址是否一致，通過才會寫出 `index.html`、`patterns.html`。
+3. 用瀏覽器看過改到的畫面（手機寬度 400px 也要看）。本機預覽：`python3 -m http.server 8000` 後開 http://localhost:8000/ 。注意雲端功能只在 `*.github.io` 網域啟用，本機看不到廣場和雲端備份。
+4. commit 訊息用中文，簡短說明給老師看得懂的改動。推到 `main` 後，GitHub Pages 約 1–2 分鐘更新。
+5. 改了 `cloud/Code.gs` 時，GitHub 不會自動更新 Google 那邊：要請老師把整份程式碼貼到試算表的「擴充功能 → Apps Script」，**保留她自己那行 `TEACHER_PASSWORD`**，再「部署 → 管理部署作業 → 編輯 → 版本：新版本 → 部署」。如果部署網址變了，`src/vocab.html` 和 `src/patterns/page.html` 的 `const CLOUD={url:"..."}` 都要換。
+
+## 程式架構重點（src/vocab.html）
+
+- 沒有框架。`h(tag, attrs, ...kids)` 建 DOM；`render()` 依 `tab` 重畫整個 `#view`。分頁：learn 學習、quiz 檢測、style 造型、draw 抽獎、plaza 廣場、sets 單字集；網址有 `#teacher` 時改顯示老師後台 `TeacherApp()`。
+- 全部狀態在 `S`，存在 localStorage 的 `"vocab-site"`；目前學生是 `P()`。改了學生資料要呼叫 `save()`（會更新 `p.u` 並排程雲端同步）。
+- 雲端同步的欄位清單是 `PKEYS`，**vocab.html 和 patterns/page.html 各有一份，新增欄位兩邊都要加**。兩頁同網域、共用同一份 localStorage，靠 `storage` 事件互相更新。
+- 題型與點數 `TYPES`：listen 10、meaning 15、speak 20、spell 30、order 40，用提示只拿一半。答對一半以上得 1 張抽獎券，全對 2 張；`p.quizCount` 累積到 100 次解鎖紋面（`earn:100` 的道具）。句型頁沿用同樣規則（填空 10、重組 15、找錯 15、改寫 20）。
+- 道具 `ITEMS`：稀有度 N/R/SR/SSR/UR，季節道具用 MM-DD 區間，泰雅族道具附文化說明。造型只有一種畫風（flat），只有淺色主題。
+- 1200 單字很多，清單採分頁（每頁 50）、例句點開才產生、搜尋有防抖。新增大量內容時注意效能。
+- 語音：`say()` 用瀏覽器語音合成，`VOICE_RANK` 挑最自然的聲音。說的題型用 SpeechRecognition（Chrome／Edge 支援；嵌在別的網頁或預覽框裡時麥克風常被擋，要用正式網址測）。
+- 成績送老師：Google 表單（`FORM`）＋ Apps Script 的 `action:'result'`。句型頁的紀錄代號是 `PAT-句型編號`。
+
+## 單字資料格式
+
+在 `src/vocab.html`：`LESSONS7`（七年級）、`LESSONS`（八年級）、`LESSONS9`（九年級）、`LESSONS1200`，以及各年級總複習 `ALL7/ALL8/ALL9/ALL1200`。順序由 `BUILTIN` 決定。每課：
+
+```js
+{"id":"G7L1","name":"第 1 課","grade":"7","builtin":true,"words":[
+  {"w":"family","m":"家庭；家人","x":"I’m from a big family.","t":"我來自一個大家庭。","a":"family"}
+]}
+```
+`w` 單字、`m` 中文、`x` 例句、`t` 例句中文、`a` 單字在例句裡實際出現的樣子（例如 child → children），用來在例句中標示單字。1200 表另有 `f`（完整詞性與中文）。課別 id 不可以重複，也不要改舊 id（學生的最佳成績和老師任務用 id 對應）。
+
+## 句型資料格式（src/patterns/g*.txt）
+
+```
+@P 7-01|be 動詞 am / is / are|I am… / He is… / They are…     ← 編號|名稱|公式
+!說明文字（一行一點，可多行）
+EX|英文例句|中文翻譯                                          ← 至少 2 句
+F|My brother ___ twelve years old.|is;are;am|0|解說         ← 填空：正確答案放第一個，答案欄固定 0
+R|改成否定句|She is a teacher.|She is not a teacher.||可接受的另一種答案
+O|中文句子|English sentence.                                 ← 重組：照空格切成字卡
+E|He are my best friend.|are|is;am;be|解說                  ← 找錯：錯字|正確改法放第一個;其他選項
+```
+每個句型固定 4 題填空、3 題改寫、3 題重組、3 題找錯。改寫題比對時不分大小寫、忽略標點，縮寫和完整寫法都算對（don't = do not）。找錯的錯字如果在句子出現兩次，程式取最後一次。要「刪除」某字時正確選項寫 `(刪除 so)`。
+
+## 注意事項
+
+- 課本課文和插圖有著作權，網站公開在網路上：單字和自編例句可以，整篇課文不要放上來。
+- 不要放學生個資或老師密碼到這個 repo（它是公開的）。
+- 大改動前先確認老師要的範圍；小修正直接做完再說明。

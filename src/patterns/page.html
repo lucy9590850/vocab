@@ -1,0 +1,340 @@
+<title>句型練習站</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Huninn&family=Noto+Sans+TC:wght@400;500;700&display=swap">
+/*VOCAB_CSS*/
+<style>
+.grades.g3{grid-template-columns:repeat(3,1fr)}
+.back-link{position:relative;display:inline-flex;align-items:center;gap:6px;background:#fff;color:#3b2a1e;text-decoration:none;font-weight:700;font-size:.9rem;
+  padding:6px 14px;border-radius:999px;box-shadow:0 3px 0 rgba(168,101,10,.3)}
+.back-link:hover{transform:translateY(-1px)}
+.me-plain{position:relative;display:flex;flex-direction:column;align-items:flex-end;gap:2px;font-size:.85rem}
+.me-plain b{font-size:.95rem}
+.me-plain .nums{display:flex;gap:8px;font-family:"Baloo 2",var(--body);font-weight:800;font-variant-numeric:tabular-nums}
+.me-plain .nums span{background:#fff;color:#a8650a;border-radius:999px;padding:1px 10px}
+.pat-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
+.pat-card{font:inherit;text-align:left;cursor:pointer;border:2px solid var(--line);background:var(--surface);color:var(--ink);border-radius:18px;padding:12px 14px;
+  display:flex;flex-direction:column;gap:6px;box-shadow:0 4px 0 var(--line);transition:transform .15s}
+.pat-card:hover{transform:translateY(-2px);border-color:var(--accent)}
+.pat-card .num{font-family:"Baloo 2",var(--body);font-weight:800;color:var(--accent);font-size:.85rem}
+.pat-card h3{font-size:1rem;line-height:1.35}
+.pat-card .fx{font-family:"Baloo 2",var(--body);font-size:.9rem;color:var(--muted);line-height:1.35}
+.pat-card .best{align-self:flex-start;font-size:.75rem;font-weight:700;padding:1px 9px;border-radius:999px;background:var(--sunk);color:var(--muted)}
+.pat-card .best.good{background:var(--ok-soft);color:var(--ok)}
+.formula{font-family:"Baloo 2",var(--body);font-weight:700;font-size:1.25rem;background:var(--accent-soft);color:var(--ink);border-left:6px solid var(--accent);
+  border-radius:12px;padding:10px 14px;line-height:1.4}
+.explain{margin:0;padding-left:1.2em;display:flex;flex-direction:column;gap:4px}
+.ex-row{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-top:1px dashed var(--line)}
+.ex-row:first-child{border-top:0}
+.ex-row .en{font-family:"Baloo 2",var(--body);font-weight:700;font-size:1.08rem;line-height:1.35}
+.ex-row .zh{color:var(--muted);font-size:.9rem}
+.icon-btn{flex:none;width:36px;height:36px;border-radius:50%;border:2px solid var(--line);background:var(--surface);color:var(--accent);display:grid;place-items:center;cursor:pointer;padding:0}
+.icon-btn svg{width:18px;height:18px}
+.icon-btn:hover{border-color:var(--accent)}
+.sent{font-family:"Baloo 2",var(--body);font-weight:700;font-size:1.3rem;line-height:1.5;text-align:center;text-wrap:balance}
+.sent .blank{display:inline-block;min-width:3.5em;border-bottom:3px solid var(--accent);color:var(--accent)}
+.q-inst{text-align:center;color:var(--muted);font-size:.95rem}
+.q-zh{text-align:center;font-family:var(--round);font-size:1.25rem}
+.opts1{display:grid;grid-template-columns:1fr;gap:10px}
+.opts1 .opt{font-size:1.1rem}
+.rw-input{font:inherit;font-family:"Baloo 2",var(--body);font-size:1.15rem;width:100%;min-height:3.2em;padding:10px 12px;border-radius:14px;border:2px solid var(--line);resize:vertical;color:var(--ink);background:var(--surface)}
+.rw-input:focus{outline:none;border-color:var(--accent)}
+.err-line{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+.err-line .tok{font-family:"Baloo 2",var(--body);font-weight:700;font-size:1.1rem}
+.err-line .tok.hit{border-color:var(--ok);background:var(--ok-soft);box-shadow:0 2px 0 var(--ok)}
+.err-line .tok.miss{border-color:var(--bad);background:var(--bad-soft);box-shadow:0 2px 0 var(--bad);animation:shake .35s}
+.err-line .tok.span{border-color:var(--ok);background:var(--ok-soft)}
+.err-line .tok:disabled{cursor:default}
+.fb-detail{display:flex;flex-direction:column;gap:4px;width:100%;color:var(--ink)}
+.fb-detail .en{font-family:"Baloo 2",var(--body);font-weight:700;font-size:1.05rem}
+.type-chips{display:flex;flex-wrap:wrap;gap:8px}
+.wrong-list{display:flex;flex-direction:column;gap:8px;margin:0;padding:0;list-style:none}
+.wrong-list li{background:var(--sunk);border-radius:12px;padding:8px 12px;display:flex;flex-direction:column;gap:2px}
+.wrong-list .en{font-family:"Baloo 2",var(--body);font-weight:700}
+input,select,textarea{font:inherit}
+</style>
+
+<div class="app">
+  <header>
+    <div class="brand">
+      <span class="logo" aria-hidden="true">Ss</span>
+      <div class="brand-text"><h1>句型練習站</h1><span>看懂句型、填空改寫，把句子說對寫對</span></div>
+    </div>
+    <div class="row" style="position:relative;gap:10px;flex-wrap:wrap;justify-content:flex-end">
+      <div class="me-plain" id="me"></div>
+      <a class="back-link" id="backLink" href="./">← 單字練習站</a>
+    </div>
+  </header>
+  <div class="grades g3" id="gradeBar" role="tablist" aria-label="選擇年級"></div>
+  <main id="view"></main>
+</div>
+<div class="toast" id="toast" hidden></div>
+
+<script>
+const PATS=/*PAT_JSON*/;
+const GR=[{id:"7",name:"七年級",sub:"基礎句型"},{id:"8",name:"八年級",sub:"時態與比較"},{id:"9",name:"九年級",sub:"進階句型"}];
+const QT={F:{name:"句型填空",pts:10},O:{name:"中翻英重組",pts:15},E:{name:"找出錯誤",pts:15},R:{name:"句子改寫",pts:20}};
+const ICON_SPK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>';
+
+/* ---------- 共用帳號：跟單字練習站同一份資料 ---------- */
+let S;
+function loadS(){try{S=JSON.parse(localStorage.getItem("vocab-site"))||{}}catch(e){S={}}S.profiles=S.profiles||{}}
+loadS();
+const P=()=>S.who&&S.profiles[S.who]||null;
+const save=(dirty=true)=>{if(dirty){const p=P();if(p)p.u=Date.now()}
+  try{const cur=JSON.parse(localStorage.getItem("vocab-site")||"{}");cur.profiles=cur.profiles||{};
+    if(S.who)cur.profiles[S.who]=S.profiles[S.who];localStorage.setItem("vocab-site",JSON.stringify(cur))}catch(e){}
+  if(dirty)scheduleSync()};
+window.addEventListener("storage",e=>{if(e.key!=="vocab-site")return;const who=S.who;loadS();
+  if(S.who!==who){quiz=null;view="home"}if(!(quiz&&!quiz.done))render();else updateHeader()});
+
+/* ---------- helpers ---------- */
+function h(tag,attrs={},...kids){const e=document.createElement(tag);
+  for(const[k,v]of Object.entries(attrs)){if(v==null||v===false)continue;
+    if(k.startsWith("on"))e.addEventListener(k.slice(2),v);else if(k==="class")e.className=v;else if(k==="text")e.textContent=v;else if(k==="html")e.innerHTML=v;else e.setAttribute(k,v===true?(k.startsWith("aria-")?"true":""):v)}
+  kids.flat().forEach(c=>c!=null&&c!==false&&e.append(c));return e}
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+let toastT;function toast(t){const el=document.getElementById("toast");el.textContent=t;el.hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>el.hidden=true,2600)}
+const today=()=>{const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`};
+
+/* ---------- 發音 ---------- */
+let voices=[];
+function loadVoices(){try{voices=speechSynthesis.getVoices()}catch(e){}}
+if("speechSynthesis"in window){loadVoices();speechSynthesis.onvoiceschanged=loadVoices}
+const VOICE_RANK=[/natural/i,/google us english/i,/(premium|enhanced)/i,/google uk english/i,/(aria|jenny|guy|ava|andrew|emma|brian)/i,/(samantha|alex|karen|daniel|moira)/i];
+const enVoices=()=>voices.filter(v=>/^en([-_]|$)/i.test(v.lang));
+function pickVoice(){const list=enVoices();if(S.voice){const v=list.find(v=>v.name===S.voice);if(v)return v}
+  const us=list.filter(v=>/en[-_]US/i.test(v.lang));
+  for(const re of VOICE_RANK){const v=us.find(v=>re.test(v.name))||list.find(v=>re.test(v.name));if(v)return v}
+  return us[0]||list[0]||null}
+function say(text,rate=.9){
+  if(!("speechSynthesis"in window)){toast("這個瀏覽器不支援發音");return}
+  if(!voices.length)loadVoices();
+  speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);const v=pickVoice();
+  u.lang=v?v.lang:"en-US";if(v)u.voice=v;u.rate=rate;speechSynthesis.speak(u)}
+const spk=(text,label="播放發音")=>h("button",{class:"icon-btn","aria-label":label,title:label,html:ICON_SPK,onclick:e=>{e.stopPropagation();say(text)}});
+
+/* ---------- 雲端（只在 GitHub Pages 啟用） ---------- */
+const CLOUD={url:"https://script.google.com/macros/s/AKfycbz7_x5_evFDC67VHQZtVzKkpaKZdLqwvBieZK32TCoOd8obkP13DGPxbl0CyN-N74RKRQ/exec"};
+const CLOUD_ON=()=>!!CLOUD.url&&/\.github\.io$/i.test(location.hostname);
+const cloudGet=params=>fetch(CLOUD.url+"?"+new URLSearchParams(params)).then(r=>r.json());
+const cloudPost=obj=>fetch(CLOUD.url,{method:"POST",body:JSON.stringify(obj)}).then(r=>r.json());
+const PKEYS=["points","earned","tickets","owned","wear","art","best","review","log","claimed","created","quizCount","rpsPaid","rpsDay","matchBest","matchDay","tasksDone","patBest"];
+function packProfile(p){const d={};PKEYS.forEach(k=>d[k]=p[k]);d.log=(p.log||[]).slice(0,20).map(e=>{const x=Object.assign({},e);delete x.report;return x});return d}
+let syncTimer=null;
+function scheduleSync(){if(!CLOUD_ON())return;const p=P();if(!p||!p.pinH)return;clearTimeout(syncTimer);syncTimer=setTimeout(syncUp,2500)}
+function syncUp(){const p=P(),id=S.who;if(!CLOUD_ON()||!p||!p.pinH)return Promise.resolve();
+  return cloudPost({action:"save",id,pin:p.pinH,name:p.name,cls:p.cls,seat:p.seat,u:p.u||Date.now(),data:packProfile(p),
+    plaza:{w:p.wear,a:p.art,o:(p.owned||[]).length,t:(p.log||[]).map(x=>x.id).filter(Boolean).slice(0,30)}})
+    .then(r=>{if(r.ok){p.syncAt=Date.now();save(false)}else if(r.error==="stale")return syncDown()})
+    .catch(()=>{clearTimeout(syncTimer);syncTimer=setTimeout(syncUp,30000)})}
+function syncDown(){const p=P(),id=S.who;if(!CLOUD_ON()||!p||!p.pinH)return Promise.resolve();
+  return cloudGet({action:"restore",id,pin:p.pinH}).then(r=>{if(S.who!==id||!r.ok)return;
+    if((r.u||0)>(p.u||0)){PKEYS.forEach(k=>{if(r.data[k]!==undefined)p[k]=r.data[k]});p.u=r.u;save(false);if(!(quiz&&!quiz.done))render();else updateHeader()}
+    else if((r.u||0)<(p.u||0))return syncUp()}).catch(()=>{})}
+
+/* ---------- 比對答案 ---------- */
+function normAns(s){
+  s=" "+s.toLowerCase().replace(/[’‘`]/g,"'").replace(/[.,!?;:"“”]/g," ")+" ";
+  const rep=[[/\bwon't\b/g,"will not"],[/\bcan't\b/g,"can not"],[/\bcannot\b/g,"can not"],[/\bshan't\b/g,"shall not"],[/n't\b/g," not"],
+    [/\bi'm\b/g,"i am"],[/'re\b/g," are"],[/'ve\b/g," have"],[/'ll\b/g," will"],[/\blet's\b/g,"let us"],
+    [/\b(it|that|he|she|there|what|here|who|where|this)'s\b/g,"$1 is"]];
+  rep.forEach(([a,b])=>s=s.replace(a,b));
+  return s.replace(/\s+/g," ").trim()}
+const sameAns=(a,list)=>{const x=normAns(a);return list.some(t=>normAns(t)===x)};
+/* 找出錯誤：找出錯誤片段在句子中的位置（同一個字出現兩次時取最後一次） */
+function errTokens(q){
+  const toks=q.s.split(" ");const bad=q.bad.split(" ");
+  const strip=t=>t.replace(/[.,!?;:]+$/,"");
+  let at=-1;for(let i=0;i+bad.length<=toks.length;i++){if(bad.every((b,j)=>strip(toks[i+j])===b))at=i}
+  return {toks,from:at,to:at+bad.length-1}}
+function fixedSentence(q,opt){
+  const i=q.s.lastIndexOf(q.bad);const rep=/^\(刪除/.test(opt)?"":opt;
+  return (q.s.slice(0,i)+rep+q.s.slice(i+q.bad.length)).replace(/\s{2,}/g," ").replace(/\s+([,.!?])/g,"$1").replace(/,\s*,/g,",")}
+const fullFill=(q)=>q.s.replace("___",q.o[0]);
+const answerText=q=>q.k==="F"?fullFill(q):q.k==="R"?q.a[0]:q.k==="O"?q.s:fixedSentence(q,q.o[0]);
+
+/* ---------- 狀態 ---------- */
+let grade=S.patGrade&&GR.some(g=>g.id===S.patGrade)?S.patGrade:"7";
+let view="home",curPat=null,typeFilter="all",quiz=null;
+const patById=id=>PATS.find(p=>p.id===id);
+const bestOf=id=>{const p=P();return p&&p.patBest&&p.patBest[id]||null};
+
+/* ---------- 畫面 ---------- */
+function updateHeader(){const me=document.getElementById("me");const p=P();
+  if(!p){me.replaceChildren();return}
+  me.replaceChildren(h("b",{text:`${p.cls}-${p.seat} ${p.name}`}),h("span",{class:"nums"},h("span",{text:`★ ${p.points||0} 點`}),h("span",{text:`券 ${p.tickets||0} 張`})))}
+function render(){
+  const p=P();document.body.dataset.grade=grade;updateHeader();
+  const gb=document.getElementById("gradeBar");gb.hidden=!p||!!quiz;
+  gb.replaceChildren(...GR.map(g=>h("button",{class:"grade",role:"tab","data-g":g.id,"aria-selected":g.id===grade,
+    onclick:()=>{grade=g.id;S.patGrade=g.id;save(false);view="home";curPat=null;render()}},h("b",{text:g.name}),h("small",{text:g.sub}))));
+  const v=document.getElementById("view");
+  if(!p){v.replaceChildren(h("section",{class:"panel empty"},h("span",{class:"badge",text:"Hi"}),h("h2",{text:"請先登入"}),
+    h("p",{class:"muted",text:"句型練習和單字練習站用同一個帳號，點數和抽獎券也會一起累積。"}),
+    h("div",{class:"row",style:"justify-content:center"},h("a",{class:"btn primary",href:"./",text:"到單字練習站登入"}))));return}
+  v.replaceChildren(quiz?(quiz.done?Results():Question()):view==="pat"&&curPat?PatView(curPat):Home());
+  window.scrollTo({top:0})}
+
+function Home(){
+  const list=PATS.filter(x=>String(x.g)===grade);
+  const g=GR.find(x=>x.id===grade);
+  const done=list.filter(x=>bestOf(x.id)).length;
+  return h("div",{style:"display:flex;flex-direction:column;gap:16px"},
+    h("section",{class:"panel"},
+      h("div",{class:"row spread"},h("h2",{text:`${g.name}句型（${list.length} 個）`}),h("span",{class:"small muted",text:`已練習 ${done} / ${list.length}`})),
+      h("p",{class:"muted small",style:"margin:0",text:"先點一個句型看說明和例句，再開始練習。答對一半以上可以拿到抽獎券，也會算進練習次數。"}),
+      h("div",{class:"row"},h("button",{class:"btn primary",text:`${g.name}綜合練習（10 題）`,onclick:()=>startQuiz(list.map(x=>x.id),"all",`${g.name}綜合`)}))),
+    h("div",{class:"pat-grid"},...list.map(x=>{const b=bestOf(x.id);
+      return h("button",{class:"pat-card",onclick:()=>{curPat=x.id;view="pat";typeFilter="all";render()}},
+        h("span",{class:"num",text:x.id}),h("h3",{text:x.t}),h("span",{class:"fx",text:x.f}),
+        h("span",{class:"best"+(b&&b.r===b.n?" good":""),text:b?`最佳：答對 ${b.r} / ${b.n}`:"還沒練習"}))})))}
+
+function PatView(id){
+  const x=patById(id);
+  const counts={all:x.q.length};Object.keys(QT).forEach(k=>counts[k]=x.q.filter(q=>q.k===k).length);
+  const chips=h("div",{class:"type-chips"},...[["all","全部混合"],...Object.entries(QT).map(([k,t])=>[k,t.name])].map(([k,n])=>
+    h("button",{class:"chip-btn"+(typeFilter===k?" on":""),"aria-pressed":typeFilter===k,onclick:()=>{typeFilter=k;render()}},`${n}（${k==="all"?Math.min(10,counts.all):counts[k]} 題）`)));
+  return h("div",{style:"display:flex;flex-direction:column;gap:16px"},
+    h("div",{class:"row"},h("button",{class:"btn",text:"← 回到句型列表",onclick:()=>{view="home";curPat=null;render()}})),
+    h("section",{class:"panel"},
+      h("span",{class:"chip",style:"align-self:flex-start",text:`句型 ${x.id}`}),
+      h("h2",{text:x.t}),
+      h("div",{class:"formula",text:x.f}),
+      h("ul",{class:"explain"},...x.d.map(t=>h("li",{text:t}))),
+      h("h3",{text:"例句"}),
+      h("div",{},...x.ex.map(([en,zh])=>h("div",{class:"ex-row"},spk(en),h("div",{},h("div",{class:"en",text:en}),h("div",{class:"zh",text:zh})))))),
+    h("section",{class:"panel"},
+      h("h3",{text:"開始練習"}),
+      h("p",{class:"small muted",style:"margin:0",text:"填空 10 點、重組 15 點、找錯 15 點、改寫 20 點。"}),
+      chips,
+      h("div",{class:"row"},h("button",{class:"btn primary",text:"開始練習",onclick:()=>startQuiz([x.id],typeFilter,`${x.id} ${x.t}`)}))))}
+
+/* ---------- 出題 ---------- */
+function startQuiz(ids,filter,label){
+  let pool=[];ids.forEach(id=>patById(id).q.forEach(q=>pool.push(Object.assign({pid:id},q))));
+  if(filter!=="all")pool=pool.filter(q=>q.k===filter);
+  let qs;
+  if(filter!=="all")qs=shuffle(pool);
+  else{const by={};shuffle(pool).forEach(q=>(by[q.k]=by[q.k]||[]).push(q));
+    qs=[];const order=shuffle(Object.keys(by));
+    while(qs.length<10&&order.some(k=>by[k].length))order.forEach(k=>{if(qs.length<10&&by[k].length)qs.push(by[k].shift())});
+    qs=shuffle(qs)}
+  quiz={ids,filter,label,qs,i:0,score:0,right:0,max:qs.reduce((a,q)=>a+QT[q.k].pts,0),wrongs:[],answered:false,done:false};
+  render()}
+
+function Question(){
+  const q=quiz.qs[quiz.i],t=QT[q.k];
+  const box=h("section",{class:"panel"});
+  const fb=h("div",{"aria-live":"polite"});
+  const next=h("button",{class:"btn primary",text:quiz.i+1<quiz.qs.length?"下一題":"看結果",hidden:true,onclick:()=>{
+    quiz.i++;quiz.answered=false;if(quiz.i>=quiz.qs.length)quiz.done=true;render()}});
+  const finish=(ok,given)=>{
+    if(quiz.answered)return;quiz.answered=true;
+    const p=P();
+    if(ok){quiz.score+=t.pts;quiz.right++;p.points=(p.points||0)+t.pts;p.earned=(p.earned||0)+t.pts;save();updateHeader()}
+    else quiz.wrongs.push({q,given});
+    const ans=answerText(q);
+    fb.replaceChildren(h("div",{class:"feedback "+(ok?"ok":"no")},
+      h("strong",{text:ok?`答對了！+${t.pts} 點`:"再想想看"}),
+      h("div",{class:"fb-detail"},
+        !ok&&given?h("span",{class:"small",text:"你的答案："+given}):null,
+        h("div",{class:"row",style:"gap:8px;flex-wrap:nowrap;align-items:center"},spk(ans,"聽正確的句子"),h("span",{class:"en",text:(ok?"":"正確答案：")+ans})),
+        q.k==="R"&&q.a.length>1?h("span",{class:"small muted",text:"也可以寫成："+q.a.slice(1).join(" / ")}):null,
+        q.why?h("span",{class:"small",text:q.why}):null)));
+    next.hidden=false;next.focus()};
+  box.append(h("div",{class:"q-meta"},h("span",{class:"chip",text:t.name}),
+      h("span",{class:"small muted",text:`第 ${quiz.i+1} / ${quiz.qs.length} 題・句型 ${q.pid}`}),h("span",{class:"pts",text:`${t.pts} 點`})),
+    h("div",{class:"bar"},h("span",{style:`width:${quiz.i/quiz.qs.length*100}%`})));
+
+  if(q.k==="F"){
+    const parts=q.s.split("___");
+    box.append(h("div",{class:"q-inst",text:"選出正確的字詞填入空格"}),
+      h("div",{class:"sent"},parts[0],h("span",{class:"blank",text:" "}),parts[1]));
+    const opts=h("div",{class:"options"});
+    shuffle(q.o.map((o,i)=>({o,i}))).forEach(({o,i})=>opts.append(h("button",{class:"opt",text:o,onclick:e=>{
+      if(quiz.answered)return;const ok=i===0;e.currentTarget.classList.add(ok?"right":"wrong");
+      if(!ok)[...opts.children].find(b=>b.textContent===q.o[0]).classList.add("right");
+      [...opts.children].forEach(b=>b.disabled=true);box.querySelector(".blank").textContent=q.o[0];
+      finish(ok,ok?"":o)}})));
+    box.append(opts)}
+
+  else if(q.k==="R"){
+    const inp=h("textarea",{class:"rw-input",rows:"2",autocomplete:"off",autocapitalize:"sentences",spellcheck:"false","aria-label":"寫出改寫後的句子"});
+    const go=h("button",{class:"btn primary",text:"檢查",onclick:()=>{const v=inp.value.trim();if(!v){inp.focus();return}
+      inp.disabled=true;go.disabled=true;finish(sameAns(v,q.a),v)}});
+    inp.addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();go.click()}});
+    box.append(h("div",{class:"q-inst",text:q.i}),
+      h("div",{class:"row",style:"justify-content:center;gap:8px;flex-wrap:nowrap"},spk(q.s),h("div",{class:"sent",text:q.s})),
+      inp,h("div",{class:"row",style:"justify-content:space-between"},h("span",{class:"small muted",text:"大小寫和標點不影響對錯，縮寫（don't / do not）都可以"}),go));
+    setTimeout(()=>inp.focus(),50)}
+
+  else if(q.k==="O"){
+    const toks=q.s.split(" ").map((t,i)=>({t,i}));
+    let bankList=shuffle(toks);if(bankList.length>1&&bankList.every((x,i)=>x.i===i))bankList.reverse();
+    const ans=[];const bank=h("div",{class:"tray bank"}),out=h("div",{class:"tray","aria-label":"你排出的句子"});
+    const go=h("button",{class:"btn primary",text:"檢查",disabled:true,onclick:()=>{
+      const mine=ans.map(x=>x.t).join(" ");[...bank.children,...out.children].forEach(b=>b.disabled=true);clr.disabled=true;go.disabled=true;
+      finish(normAns(mine)===normAns(q.s),mine)}});
+    const clr=h("button",{class:"btn",text:"全部清除",onclick:()=>{bankList.push(...ans.splice(0));draw()}});
+    const draw=()=>{if(quiz.answered)return;
+      out.replaceChildren(...(ans.length?ans.map(x=>h("button",{class:"tok",text:x.t,onclick:()=>{ans.splice(ans.indexOf(x),1);bankList.push(x);draw()}})):[h("span",{class:"small muted",style:"padding:6px",text:"依照中文意思，點下面的字詞排成英文句子"})]));
+      bank.replaceChildren(...bankList.map(x=>h("button",{class:"tok",text:x.t,onclick:()=>{bankList.splice(bankList.indexOf(x),1);ans.push(x);draw()}})));
+      go.disabled=bankList.length>0};
+    draw();
+    box.append(h("div",{class:"q-inst",text:"把字詞排成正確的英文句子"}),h("div",{class:"q-zh",text:q.zh}),out,bank,
+      h("div",{class:"row",style:"justify-content:flex-end"},clr,go))}
+
+  else if(q.k==="E"){
+    const {toks,from,to}=errTokens(q);
+    let step1=null;
+    const line=h("div",{class:"err-line"});
+    const step2=h("div",{class:"opts1",hidden:true});
+    const inst=h("div",{class:"q-inst",text:"第 1 步：點出句子裡錯誤的地方"});
+    toks.forEach((t,i)=>line.append(h("button",{class:"tok",text:t,onclick:e=>{
+      if(step1!==null)return;step1=i>=from&&i<=to;
+      [...line.children].forEach((b,j)=>{b.disabled=true;if(j>=from&&j<=to)b.classList.add(step1?"hit":"span")});
+      if(!step1)e.currentTarget.classList.add("miss");
+      inst.textContent=step1?`找到了！第 2 步：「${q.bad}」應該改成什麼？`:`錯誤的地方是「${q.bad}」。第 2 步：應該改成什麼？`;
+      step2.hidden=false}})));
+    shuffle(q.o.map((o,i)=>({o,i}))).forEach(({o,i})=>step2.append(h("button",{class:"opt",text:o,onclick:e=>{
+      if(quiz.answered)return;const ok2=i===0;e.currentTarget.classList.add(ok2?"right":"wrong");
+      if(!ok2)[...step2.children].find(b=>b.textContent===q.o[0]).classList.add("right");
+      [...step2.children].forEach(b=>b.disabled=true);
+      finish(step1&&ok2,step1&&ok2?"":(step1?"":"沒找到錯誤位置；")+(ok2?"":"改成 "+o))}})));
+    box.append(inst,line,step2)}
+
+  box.append(fb,h("div",{class:"row spread"},h("button",{class:"btn",text:"結束練習",onclick:()=>{if(quiz.i>0&&!confirm("確定要結束這次練習嗎？已經答的題目不會算成績。"))return;quiz=null;render()}}),next));
+  return box}
+
+/* ---------- 結果 ---------- */
+function Results(){
+  const p=P(),n=quiz.qs.length;
+  if(!quiz.rewarded){quiz.rewarded=true;
+    quiz.tickets=quiz.right*2>=n?(quiz.right===n?2:1):0;p.tickets=(p.tickets||0)+quiz.tickets;
+    if(quiz.right*2>=n)p.quizCount=(p.quizCount||0)+1;
+    p.patBest=p.patBest||{};
+    if(quiz.ids.length===1){const id=quiz.ids[0],b=p.patBest[id];
+      if(!b||quiz.right/n>b.r/b.n||(quiz.right/n===b.r/b.n&&n>b.n))p.patBest[id]={r:quiz.right,n,d:today()}}
+    save();updateHeader();logResult()}
+  const ratio=quiz.right/n;
+  return h("section",{class:"panel"},
+    h("h2",{text:quiz.right===n?"全部答對，太強了！":ratio>=.6?"做得好！繼續保持":"再練一下，下次會更好"}),
+    h("div",{class:"row",style:"align-items:baseline;gap:14px"},h("span",{class:"score-big",text:quiz.score}),h("span",{class:"muted",text:`/ ${quiz.max} 點 · 答對 ${quiz.right} / ${n} 題`})),
+    h("p",{style:"margin:0",text:quiz.tickets?`獲得 ${quiz.tickets} 張抽獎券，回到單字練習站就能抽獎！`:"答對一半以上就能拿到抽獎券，再試一次吧！"}),
+    quiz.wrongs.length?h("div",{style:"display:flex;flex-direction:column;gap:8px"},h("h3",{text:"答錯的題目"}),
+      h("ul",{class:"wrong-list"},...quiz.wrongs.map(({q})=>h("li",{},h("span",{class:"small muted",text:`${QT[q.k].name}・句型 ${q.pid}`}),
+        h("div",{class:"row",style:"gap:8px;flex-wrap:nowrap"},spk(answerText(q)),h("span",{class:"en",text:answerText(q)})))))):null,
+    h("div",{class:"row"},
+      quiz.wrongs.length?h("button",{class:"btn primary",text:"只練答錯的題目",onclick:()=>{const w=quiz.wrongs.map(x=>x.q);const old=quiz;
+        quiz={ids:old.ids,filter:"retry",label:old.label+"（錯題）",qs:shuffle(w),i:0,score:0,right:0,max:w.reduce((a,q)=>a+QT[q.k].pts,0),wrongs:[],answered:false,done:false,retry:true};render()}}):null,
+      h("button",{class:quiz.wrongs.length?"btn":"btn primary",text:"再練一次",onclick:()=>startQuiz(quiz.ids,quiz.filter==="retry"?"all":quiz.filter,quiz.label)}),
+      h("button",{class:"btn",text:"回到句型列表",onclick:()=>{quiz=null;view=curPat?"pat":"home";render()}})))}
+function logResult(){
+  const p=P();if(!CLOUD_ON()||!p||!p.pinH||!quiz)return;
+  const id=quiz.ids.length===1?quiz.ids[0]:"G"+grade;
+  cloudPost({action:"result",id:S.who,pin:p.pinH,r:{setId:"PAT-"+id,setName:"句型 "+quiz.label,
+    mode:quiz.filter==="all"||quiz.filter==="retry"?"句型練習":"句型・"+QT[quiz.filter].name,
+    score:quiz.score,max:quiz.max,right:quiz.right,n:quiz.qs.length,wrong:quiz.wrongs.map(w=>`${w.q.pid} ${QT[w.q.k].name}：${answerText(w.q)}`.slice(0,80)),task:""}}).catch(()=>{})}
+
+render();
+if(P())syncDown();
+</script>

@@ -1,0 +1,239 @@
+@P 9-01|現在完成式|have / has + p.p.
+!表示從過去持續到現在，或過去發生、對現在有影響的事：have / has + 過去分詞（p.p.）。
+!主詞是第三人稱單數用 has。常見過去分詞：go → gone、see → seen、eat → eaten、do → done、be → been。
+EX|I have lived in Hualien for ten years.|我已經住在花蓮十年了。
+EX|She has lost her key.|她把鑰匙弄丟了。
+EX|Have you ever been to Japan?|你去過日本嗎？
+F|My brother ___ finished his homework.|has;have;is|0|主詞 my brother 是單數，用 has。
+F|We have ___ this movie before.|seen;saw;see|0|現在完成式用過去分詞 seen。
+F|They ___ known each other for five years.|have;has;are|0|主詞 they 用 have。
+F|I have ___ my lunch.|eaten;ate;eat|0|eat 的過去分詞是 eaten。
+R|改成否定句|He has visited Kenting.|He hasn't visited Kenting.||He has not visited Kenting.
+R|改成疑問句|You have read this book.|Have you read this book?
+R|改成現在完成式（since 2020）|I study English.|I have studied English since 2020.
+O|我已經學英文三年了。|I have learned English for three years.
+O|她剛剛離開辦公室。|She has just left the office.
+O|你看過這部電影嗎？|Have you seen this movie?
+E|She have been to Tainan twice.|have|has;is;had|主詞 she 用 has。
+E|I have went to the museum.|went|gone;go;going|have 後面接過去分詞 gone（或 been）。
+E|We has finished the project.|has|have;are;is|主詞 we 用 have。
+
+@P 9-02|完成式常用字 since / for / ever / never / already / yet|since + 時間點 / for + 一段時間
+!since + 時間點（since 2019、since last year）；for + 一段時間（for two years、for a long time）。
+!ever（曾經，用在問句）、never（從未）、already（已經，肯定句）、yet（還沒／已經，用在否定句和疑問句句尾）。
+EX|She has worked here since 2018.|她從2018年起就在這裡工作。
+EX|I have never eaten durian.|我從來沒吃過榴槤。
+EX|Have you finished your report yet?|你的報告寫完了嗎？
+F|They have lived here ___ 2015.|since;for;ago|0|2015 是時間點，用 since。
+F|I have waited for you ___ an hour.|for;since;ago|0|an hour 是一段時間，用 for。
+F|I haven't cleaned my room ___.|yet;already;ever|0|否定句句尾用 yet。
+F|Have you ___ seen a whale?|ever;yet;since|0|問「曾經」用 ever。
+R|用 already 改寫肯定句|I haven't done my homework yet.|I have already done my homework.
+R|用 for 改寫（since 三年前）|He has played the guitar since three years ago.|He has played the guitar for three years.
+R|改成 never 的句子|I have not ever ridden a horse.|I have never ridden a horse.
+O|我已經吃過晚餐了。|I have already had dinner.
+O|你曾經去過綠島嗎？|Have you ever been to Green Island?
+O|自從去年，我就沒見過他。|I haven't seen him since last year.
+E|I have known her since five years.|since|for;ago;in|five years 是一段時間，用 for。
+E|She hasn't arrived already.|already|yet;ever;since|否定句用 yet。
+E|He has lived here for 2010.|for|since;in;ago|2010 是時間點，用 since。
+
+@P 9-03|被動語態|be 動詞 + p.p. (+ by…)
+!主詞是「被…」的對象時用被動語態：be 動詞 + 過去分詞。做動作的人用 by 帶出（不重要時可省略）。
+!現在式用 am / is / are + p.p.；過去式用 was / were + p.p.；未來式用 will be + p.p.。
+EX|English is spoken in many countries.|很多國家都說英文。
+EX|This book was written by a Taiwanese writer.|這本書是一位台灣作家寫的。
+EX|The bridge will be finished next year.|這座橋明年會完工。
+F|This window was ___ by Tom.|broken;broke;break|0|被動語態用過去分詞 broken。
+F|Rice ___ grown in Hualien.|is;are;does|0|rice 不可數，用 is。
+F|The letters ___ sent yesterday.|were;was;are|0|letters 複數、過去，用 were。
+F|The party will ___ held next Friday.|be;is;been|0|未來被動：will be + p.p.。
+R|改成被動語態|Many people love this song.|This song is loved by many people.
+R|改成被動語態|My dad cleaned the car.|The car was cleaned by my dad.
+R|改成被動語態（省略 by…）|They will build a new school here.|A new school will be built here.
+O|這張照片是我姊姊拍的。|This picture was taken by my sister.
+O|這間教室每天都有人打掃。|This classroom is cleaned every day.
+O|這個問題會在明天被討論。|This problem will be discussed tomorrow.
+E|The cake was made from my mom.|from|by;of;with|被動語態中做動作的人用 by。
+E|This song is sing by many people.|sing|sung;sang;singing|被動語態用過去分詞 sung。
+E|The house built in 1990.|built|was built;is build;builded|被動語態需要 be 動詞：was built。
+
+@P 9-04|關係代名詞 who / which / that|名詞 + who / which / that + 子句
+!用來形容前面的名詞。人用 who（或 that）；事物、動物用 which（或 that）。
+!關係代名詞當主詞時，後面的動詞要配合前面的名詞單複數：the boy who is…／the boys who are…。
+EX|The girl who is singing is my sister.|正在唱歌的那個女孩是我妹妹。
+EX|I like the bag which you bought.|我喜歡你買的那個包包。
+EX|He is the man that helped me.|他就是幫助我的那個人。
+F|The man ___ lives next door is a doctor.|who;which;what|0|先行詞是人，用 who。
+F|This is the cat ___ I found in the park.|which;who;where|0|先行詞是動物，用 which。
+F|Students who ___ late will be punished.|are;is;be|0|先行詞 students 是複數，用 are。
+F|Do you know the girl ___ is talking to Tom?|who;which;whose|0|先行詞是人，用 who。
+R|用 who 合併|I have a friend. He can speak French.|I have a friend who can speak French.||I have a friend that can speak French.
+R|用 which 合併|This is the book. I bought it yesterday.|This is the book which I bought yesterday.||This is the book that I bought yesterday.||This is the book I bought yesterday.
+R|用 who 合併|The woman is my teacher. She is wearing a red dress.|The woman who is wearing a red dress is my teacher.||The woman that is wearing a red dress is my teacher.
+O|我喜歡會說故事的老師。|I like teachers who tell stories.
+O|這是我最喜歡的歌。|This is the song which I like best.
+O|那個戴眼鏡的男孩是我哥哥。|The boy who wears glasses is my brother.
+E|The boy which won the race is my classmate.|which|who;whom;what|先行詞是人，用 who。
+E|I like the house who has a big garden.|who|which;whose;where|先行詞是房子（事物），用 which。
+E|The girls who is dancing are my friends.|is|are;am;be|先行詞 girls 是複數，用 are。
+
+@P 9-05|間接問句|I don't know + 疑問詞 + 主詞 + 動詞
+!把問句放進另一句子中時，要改成「疑問詞 + 主詞 + 動詞」的直述句語序，不再用 do / does / did。
+!Yes / No 問句變成間接問句時，用 if 或 whether 連接。
+EX|I don't know where he lives.|我不知道他住在哪裡。
+EX|Can you tell me what time it is?|你可以告訴我現在幾點嗎？
+EX|I wonder if she will come.|我想知道她會不會來。
+F|Do you know where ___?|the station is;is the station;does the station|0|間接問句用直述句語序：the station is。
+F|I don't know what ___.|he wants;does he want;he want|0|間接問句：what he wants，不用 does。
+F|Can you tell me ___ she is from Japan?|if;what;that|0|Yes / No 問句用 if 連接。
+F|I wonder why ___ late.|she was;was she;did she|0|直述句語序：she was。
+R|改成間接問句（I don't know）|Where does Amy live?|I don't know where Amy lives.
+R|改成間接問句（Can you tell me）|What is your name?|Can you tell me what your name is?
+R|改成間接問句（I wonder）|Will it rain tomorrow?|I wonder if it will rain tomorrow.||I wonder whether it will rain tomorrow.
+O|你知道他為什麼哭嗎？|Do you know why he is crying?
+O|請告訴我車站在哪裡。|Please tell me where the station is.
+O|我不確定他明天會不會來。|I'm not sure if he will come tomorrow.
+E|I don't know what does he like.|does he like|he likes;he like;likes he|間接問句用直述句語序：what he likes。
+E|Do you know where is the library?|is the library|the library is;the library;library is|間接問句：where the library is。
+E|Can you tell me what time did the movie start?|did the movie start|the movie started;the movie start;started the movie|間接問句：what time the movie started。
+
+@P 9-06|附加問句|…, isn't it? / …, don't you?
+!在句尾加上簡短問句，表示確認：肯定句 → 否定附加問句；否定句 → 肯定附加問句。
+!附加問句的助動詞要配合前句（be 動詞、do / does / did、can、will…），主詞用代名詞。
+EX|It's a nice day, isn't it?|天氣很好，不是嗎？
+EX|You like dogs, don't you?|你喜歡狗，對吧？
+EX|She can't swim, can she?|她不會游泳，對吧？
+F|Tom is your cousin, ___?|isn't he;is he;doesn't he|0|肯定句、be 動詞 is，附加問句用 isn't he。
+F|They didn't come, ___?|did they;didn't they;were they|0|否定句、did，附加問句用 did they。
+F|Your sister plays the violin, ___?|doesn't she;isn't she;don't she|0|一般動詞現在式、主詞 she，用 doesn't she。
+F|You will help me, ___?|won't you;will you;don't you|0|will 的否定是 won't：won't you。
+R|加上附加問句|You are a new student.|You are a new student, aren't you?
+R|加上附加問句|He went to the party.|He went to the party, didn't he?
+R|加上附加問句|They can't speak Chinese.|They can't speak Chinese, can they?
+O|這是你的書包，不是嗎？|This is your bag, isn't it?
+O|你昨天沒有去學校，對吧？|You didn't go to school yesterday, did you?
+O|她會來，對吧？|She will come, won't she?
+E|She likes music, isn't she?|isn't|doesn't;don't;didn't|前句是一般動詞 likes，用 doesn't she。
+E|You aren't busy, aren't you?|aren't|are;do;don't|否定句的附加問句用肯定：are you。
+E|Tom can drive, can't Tom?|Tom|he;him;his|附加問句的主詞要用代名詞 he。
+
+@P 9-07|使役動詞 make / let / have|make / let / have + 人 + 原形動詞
+!make（迫使）、let（讓、允許）、have（叫、要求）後面接「受詞 + 原形動詞」，不加 to。
+!help 後面可以接原形或 to V：help me (to) carry the box。
+EX|My mom made me clean my room.|我媽媽叫我打掃房間。
+EX|Let me help you.|讓我幫你。
+EX|The teacher had us read the story aloud.|老師要我們大聲朗讀故事。
+F|My parents let me ___ out late on weekends.|stay;to stay;staying|0|let 後面接原形 stay。
+F|The joke made everyone ___.|laugh;to laugh;laughing|0|make 後面接原形 laugh。
+F|Please let ___ know if you need help.|me;I;my|0|let + 受格 me。
+F|I'll have him ___ you back later.|call;to call;calls|0|have + 人 + 原形 call。
+R|用 let 改寫|My dad allowed me to use his computer.|My dad let me use his computer.
+R|用 make 改寫|The teacher asked us to write a report, and we had to do it.|The teacher made us write a report.
+R|改成否定句|Mom lets me play video games.|Mom doesn't let me play video games.||Mom does not let me play video games.
+O|這部電影讓我哭了。|This movie made me cry.
+O|讓我們想一想。|Let us think about it.
+O|請讓他進來。|Please let him come in.
+E|She made me to wash the dishes.|to wash|wash;washing;washed|make 後面接原形 wash。
+E|Let me to introduce myself.|to introduce|introduce;introducing;introduced|let 後面接原形 introduce。
+E|The coach had us running ten laps.|running|run;to run;ran|have + 人 + 原形 run。
+
+@P 9-08|too…to / enough to|too + adj. + to V / adj. + enough + to V
+!too + 形容詞 + to V：「太…而不能…」（含有否定意思）。
+!形容詞 + enough + to V：「夠…可以…」。注意 enough 放在形容詞後面。
+EX|The box is too heavy for me to carry.|這箱子太重了，我搬不動。
+EX|He is old enough to drive.|他年紀夠大可以開車了。
+EX|It's too cold to go swimming.|天氣太冷，不能去游泳。
+F|She is ___ young to watch this movie.|too;enough;very|0|太年輕而不能看，用 too…to。
+F|Is the water warm ___ to swim in?|enough;too;so|0|夠溫暖可以游泳：warm enough。
+F|The tea is too hot ___.|to drink;drinking;drink|0|too…to + 原形 drink。
+F|He is ___ to reach the top shelf.|tall enough;enough tall;too tall|0|enough 放在形容詞後面：tall enough。
+R|用 too…to 改寫|He is very tired. He can't walk any more.|He is too tired to walk any more.
+R|用 enough to 改寫|She is very smart. She can solve the problem.|She is smart enough to solve the problem.
+R|用 too…to 改寫|The shoes are very small. I can't wear them.|The shoes are too small for me to wear.||The shoes are too small to wear.
+O|這題太難了，我答不出來。|This question is too difficult for me to answer.
+O|他跑得夠快，可以贏得比賽。|He runs fast enough to win the race.
+O|我太累了，不能出去。|I am too tired to go out.
+E|He is enough strong to lift the box.|enough strong|strong enough;too strong;so strong|enough 要放在形容詞後面。
+E|The soup is too hot to eating.|eating|eat;eaten;ate|too…to 後面接原形 eat。
+E|It's too late going out.|going|to go;go;goes|too…to 後面接 to + 原形：to go。
+
+@P 9-09|so…that / such…that|so + adj. + that… / such + (a) + adj. + N + that…
+!「如此…以致於…」：so + 形容詞／副詞 + that + 子句；such + (a/an) + 形容詞 + 名詞 + that + 子句。
+!so 後面接形容詞或副詞；such 後面要有名詞。
+EX|The movie was so funny that we laughed a lot.|電影太好笑了，我們笑個不停。
+EX|It was such a nice day that we went hiking.|天氣好到我們去爬山了。
+EX|She spoke so fast that I couldn't understand her.|她說得太快，我聽不懂。
+F|He was ___ tired that he fell asleep in class.|so;such;too|0|後面只有形容詞 tired，用 so。
+F|It was ___ an easy test that everyone passed.|such;so;very|0|後面有名詞 test，用 such。
+F|The music was so loud ___ I couldn't sleep.|that;to;because|0|so…that 的句型。
+F|They are ___ kind people that everyone likes them.|such;so;too|0|後面是複數名詞 people，用 such。
+R|用 so…that 合併|The box was very heavy. I couldn't move it.|The box was so heavy that I couldn't move it.
+R|用 such…that 合併|It was a very good book. I read it twice.|It was such a good book that I read it twice.
+R|用 so…that 改寫（too…to）|He is too young to go to school.|He is so young that he can't go to school.||He is so young that he cannot go to school.
+O|天氣熱到我們都不想出門。|It was so hot that we didn't want to go out.
+O|她是個好老師，所以學生都愛她。|She is such a good teacher that all students love her.
+O|他跑得太快，我追不上他。|He ran so fast that I couldn't catch him.
+E|It was so a cold day that we stayed home.|so|such;too;very|後面有名詞 day，用 such。
+E|She is such smart that she got full marks.|such|so;too;very|後面只有形容詞 smart，用 so。
+E|The bag was so expensive to I didn't buy it.|to|that;so;because|so…that 句型，用 that 接子句。
+
+@P 9-10|分詞形容詞 -ing / -ed|interesting / interested
+!-ing 形容詞描述「事物本身」帶給人的感覺：The movie is boring.（電影很無聊）
+!-ed 形容詞描述「人」的感受：I am bored.（我覺得無聊）。常見：exciting / excited、surprising / surprised、tiring / tired。
+EX|The game was exciting.|那場比賽很刺激。
+EX|I am interested in science.|我對科學有興趣。
+EX|We were surprised by the news.|我們對這個消息感到驚訝。
+F|I'm ___ in learning Atayal.|interested;interesting;interest|0|描述人的感受，用 interested。
+F|The story was very ___.|touching;touched;touch|0|描述故事本身，用 touching。
+F|The students felt ___ after the long test.|tired;tiring;tire|0|描述人的感受，用 tired。
+F|It's ___ that he didn't come.|surprising;surprised;surprise|0|描述事情本身令人驚訝，用 surprising。
+R|改成以人當主詞（I）|The class is boring to me.|I am bored in the class.||I am bored with the class.
+R|改成以事物當主詞（The news）|We were shocked by the news.|The news was shocking.||The news was shocking to us.
+R|改成以人當主詞（He）|The result made him disappointed.|He was disappointed with the result.||He was disappointed by the result.
+O|這本書很有趣。|This book is interesting.
+O|我對這趟旅行感到很興奮。|I am very excited about the trip.
+O|那部電影讓人很困惑。|That movie was confusing.
+E|I was very exciting about the concert.|exciting|excited;excite;excitement|描述人的感受用 excited。
+E|The math class is bored.|bored|boring;bore;boredom|描述課程本身用 boring。
+E|He felt surprising when he saw me.|surprising|surprised;surprise;surprises|描述人的感受用 surprised。
+
+@P 9-11|花費的說法 It takes / cost / spend|It takes + 人 + 時間 + to V / 物 + cost + 錢 / 人 + spend + 時間/錢 + V-ing
+!It takes (人) + 時間 + to V：做某事花多少時間。
+!物 + cost + (人) + 錢：某物花多少錢。人 + spend + 時間/錢 + on 物 / V-ing：人花時間或錢。
+EX|It takes me twenty minutes to walk to school.|我走路上學要二十分鐘。
+EX|This jacket cost me 1,000 dollars.|這件外套花了我一千元。
+EX|She spends two hours practicing the piano every day.|她每天花兩小時練鋼琴。
+F|It ___ him an hour to finish the work.|took;spent;cost|0|It takes + 人 + 時間 + to V，過去式 took。
+F|How much did the shoes ___?|cost;take;spend|0|物當主詞，用 cost。
+F|I spent all my money ___ books.|on;for;to|0|spend + 錢 + on 物。
+F|He spends a lot of time ___ video games.|playing;to play;play|0|spend + 時間 + V-ing。
+R|用 It takes 改寫|I spend thirty minutes doing my homework.|It takes me thirty minutes to do my homework.
+R|用 cost 改寫|I spent 500 dollars on this bag.|This bag cost me 500 dollars.||This bag cost 500 dollars.
+R|用 spend 改寫|It took her two hours to clean the house.|She spent two hours cleaning the house.
+O|從花蓮到台北搭火車要兩小時。|It takes two hours to go from Hualien to Taipei by train.
+O|這本字典多少錢？|How much does this dictionary cost?
+O|他花很多錢買衣服。|He spends a lot of money on clothes.
+E|It spends me ten minutes to get there.|spends|takes;costs;pays|It takes + 人 + 時間 + to V。
+E|I spent two hours to do the project.|to do|doing;do;did|spend + 時間 + V-ing：doing。
+E|The book took me 300 dollars.|took|cost;spent;paid|物 + cost + 錢。
+
+@P 9-12|條件句 if（真實條件與與現在事實相反）|If + 現在式, will + V / If + 過去式, would + V
+!真實條件（可能發生）：If + 現在式, 主詞 + will + 原形。
+!與現在事實相反（不可能或想像）：If + 過去式（be 動詞一律用 were）, 主詞 + would / could + 原形。
+EX|If you hurry, you will catch the bus.|如果你快一點，就趕得上公車。
+EX|If I were you, I would tell the truth.|如果我是你，我會說實話。
+EX|If I had a lot of money, I would travel around the world.|如果我有很多錢，我會環遊世界。
+F|If it ___ sunny tomorrow, we will go to the beach.|is;will be;were|0|真實條件，if 子句用現在式 is。
+F|If I ___ a bird, I would fly to you.|were;am;will be|0|與事實相反，be 動詞用 were。
+F|If I had time, I ___ help you.|would;will;can|0|與現在事實相反，主句用 would。
+F|If you don't study, you ___ fail the test.|will;would;were|0|真實條件，主句用 will。
+R|改成與現在事實相反的假設（If I…）|I don't have a car, so I can't drive you home.|If I had a car, I could drive you home.||If I had a car, I would drive you home.
+R|用 if 合併（真實條件）|Don't eat too much. You will get sick.|If you eat too much, you will get sick.||You will get sick if you eat too much.
+R|改成與現在事實相反的假設|I am not tall, so I can't play on the basketball team.|If I were tall, I could play on the basketball team.||If I were tall, I would play on the basketball team.
+O|如果明天下雨，我們就待在家。|If it rains tomorrow, we will stay at home.
+O|如果我是老師，我不會出功課。|If I were a teacher, I wouldn't give homework.
+O|如果你需要幫忙，我會幫你。|If you need help, I will help you.
+E|If I will see him, I will tell him.|will see|see;saw;seen|真實條件的 if 子句用現在式 see。
+E|If I was you, I would go.|was|were;am;be|與事實相反的假設，be 動詞用 were。
+E|If I had wings, I will fly.|will|would;shall;can|與現在事實相反，主句用 would。

@@ -1,0 +1,239 @@
+@P 8-01|be 動詞過去式 was / were|I was… / They were…
+!表示過去的狀態。I、he、she、it 和單數名詞用 was；you、we、they 和複數名詞用 were。
+!常搭配 yesterday、last week、two days ago 等過去時間。
+EX|I was sick yesterday.|我昨天生病了。
+EX|They were at the beach last weekend.|他們上週末在海邊。
+EX|Was the movie interesting?|那部電影有趣嗎？
+F|My grandfather ___ a farmer thirty years ago.|was;were;is|0|過去時間、單數主詞，用 was。
+F|We ___ very tired after the game yesterday.|were;was;are|0|過去時間、主詞 we，用 were。
+F|___ you at home last night?|Were;Was;Did|0|主詞 you 用 Were。
+F|The streets ___ wet this morning because it rained.|were;was;are|0|streets 是複數、過去時間，用 were。
+R|改成過去式（yesterday）|She is busy today.|She was busy yesterday.
+R|改成否定句|They were in the classroom.|They weren't in the classroom.||They were not in the classroom.
+R|改成疑問句|The test was difficult.|Was the test difficult?
+O|昨天天氣很冷。|It was very cold yesterday.
+O|你上週去哪裡了？|Where were you last week?
+O|我的鉛筆不在書包裡。|My pencils were not in my bag.
+E|I were late for school yesterday.|were|was;am;is|主詞 I 的過去式用 was。
+E|My friends was happy last night.|was|were;are;is|friends 是複數，用 were。
+E|Is he at the park yesterday?|Is|Was;Were;Did|yesterday 是過去時間，用 Was。
+
+@P 8-02|過去簡單式（一般動詞）|V-ed / 不規則動詞
+!表示過去發生、已經結束的動作。規則動詞加 -ed（play → played, study → studied, stop → stopped）。
+!常見不規則動詞：go → went、eat → ate、see → saw、buy → bought、take → took、have → had。
+EX|I visited my grandma last Sunday.|我上週日去看我奶奶。
+EX|We went to Taroko two years ago.|我們兩年前去了太魯閣。
+EX|She bought a new dress yesterday.|她昨天買了一件新洋裝。
+F|My family ___ to Taitung last summer.|went;go;goes|0|last summer 是過去時間，go 的過去式是 went。
+F|He ___ his homework an hour ago.|finished;finishes;finish|0|an hour ago 用過去式 finished。
+F|They ___ the bus this morning.|missed;miss;misses|0|this morning（已過去）用過去式 missed。
+F|I ___ a bad dream last night.|had;have;has|0|have 的過去式是 had。
+R|改成過去式（yesterday）|I eat noodles for lunch.|I ate noodles for lunch yesterday.
+R|改成過去式（last night）|She watches TV.|She watched TV last night.
+R|改成過去式（last week）|We take a trip.|We took a trip last week.
+O|我昨天看到一隻大狗。|I saw a big dog yesterday.
+O|她上週末打掃了房間。|She cleaned her room last weekend.
+O|他們三天前到達台北。|They arrived in Taipei three days ago.
+E|We goed to the zoo last Saturday.|goed|went;go;gone|go 是不規則動詞，過去式是 went。
+E|He study hard last night.|study|studied;studies;studyed|last night 要用過去式 studied。
+E|I buyed a cake for my mom.|buyed|bought;buy;buys|buy 的過去式是 bought。
+
+@P 8-03|過去式的否定與疑問（did）|didn't + 原形 / Did…?
+!否定：主詞 + didn't + 原形動詞。疑問：Did + 主詞 + 原形動詞？
+!用了 did 之後，後面的動詞要改回原形，不能再用過去式。
+EX|I didn't watch TV last night.|我昨晚沒有看電視。
+EX|Did you finish your homework?|你寫完功課了嗎？
+EX|Where did you go yesterday?|你昨天去了哪裡？
+F|She didn't ___ to the party.|come;came;comes|0|didn't 後面接原形 come。
+F|___ they play soccer after school yesterday?|Did;Do;Were|0|過去式一般動詞的問句用 Did。
+F|What did you ___ for breakfast?|have;had;has|0|did 後面接原形 have。
+F|I ___ see Tom at school today. He was sick.|didn't;don't;wasn't|0|過去的一般動詞否定用 didn't。
+R|改成否定句|He went to the library.|He didn't go to the library.||He did not go to the library.
+R|改成疑問句|They visited the museum.|Did they visit the museum?
+R|針對畫線部分發問（at the store）|She bought the bag at the store.|Where did she buy the bag?
+O|你昨天有打電話給我嗎？|Did you call me yesterday?
+O|我們上週沒有上英文課。|We didn't have English class last week.
+O|你上週末做了什麼？|What did you do last weekend?
+E|Did you went to school yesterday?|went|go;going;goes|Did 後面接原形 go。
+E|She didn't ate breakfast.|ate|eat;eats;eating|didn't 後面接原形 eat。
+E|He don't come to class yesterday.|don't|didn't;doesn't;wasn't|yesterday 是過去時間，用 didn't。
+
+@P 8-04|未來式 will / be going to|will + 原形 / be going to + 原形
+!will + 原形動詞：表示未來會發生的事、臨時決定或預測。
+!be going to + 原形動詞：表示已經計畫好要做的事。常搭配 tomorrow、next week、soon。
+EX|It will rain tomorrow.|明天會下雨。
+EX|I am going to visit my uncle next week.|我下週要去拜訪我叔叔。
+EX|Will you come to my birthday party?|你會來我的生日派對嗎？
+F|I ___ call you tonight.|will;am;did|0|未來的事用 will + 原形。
+F|We are going to ___ a picnic this Sunday.|have;has;had|0|be going to 後面接原形 have。
+F|She ___ going to take the test next Monday.|is;will;does|0|be going to：主詞 she 用 is。
+F|___ they be here tomorrow?|Will;Do;Are|0|未來式疑問句：Will they be…?
+R|改成未來式（tomorrow，用 will）|He plays basketball.|He will play basketball tomorrow.
+R|改成否定句|I will go shopping.|I won't go shopping.||I will not go shopping.
+R|用 be going to 改寫|They will move to Hualien.|They are going to move to Hualien.
+O|明天會是晴天。|It will be sunny tomorrow.
+O|我這個暑假要去學游泳。|I am going to learn to swim this summer.
+O|你下週六會去看電影嗎？|Will you go to the movies next Saturday?
+E|She will goes to Japan next year.|goes|go;going;went|will 後面接原形 go。
+E|We going to have a test tomorrow.|going|are going;will going;goes|be going to 需要 be 動詞：We are going to…
+E|I will to buy a new bike.|to buy|buy;buying;bought|will 後面直接接原形動詞，不加 to。
+
+@P 8-05|比較級|形容詞-er / more + 形容詞 + than
+!比較兩者：A + be + 比較級 + than + B。
+!短形容詞加 -er（tall → taller、big → bigger、easy → easier）；長形容詞前加 more（more beautiful）。不規則：good → better、bad → worse。
+EX|My brother is taller than me.|我哥哥比我高。
+EX|This book is more interesting than that one.|這本書比那本有趣。
+EX|Her English is better than mine.|她的英文比我的好。
+F|An elephant is ___ than a dog.|bigger;big;biggest|0|比較兩者用比較級 bigger（重複 g）。
+F|Math is ___ difficult than English for me.|more;most;much|0|difficult 是長形容詞，用 more difficult。
+F|Today is ___ than yesterday.|hotter;hot;more hot|0|hot 的比較級是 hotter。
+F|My test score is ___ than last time.|better;gooder;more good|0|good 的比較級是 better。
+R|用比較級合併（Tom 170 cm；Ben 165 cm）|Tom is tall. Ben is short.|Tom is taller than Ben.||Ben is shorter than Tom.
+R|用比較級改寫（than this one）|That box is heavy.|That box is heavier than this one.
+R|改成相反意思（cheap）|This shirt is more expensive than that one.|This shirt is cheaper than that one.
+O|夏天比冬天熱。|Summer is hotter than winter.
+O|這部電影比那部更受歡迎。|This movie is more popular than that one.
+O|搭火車比搭公車快。|Taking the train is faster than taking the bus.
+E|My bag is more heavy than yours.|more heavy|heavier;heavyer;most heavy|heavy 是短形容詞，比較級是 heavier。
+E|She is taller then her mother.|then|than;that;to|比較級後面用 than，不是 then。
+E|This question is easyer than that one.|easyer|easier;more easy;easiest|easy 去 y 加 ier：easier。
+
+@P 8-06|最高級|the + 形容詞-est / the most + 形容詞
+!三者以上比較，表示「最…」：the + 最高級 + in / of…。
+!短形容詞加 -est（tall → the tallest）；長形容詞前加 the most（the most important）。不規則：good → the best、bad → the worst。
+EX|Taipei 101 is the tallest building in Taiwan.|台北101是台灣最高的建築。
+EX|This is the most beautiful beach I have ever seen.|這是我看過最美的海灘。
+EX|Amy is the best singer in our class.|Amy 是我們班最會唱歌的人。
+F|Jade Mountain is the ___ mountain in Taiwan.|highest;higher;high|0|在台灣所有山中比較，用最高級 the highest。
+F|This is the ___ expensive watch in the store.|most;more;much|0|expensive 是長形容詞，用 the most。
+F|He is the ___ student of the three.|youngest;younger;young|0|三者比較用最高級 youngest。
+F|That was the ___ day of my life.|worst;baddest;most bad|0|bad 的最高級是 worst。
+R|用最高級改寫（in my family）|My dad is taller than everyone in my family.|My dad is the tallest in my family.||My dad is the tallest person in my family.
+R|用最高級改寫（of all the subjects）|English is more interesting than the other subjects.|English is the most interesting of all the subjects.||English is the most interesting subject.
+R|改成相反意思（the cheapest）|This is the most expensive bag in the shop.|This is the cheapest bag in the shop.
+O|他是我們學校跑最快的學生。|He is the fastest student in our school.
+O|這是今年最熱的一天。|This is the hottest day of the year.
+O|健康是最重要的事。|Health is the most important thing.
+E|She is the most tall girl in the class.|most tall|tallest;taller;more tall|tall 是短形容詞，最高級是 tallest。
+E|This is the goodest pizza in town.|goodest|best;better;most good|good 的最高級是 best。
+E|He is fastest runner in our school.|fastest|the fastest;faster;most fast|最高級前面要加 the。
+
+@P 8-07|不定詞 to + 原形動詞|want / need / plan / decide + to V
+!want、need、hope、plan、decide、would like 等動詞後面接 to + 原形動詞。
+!to V 也可以表示「目的」：I go to the library to read books.（為了看書）
+EX|I want to be a doctor in the future.|我將來想當醫生。
+EX|We decided to take a taxi.|我們決定搭計程車。
+EX|She went to the store to buy some milk.|她去商店買牛奶。
+F|I need ___ my homework now.|to finish;finishing;finished|0|need 後面接 to + 原形。
+F|They hope ___ the game.|to win;win;winning|0|hope 後面接 to + 原形。
+F|He got up early ___ the first train.|to catch;catch;catches|0|表示目的「為了趕上」，用 to catch。
+F|Would you like ___ some tea?|to have;have;having|0|would like 後面接 to + 原形。
+R|用 to V 合併兩句|I went to the bookstore. I wanted to buy a dictionary.|I went to the bookstore to buy a dictionary.
+R|改成否定句|She wants to go home.|She doesn't want to go home.||She does not want to go home.
+R|用 decide to 改寫（過去式）|We chose to stay at home.|We decided to stay at home.
+O|我計畫明年去學日文。|I plan to learn Japanese next year.
+O|他需要多喝水。|He needs to drink more water.
+O|我們去公園打籃球。|We went to the park to play basketball.
+E|I want go to the zoo.|go|to go;going;went|want 後面接 to + 原形：to go。
+E|She decided to buying a new phone.|buying|buy;bought;buys|to 後面接原形動詞 buy。
+E|He needs studying harder.|studying|to study;study;studies|need 後面接 to + 原形：to study。
+
+@P 8-08|動名詞 V-ing|enjoy / finish / keep / like + V-ing
+!enjoy、finish、keep、practice、mind、stop（停止做）後面接 V-ing。
+!動名詞也可以當主詞（Swimming is fun.），介系詞後面的動詞也要用 V-ing（good at singing）。
+EX|I enjoy reading comic books.|我喜歡看漫畫。
+EX|Swimming is good for your health.|游泳對健康有益。
+EX|She is good at drawing.|她很擅長畫畫。
+F|Have you finished ___ the report?|writing;to write;write|0|finish 後面接 V-ing。
+F|My dad stopped ___ last year.|smoking;to smoke;smoke|0|stop 停止做某事，接 V-ing。
+F|Thank you for ___ me.|helping;help;to help|0|介系詞 for 後面接 V-ing。
+F|___ English songs is a good way to learn English.|Singing;Sing;Sings|0|動名詞可以當主詞：Singing。
+R|用動名詞當主詞改寫|It is fun to play basketball.|Playing basketball is fun.
+R|用 enjoy 改寫|I like to cook very much.|I enjoy cooking.||I enjoy cooking very much.
+R|用 be good at 改寫|He dances very well.|He is good at dancing.
+O|他一直說話。|He keeps talking.
+O|你介意開窗嗎？|Do you mind opening the window?
+O|早起對我來說很難。|Getting up early is hard for me.
+E|I enjoy to listen to music.|to listen|listening;listen;listened|enjoy 後面接 V-ing：listening。
+E|She is good at sing.|sing|singing;to sing;sings|介系詞 at 後面接 V-ing：singing。
+E|Read books is my hobby.|Read|Reading;To reads;Reads|當主詞要用動名詞 Reading。
+
+@P 8-09|連接詞 because / so / when / if|子句 + because… / If…, …
+!because 說明原因（因為）；so 說明結果（所以）。英文中 because 和 so 不能同時用在一句。
+!when 表示「當…的時候」；if 表示「如果」。if 子句講未來時用現在式（If it rains tomorrow, …）。
+EX|I stayed home because I was sick.|我待在家，因為我生病了。
+EX|It was raining, so we didn't go out.|在下雨，所以我們沒有出門。
+EX|If you are tired, you can take a rest.|如果你累了，可以休息一下。
+F|I was late ___ I missed the bus.|because;so;but|0|說明遲到的原因，用 because。
+F|She was hungry, ___ she ate two sandwiches.|so;because;if|0|說明結果，用 so。
+F|___ I was a child, I lived in Hualien.|When;If;So|0|表示「當…的時候」用 When。
+F|If it ___ tomorrow, we will stay at home.|rains;will rain;rained|0|if 子句講未來用現在式 rains。
+R|用 because 合併|I am happy. I got a good grade.|I am happy because I got a good grade.
+R|用 so 合併|It was very cold. We wore our jackets.|It was very cold, so we wore our jackets.
+R|用 if 合併|You study hard. You will pass the test.|If you study hard, you will pass the test.||You will pass the test if you study hard.
+O|因為下大雨，所以比賽取消了。|The game was canceled because it rained heavily.
+O|當我到家時，我媽媽正在煮飯。|When I got home, my mother was cooking.
+O|如果你有空，請打電話給我。|If you are free, please call me.
+E|Because it was late, so I went to bed.|so|(刪除 so);because;but|英文中 because 和 so 不能同時用，要刪掉 so。
+E|If it will rain tomorrow, we won't go hiking.|will rain|rains;rained;rain|if 子句講未來用現在式 rains。
+E|I like him so he is kind.|so|because;but;if|「因為他很親切」說明原因，用 because。
+
+@P 8-10|過去進行式|was / were + V-ing
+!表示「過去某個時間點正在做」的動作：was / were + V-ing。
+!常和 when 或 while 一起用：I was sleeping when the phone rang.（較長的動作用進行式，突然發生的用過去式）
+EX|I was taking a shower at nine last night.|我昨晚九點在洗澡。
+EX|What were you doing when I called you?|我打給你的時候你在做什麼？
+EX|They were playing soccer when it started to rain.|開始下雨時，他們正在踢足球。
+F|At eight last night, I ___ my homework.|was doing;did;am doing|0|過去某個時間點正在做，用 was doing。
+F|We ___ dinner when the lights went out.|were having;had;are having|0|停電時正在吃晚餐，用 were having。
+F|She was reading when her friend ___.|came;was coming;comes|0|突然發生的動作用過去式 came。
+F|What ___ he doing at that time?|was;were;did|0|主詞 he 用 was。
+R|改成過去進行式（at that time）|He plays the piano.|He was playing the piano at that time.
+R|改成疑問句|They were watching a movie.|Were they watching a movie?
+R|改成否定句|I was sleeping at ten.|I wasn't sleeping at ten.||I was not sleeping at ten.
+O|昨天下午三點你在做什麼？|What were you doing at three yesterday afternoon?
+O|我在走路回家時看到一隻貓。|I saw a cat when I was walking home.
+O|當時我們正在等公車。|We were waiting for the bus at that time.
+E|I was watch TV when you called.|watch|watching;watched;to watch|過去進行式是 was + V-ing：watching。
+E|They was playing basketball at four.|was|were;are;is|主詞 they 用 were。
+E|She cooked dinner when I was getting home.|was getting|got;get;gets|「到家」是突然發生的短動作，用過去式 got。
+
+@P 8-11|連綴動詞 + 形容詞|look / sound / smell / taste / feel + adj.
+!look（看起來）、sound（聽起來）、smell（聞起來）、taste（嚐起來）、feel（感覺）後面接形容詞，不接副詞。
+!如果要接名詞，要用 look like / sound like。
+EX|You look tired today.|你今天看起來很累。
+EX|This soup tastes delicious.|這碗湯嚐起來很美味。
+EX|That sounds like a good idea.|聽起來是個好主意。
+F|The flowers smell ___.|sweet;sweetly;sweetness|0|smell 後面接形容詞 sweet。
+F|Your plan sounds ___.|great;greatly;well done|0|sound 後面接形容詞 great。
+F|She looks ___ a movie star.|like;as;to|0|look 後面接名詞要用 look like。
+F|I feel ___ after a long day at school.|tired;tiredly;tire|0|feel 後面接形容詞 tired。
+R|用 look 改寫|She seems very happy.|She looks very happy.
+R|用 sound like 改寫|I think going hiking is a good idea.|Going hiking sounds like a good idea.
+R|用 taste 改寫|This cake is sweet when you eat it.|This cake tastes sweet.
+O|這件外套摸起來很柔軟。|This jacket feels soft.
+O|那隻狗看起來像一隻熊。|That dog looks like a bear.
+O|這音樂聽起來很美。|This music sounds beautiful.
+E|The pizza smells well.|well|good;goodly;nicely|smell 後面接形容詞 good。
+E|You look like happy today.|look like|look;looks like;looking|後面接形容詞 happy，不用 like。
+E|This milk tastes badly.|badly|bad;worse;badness|taste 後面接形容詞 bad。
+
+@P 8-12|授與動詞|give / send / buy / show + 人 + 物
+!有兩個受詞的動詞：主詞 + 動詞 + 人 + 物，或 主詞 + 動詞 + 物 + to / for + 人。
+!give、send、show、lend、tell 用 to；buy、make、cook 用 for。
+EX|My mom gave me a new watch.|我媽媽給了我一支新手錶。
+EX|He sent a card to his teacher.|他寄了一張卡片給他的老師。
+EX|Dad bought a bike for my brother.|爸爸買了一台腳踏車給我弟弟。
+F|Can you lend ___ your eraser?|me;I;to me|0|lend + 人 + 物，人用受格 me。
+F|She made a cake ___ her grandmother.|for;to;at|0|make 搭配 for。
+F|Please show the photos ___ us.|to;for;with|0|show 搭配 to。
+F|My uncle ___ me a story every night when I was little.|told;said;spoke|0|tell + 人 + 物（故事），過去式 told。
+R|改寫成「物 + to / for + 人」|I gave Amy a gift.|I gave a gift to Amy.
+R|改寫成「物 + to / for + 人」|Mom cooked us dinner.|Mom cooked dinner for us.
+R|改寫成「人 + 物」|He sent an email to me.|He sent me an email.
+O|請把鹽遞給我。|Please pass me the salt.
+O|我爸爸買了一支新手機給我。|My father bought me a new phone.
+O|老師給我們很多功課。|The teacher gives us a lot of homework.
+E|She gave a book me.|me|to me;for me;I|「物 + 人」的順序要加 to：gave a book to me。
+E|Dad bought a new bag to me.|to|for;at;with|buy 要搭配 for。
+E|Please give I the pen.|I|me;my;mine|give 後面的人用受格 me。
