@@ -4,7 +4,7 @@
 /* Layout: playful app shell — sunny header with points, colored grade tabs, lesson chips, then 學習/檢測/單字集; one column ~720px. Each grade tints the accent. */
 :root{
   --bg:#fff7ec; --surface:#ffffff; --sunk:#fdeedd; --ink:#3b2a1e; --muted:#8a6d58; --line:#f1dcc4;
-  --g7:#25a566; --g7-soft:#e2f6ea; --g8:#f0712c; --g8-soft:#ffe9da; --g9:#6f58f0; --g9-soft:#ece8ff; --g12:#e2477f; --g12-soft:#fde4ee;
+  --g7:#25a566; --g7-soft:#e2f6ea; --g8:#f0712c; --g8-soft:#ffe9da; --g9:#6f58f0; --g9-soft:#ece8ff; --g12:#e2477f; --g12-soft:#fde4ee; --gex:#0f8f9c; --gex-soft:#dcf3f5;
   --accent:var(--g8); --accent-soft:var(--g8-soft); --on-accent:#ffffff;
   --sun:#ffc83a; --gold:#a8650a; --gold-soft:#fff0c4; --ok:#18905c; --ok-soft:#dcf5e8; --bad:#d9383f; --bad-soft:#ffe3e1;
   --shadow:rgba(150,90,40,.16);
@@ -17,6 +17,7 @@ body[data-grade="7"]{--accent:var(--g7);--accent-soft:var(--g7-soft)}
 body[data-grade="8"]{--accent:var(--g8);--accent-soft:var(--g8-soft)}
 body[data-grade="9"]{--accent:var(--g9);--accent-soft:var(--g9-soft)}
 body[data-grade="1200"]{--accent:var(--g12);--accent-soft:var(--g12-soft)}
+body[data-grade="exam"]{--accent:var(--gex);--accent-soft:var(--gex-soft)}
 
 *{box-sizing:border-box}
 body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.6;
@@ -44,13 +45,13 @@ header::after{content:"";position:absolute;right:-30px;top:-40px;width:140px;hei
 @keyframes bump{30%{transform:scale(1.25) rotate(-4deg)}60%{transform:scale(.95)}}
 
 /* grade tabs */
-.grades{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.grades{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
 .grade{font:inherit;cursor:pointer;border:2px solid var(--line);background:var(--surface);color:var(--ink);border-radius:16px;padding:8px 6px 9px;
   display:flex;flex-direction:column;align-items:center;gap:0;line-height:1.25;box-shadow:0 3px 0 var(--line);transition:transform .12s}
 .grade b{font-family:var(--round);font-weight:400;font-size:1.05rem}
 .grade small{color:var(--muted);font-size:.72rem}
 .grade:hover{transform:translateY(-2px)}
-.grade[data-g="7"]{--c:var(--g7)}.grade[data-g="8"]{--c:var(--g8)}.grade[data-g="9"]{--c:var(--g9)}.grade[data-g="1200"]{--c:var(--g12)}
+.grade[data-g="7"]{--c:var(--g7)}.grade[data-g="8"]{--c:var(--g8)}.grade[data-g="9"]{--c:var(--g9)}.grade[data-g="1200"]{--c:var(--g12)}.grade[data-g="exam"]{--c:var(--gex)}
 .grade[aria-selected="true"]{background:var(--c);border-color:var(--c);color:var(--on-accent);box-shadow:0 4px 0 color-mix(in srgb,var(--c) 60%,#000)}
 .grade[aria-selected="true"] small{color:var(--on-accent);opacity:.85}
 @media (max-width:440px){.grade b{font-size:.85rem;white-space:nowrap}.grade small{font-size:.64rem}.grades{gap:6px}.grade{padding:8px 2px 9px}}
