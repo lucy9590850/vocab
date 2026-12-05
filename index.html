@@ -787,11 +787,11 @@ function avatarSVG(wear,label,art){
   const C=s=>(s||"").replace(/fill="C"/g,`fill="${an.c}"`);
   const eye=an.eye||INK, pupil=an.eye?INK:"#fff";
   const eyes=an.noEyes?"":(an.eye
-    ?`<ellipse cx="50" cy="61" rx="3.6" ry="4.2" fill="#fff"/><ellipse cx="70" cy="61" rx="3.6" ry="4.2" fill="#fff"/><circle cx="50.5" cy="61.5" r="2.2" fill="${INK}"/><circle cx="69.5" cy="61.5" r="2.2" fill="${INK}"/>`
-    :`<ellipse cx="50" cy="60" rx="3.4" ry="4.2" fill="${INK}"/><ellipse cx="70" cy="60" rx="3.4" ry="4.2" fill="${INK}"/><circle cx="51.2" cy="58.5" r="1.2" fill="#fff"/><circle cx="71.2" cy="58.5" r="1.2" fill="#fff"/>`);
-  const cheeks='<ellipse cx="42" cy="69" rx="4.6" ry="3" fill="#ff8fa3" opacity=".55"/><ellipse cx="78" cy="69" rx="4.6" ry="3" fill="#ff8fa3" opacity=".55"/>';
-  const nose=an.noNose?"":`<ellipse cx="60" cy="66" rx="2.6" ry="1.8" fill="${an.nose||INK}"/>`;
-  const mouth=an.mouth||`<path d="M55 70 Q57.5 73 60 70 Q62.5 73 65 70" fill="none" stroke="${INK}" stroke-width="1.8" stroke-linecap="round"/>`;
+    ?`<circle cx="50" cy="61.5" r="2.4" fill="${an.eye}"/><circle cx="70" cy="61.5" r="2.4" fill="${an.eye}"/>`
+    :`<ellipse cx="47.5" cy="60" rx="2.7" ry="3" fill="${INK}"/><ellipse cx="72.5" cy="60" rx="2.7" ry="3" fill="${INK}"/>`);
+  const cheeks='<ellipse cx="41" cy="68" rx="4.2" ry="2.6" fill="#e0806e" opacity=".3"/><ellipse cx="79" cy="68" rx="4.2" ry="2.6" fill="#e0806e" opacity=".3"/>';
+  const nose=an.noNose?"":`<ellipse cx="60" cy="65.2" rx="3.1" ry="2.1" fill="${an.nose||INK}"/>`;
+  const mouth=an.mouth||`<path d="M57.4 70.6 Q60 69.8 62.6 70.6 Q62.4 74.6 60 74.8 Q57.6 74.6 57.4 70.6Z" fill="${INK}"/>`;
   const defs=`<defs><clipPath id="${id}c"><circle cx="60" cy="60" r="60"/></clipPath><clipPath id="${id}s"><path d="${SH}"/></clipPath><linearGradient id="${id}g" x1="0" x2="1"><stop offset="0" stop-color="#ff7a7a"/><stop offset=".25" stop-color="#ffb35c"/><stop offset=".5" stop-color="#ffe066"/><stop offset=".75" stop-color="#6cc3f0"/><stop offset="1" stop-color="#a594ff"/></linearGradient></defs>`;
   const fix=s=>(s||"").replace(/url\(#GID\)/g,`url(#${id}g)`).replace(/url\(#CID\)/g,`url(#${id}s)`);
   const ch=`${fix(of.back)}${C(an.ears)}${fix(of.draw)}<circle cx="60" cy="58" r="28" fill="${an.c}"/>${C(an.face)}${eyes}${cheeks}${nose}${mouth}${fix(fc.draw)}${fix(hr.draw)}${an.top||""}${fix(ac.draw)}`;
@@ -802,7 +802,9 @@ function avatarSVG(wear,label,art){
   else if(art==="sticker"){
     fx=`<filter id="${id}t" x="-10%" y="-10%" width="120%" height="120%"><feMorphology in="SourceAlpha" operator="dilate" radius="4.4" result="o2"/><feFlood flood-color="#3b2a1e"/><feComposite in2="o2" operator="in" result="k"/><feMorphology in="SourceAlpha" operator="dilate" radius="3" result="o"/><feFlood flood-color="#ffffff"/><feComposite in2="o" operator="in" result="w"/><feMerge><feMergeNode in="k"/><feMergeNode in="w"/><feMergeNode in="SourceGraphic"/></feMerge></filter>`;
     body=`<g clip-path="url(#${id}c)">${bg.draw}<g filter="url(#${id}t)">${ch}</g></g>`}
-  else body=`<g clip-path="url(#${id}c)">${bg.draw}${ch}</g>`;
+  else{
+    fx=`<filter id="${id}f" x="-4%" y="-4%" width="108%" height="108%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="1" seed="3" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="1.4" xChannelSelector="R" yChannelSelector="G" result="d"/><feColorMatrix in="d" type="saturate" values=".68" result="m"/><feColorMatrix in="m" type="matrix" values=".93 .04 0 0 .045  .02 .9 .02 0 .035  0 .04 .84 0 .03  0 0 0 1 0"/></filter>`;
+    body=`<g clip-path="url(#${id}c)"><g filter="url(#${id}f)">${bg.draw}${ch}</g></g>`}
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="${label||"角色頭像"}">${defs.replace("</defs>",fx+"</defs>")}${body}</svg>`}
 const ARTS=[{id:"flat",name:"原本"},{id:"sticker",name:"貼紙"},{id:"crayon",name:"蠟筆"},{id:"pixel",name:"像素"}];
 const curArt=()=>{try{return (P()&&P().art)||"flat"}catch(e){return "flat"}};
