@@ -699,7 +699,7 @@ const ITEMS=[
  {id:"tee",slot:"outfit",name:"T 恤",r:"N",free:1,draw:'<path d="'+SH+'" fill="#6cc3f0"/><path d="M50 92 Q60 101 70 92" fill="none" stroke="#3f9bcf" stroke-width="3"/>'},
  {id:"uniform",slot:"outfit",name:"學生制服",r:"N",free:1,draw:'<path d="'+SH+'" fill="#fdfdfd"/><path d="M40 93 L60 113 L80 93 L72 92 L60 104 L48 92Z" fill="#2f4a8a"/><path d="M57 104 L63 104 L65 117 L60 121 L55 117Z" fill="#e5484d"/>'},
  {id:"hoodie",slot:"outfit",name:"連帽衫",r:"N",draw:'<path d="'+SH+'" fill="#f0712c"/><path d="M38 95 Q60 106 82 95" fill="none" stroke="#c9541a" stroke-width="6"/><path d="M55 99 V113 M65 99 V113" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/><path d="M44 113 L76 113 L80 124 L40 124Z" fill="#d85f20"/>'},
- {id:"jersey",slot:"outfit",name:"球衣",r:"N",draw:'<path d="'+SH+'" fill="#e2477f"/><path d="M48 92 L60 102 L72 92" fill="none" stroke="#fff" stroke-width="3"/><path d="M20 108 L30 98 M100 108 L90 98" stroke="#fff" stroke-width="4"/><text x="60" y="120" text-anchor="middle" font-family="Arial Black,Arial,sans-serif" font-weight="900" font-size="17" fill="#fff" stroke="none">7</text>'},
+ {id:"jersey",slot:"outfit",name:"球衣",r:"N",draw:'<path d="'+SH+'" fill="#e2477f"/><path d="M48 92 L60 102 L72 92" fill="none" stroke="#fff" stroke-width="3"/><path d="M20 108 L30 98 M100 108 L90 98" stroke="#fff" stroke-width="4"/><text x="60" y="120" text-anchor="middle" font-family="Arial Black,Arial,sans-serif" font-weight="900" font-size="17" fill="#fff">7</text>'},
  {id:"sweater",slot:"outfit",name:"條紋毛衣",r:"N",clip:1,draw:'<path d="'+SH+'" fill="#fdfdfd"/><g clip-path="url(#CID)"><rect x="0" y="99" width="120" height="5" fill="#e5484d"/><rect x="0" y="109" width="120" height="5" fill="#e5484d"/><rect x="0" y="119" width="120" height="5" fill="#e5484d"/></g>'},
  {id:"overalls",slot:"outfit",name:"吊帶褲",r:"R",draw:'<path d="'+SH+'" fill="#ffd166"/><path d="M44 102 L76 102 L79 124 L41 124Z" fill="#4a78c9"/><path d="M46 102 L40 92 M74 102 L80 92" stroke="#4a78c9" stroke-width="4.5" stroke-linecap="round"/><circle cx="48" cy="106" r="2.2" fill="#ffd166"/><circle cx="72" cy="106" r="2.2" fill="#ffd166"/>'},
  {id:"suit",slot:"outfit",name:"西裝",r:"R",draw:'<path d="'+SH+'" fill="#2f3550"/><path d="M49 91 L60 112 L71 91Z" fill="#fff"/><path d="M52 96 L60 100 L52 104Z M68 96 L60 100 L68 104Z" fill="#e5484d"/><circle cx="60" cy="100" r="2.4" fill="#c23238"/>'},
@@ -787,11 +787,11 @@ function avatarSVG(wear,label,art){
   const C=s=>(s||"").replace(/fill="C"/g,`fill="${an.c}"`);
   const eye=an.eye||INK, pupil=an.eye?INK:"#fff";
   const eyes=an.noEyes?"":(an.eye
-    ?`<circle cx="50" cy="61.5" r="2.1" fill="${an.eye}" stroke="none"/><circle cx="70" cy="61.5" r="2.1" fill="${an.eye}" stroke="none"/>`
-    :`<circle cx="48" cy="60" r="2.3" fill="${INK}" stroke="none"/><circle cx="72" cy="60" r="2.3" fill="${INK}" stroke="none"/>`);
-  const cheeks='<ellipse cx="41" cy="68" rx="4.2" ry="2.6" fill="#f08a8a" opacity=".35" stroke="none"/><ellipse cx="79" cy="68" rx="4.2" ry="2.6" fill="#f08a8a" opacity=".35" stroke="none"/>';
-  const nose=an.noNose?"":`<ellipse cx="60" cy="65" rx="2.4" ry="1.7" fill="${an.nose||INK}" stroke="none"/>`;
-  const mouth=an.mouth||`<path d="M55.5 69.5 Q60 74.5 64.5 69.5" fill="none" stroke="${INK}" stroke-width="1.7"/>`;
+    ?`<ellipse cx="50" cy="61" rx="3.6" ry="4.2" fill="#fff"/><ellipse cx="70" cy="61" rx="3.6" ry="4.2" fill="#fff"/><circle cx="50.5" cy="61.5" r="2.2" fill="${INK}"/><circle cx="69.5" cy="61.5" r="2.2" fill="${INK}"/>`
+    :`<ellipse cx="50" cy="60" rx="3.4" ry="4.2" fill="${INK}"/><ellipse cx="70" cy="60" rx="3.4" ry="4.2" fill="${INK}"/><circle cx="51.2" cy="58.5" r="1.2" fill="#fff"/><circle cx="71.2" cy="58.5" r="1.2" fill="#fff"/>`);
+  const cheeks='<ellipse cx="42" cy="69" rx="4.6" ry="3" fill="#ff8fa3" opacity=".55"/><ellipse cx="78" cy="69" rx="4.6" ry="3" fill="#ff8fa3" opacity=".55"/>';
+  const nose=an.noNose?"":`<ellipse cx="60" cy="66" rx="2.6" ry="1.8" fill="${an.nose||INK}"/>`;
+  const mouth=an.mouth||`<path d="M55 70 Q57.5 73 60 70 Q62.5 73 65 70" fill="none" stroke="${INK}" stroke-width="1.8" stroke-linecap="round"/>`;
   const defs=`<defs><clipPath id="${id}c"><circle cx="60" cy="60" r="60"/></clipPath><clipPath id="${id}s"><path d="${SH}"/></clipPath><linearGradient id="${id}g" x1="0" x2="1"><stop offset="0" stop-color="#ff7a7a"/><stop offset=".25" stop-color="#ffb35c"/><stop offset=".5" stop-color="#ffe066"/><stop offset=".75" stop-color="#6cc3f0"/><stop offset="1" stop-color="#a594ff"/></linearGradient></defs>`;
   const fix=s=>(s||"").replace(/url\(#GID\)/g,`url(#${id}g)`).replace(/url\(#CID\)/g,`url(#${id}s)`);
   const ch=`${fix(of.back)}${C(an.ears)}${fix(of.draw)}<circle cx="60" cy="58" r="28" fill="${an.c}"/>${C(an.face)}${eyes}${cheeks}${nose}${mouth}${fix(fc.draw)}${fix(hr.draw)}${an.top||""}${fix(ac.draw)}`;
@@ -802,9 +802,7 @@ function avatarSVG(wear,label,art){
   else if(art==="sticker"){
     fx=`<filter id="${id}t" x="-10%" y="-10%" width="120%" height="120%"><feMorphology in="SourceAlpha" operator="dilate" radius="4.4" result="o2"/><feFlood flood-color="#3b2a1e"/><feComposite in2="o2" operator="in" result="k"/><feMorphology in="SourceAlpha" operator="dilate" radius="3" result="o"/><feFlood flood-color="#ffffff"/><feComposite in2="o" operator="in" result="w"/><feMerge><feMergeNode in="k"/><feMergeNode in="w"/><feMergeNode in="SourceGraphic"/></feMerge></filter>`;
     body=`<g clip-path="url(#${id}c)">${bg.draw}<g filter="url(#${id}t)">${ch}</g></g>`}
-  else{
-    fx=`<filter id="${id}f" x="-4%" y="-4%" width="108%" height="108%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency="0.022" numOctaves="2" seed="5" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.6" xChannelSelector="R" yChannelSelector="G" result="d"/><feColorMatrix in="d" type="saturate" values=".72" result="m"/><feComponentTransfer in="m"><feFuncR type="gamma" exponent=".72"/><feFuncG type="gamma" exponent=".74"/><feFuncB type="gamma" exponent=".8"/></feComponentTransfer></filter>`;
-    body=`<g clip-path="url(#${id}c)"><g filter="url(#${id}f)">${bg.draw}<g stroke="#1c1a19" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round">${ch}</g></g></g>`}
+  else body=`<g clip-path="url(#${id}c)">${bg.draw}${ch}</g>`;
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="${label||"角色頭像"}">${defs.replace("</defs>",fx+"</defs>")}${body}</svg>`}
 const ARTS=[{id:"flat",name:"原本"},{id:"sticker",name:"貼紙"},{id:"crayon",name:"蠟筆"},{id:"pixel",name:"像素"}];
 const curArt=()=>{try{return (P()&&P().art)||"flat"}catch(e){return "flat"}};
