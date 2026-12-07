@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>December English Practice</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: warm, encouraging classroom practice card for young learners
+   IDEA: the paper practice card, with four festive tabs and a teacher sign-off sheet
+   PICTURE: each story drawn as a small festive scene above its sentences
+   COLOUR and TYPE: holly red, pine green, star gold on white; Fredoka + Noto Sans TC
+   LAYOUT: red header band, tab row, one story card at a time, score sheet as the last tab */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#11161b);--ink:light-dark(#1b1d21,#eef1f4);--mut:light-dark(#5d6470,#a7b0bb);--red:#c0262d;--pine:light-dark(#1f5d3a,#5fbf86);--gold:#e8b023;--card:light-dark(#f6f4f1,#1a2128);--line:light-dark(#e2ded8,#2c3540);--ok:light-dark(#1f7a45,#6ad697);--bad:light-dark(#c0262d,#ff7b7b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans TC",system-ui,sans-serif;overflow-x:clip}
+h1,h2,.en{font-family:Fredoka,"Noto Sans TC",sans-serif}
+button,input{font:inherit}
+button{min-height:44px;border-radius:12px;border:2px solid transparent;padding:0 16px;cursor:pointer;font-weight:700}
+button:focus-visible,input:focus-visible,select:focus-visible,.w:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+button:disabled{opacity:.45;cursor:not-allowed}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{background:var(--red);color:#fff;padding:22px max(5vw,16px) 18px}
+.top .in{max-width:1000px;margin:auto;display:flex;flex-wrap:wrap;gap:16px 28px;align-items:end;justify-content:space-between}
+.top h1{margin:0;font-size:clamp(30px,5vw,44px);line-height:1.05;text-wrap:balance}
+.top p{margin:4px 0 0;opacity:.92}
+.who{display:flex;flex-wrap:wrap;gap:10px}
+.who label{display:grid;font-size:13px;gap:2px}
+.who input{height:44px;width:100px;border-radius:10px;border:0;padding:0 10px;font-size:16px;background:#fff;color:#1b1d21}
+.who input#nm{width:140px}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .in{max-width:1000px;margin:auto;display:flex;gap:6px;overflow-x:auto;padding:10px max(5vw,16px) 0}
+nav button{flex:none;background:none;color:var(--mut);border-radius:12px 12px 0 0;border-bottom:4px solid transparent}
+nav button[aria-current=true]{color:var(--ink);border-bottom-color:var(--gold)}
+nav button .n{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--card);margin-right:6px;font-size:13px}
+nav button.done .n{background:var(--pine);color:#fff}
+main{max-width:1000px;margin:auto;padding:24px max(5vw,16px) 60px}
+.note{font-size:14px;color:var(--mut);margin:0 0 16px}
+.note.warn{color:var(--bad)}
+</style>
+<header class="top"><div class="in">
+  <div><h1>December English Practice</h1><p>12 月英語抽讀活動 · 選字填空 → 聽 → 錄音朗讀 → 看分數</p></div>
+  <div class="who">
+    <label>班級<input id="cl" autocomplete="off"></label>
+    <label>座號<input id="no" inputmode="numeric" autocomplete="off"></label>
+    <label>姓名<input id="nm" autocomplete="off"></label>
+  </div>
+</div></header>
+<nav><div class="in" id="tabs"></div></nav>
+<style>
+.hero{display:grid;grid-template-columns:150px minmax(0,1fr);gap:20px;align-items:center;margin-bottom:18px}
+.hero svg{width:150px;height:120px}
+.hero h2{margin:0;font-size:clamp(28px,4vw,38px);line-height:1.05}
+.hero .zh{color:var(--mut);font-size:17px}
+.redo{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
+.avg{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:10px;font-size:14px;color:var(--mut)}
+.bar{flex:1;max-width:260px;height:10px;border-radius:6px;background:var(--card);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--pine);transition:width .4s}
+.bank{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:12px 14px;border:2px dashed var(--gold);border-radius:14px;margin-bottom:18px}
+.bank b{font-size:14px;margin-right:4px}
+.chip{background:var(--card);color:var(--ink);border-color:var(--line);font-weight:500}
+.chip .en{font-weight:600;font-size:18px;margin-right:6px}
+.chip small{color:var(--mut)}
+.sent{border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin-bottom:12px;background:var(--bg)}
+.line{font-size:clamp(20px,3vw,24px);line-height:1.6;margin:0 0 10px}
+.w{display:inline-block;padding:0 3px;border-radius:6px;cursor:pointer}
+.w:hover{background:var(--card)}
+.w.fill{background:color-mix(in srgb,var(--gold) 30%,transparent);font-weight:600}
+select{font:inherit;font-size:18px;min-height:40px;border-radius:10px;border:2px solid var(--gold);background:var(--bg);color:var(--ink);padding:0 6px;vertical-align:middle}
+select.no{border-color:var(--bad)}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.b1{background:var(--pine);color:#fff}
+.b2{background:var(--card);color:var(--ink);border-color:var(--line)}
+.rec{background:var(--red);color:#fff}
+.rec.on{animation:pulse 1s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 6px color-mix(in srgb,var(--red) 30%,transparent)}}
+.sc{margin-left:auto;font-family:Fredoka,sans-serif;font-size:28px;font-weight:700;white-space:nowrap}
+.sc small{font-size:14px;color:var(--mut);font-weight:500;margin-left:4px}
+.lock{font-size:14px;color:var(--mut)}
+.heard{margin-top:10px;font-size:15px;color:var(--mut)}
+.heard:empty{display:none}
+.heard .t{font-size:19px;color:var(--ink);font-family:Fredoka,sans-serif;margin-bottom:2px}
+.ok{color:var(--ok)}.part{color:var(--gold)}.miss{color:var(--bad);text-decoration:underline wavy}
+.msg{font-weight:700;color:var(--ink)}
+@media(max-width:600px){.hero{grid-template-columns:96px minmax(0,1fr);gap:12px}.hero svg{width:96px;height:78px}.sc{margin-left:0;width:100%}}
+</style>
+<main id="view"></main>
+<style>
+.sheet h2{font-size:32px;margin:0 0 4px}
+.meta{display:flex;flex-wrap:wrap;gap:6px 22px;margin:8px 0 16px;font-size:17px}
+.meta b{font-weight:700}
+table{width:100%;border-collapse:collapse;font-size:16px}
+th,td{padding:12px 10px;border-bottom:1px solid var(--line);text-align:left}
+th{font-size:14px;color:var(--mut);font-weight:500}
+td.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tfoot td{font-weight:700;border-bottom:0}
+.pass{color:var(--ok);font-weight:700;white-space:nowrap}.fail{color:var(--bad);font-weight:700;white-space:nowrap}
+.big{display:flex;flex-wrap:wrap;gap:18px;align-items:center;margin:20px 0;padding:18px;border-radius:16px;background:var(--card)}
+.big .v{font-family:Fredoka,sans-serif;font-size:56px;line-height:1;font-weight:700}
+.sign{margin-top:22px;border-top:2px dashed var(--line);padding-top:16px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.sign .ln{flex:1;min-width:200px;border-bottom:2px solid var(--ink);height:32px}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.confirm{display:none;gap:8px;align-items:center;flex-wrap:wrap}
+.confirm.on{display:flex}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+<script>
+{
+const P=[
+ {t:"Christmas Tree",zh:"聖誕樹",bank:[["star","星星"],["gift","禮物"],["Christmas","聖誕節"]],
+  s:["Today is Christmas Eve.","We have a big [Christmas] tree.","We put a [star] on the top.","There is a nice [gift] under the tree."]},
+ {t:"Santa Claus",zh:"聖誕老人",bank:[["red","紅色的"],["sleigh","雪橇"],["happy","開心的"]],
+  s:["Santa Claus wears a [red] coat and hat.","He rides a [sleigh] in the sky.","He gives toys to children.","Everyone is very [happy]."]},
+ {t:"Happy New Year",zh:"新年快樂",bank:[["fireworks","煙火"],["family","家人"],["new","新的"]],
+  s:["Today is New Year's Day.","I stay with my [family].","We watch colorful [fireworks] in the night sky.","We say, \"Happy [New] Year!\" to each other."]},
+ {t:"Chinese New Year",zh:"農曆新年",bank:[["red","紅色的"],["dinner","晚餐"],["dumplings","水餃"]],
+  s:["Today is Chinese New Year.","We have a big [dinner] together.","Grandma gives me a [red] envelope.","We eat yummy [dumplings] for good luck."]}
+];
+const PASS=80;
+const ART=[
+ '<svg viewBox="0 0 150 120"><polygon points="75,14 112,92 38,92" fill="var(--pine)"/><polygon points="75,14 98,62 52,62" fill="color-mix(in srgb,var(--pine) 80%,#fff)"/><rect x="68" y="92" width="14" height="14" fill="#8a5a33"/><polygon points="75,2 79,12 89,12 81,18 84,28 75,22 66,28 69,18 61,12 71,12" fill="var(--gold)"/><rect x="92" y="94" width="24" height="18" rx="2" fill="var(--red)"/><rect x="102" y="94" width="4" height="18" fill="var(--gold)"/><circle cx="62" cy="76" r="4" fill="var(--red)"/><circle cx="88" cy="70" r="4" fill="var(--gold)"/><circle cx="78" cy="48" r="3.5" fill="var(--red)"/></svg>',
+ '<svg viewBox="0 0 150 120"><path d="M18 84 Q30 100 60 98 L120 98 Q134 98 136 86" fill="none" stroke="var(--gold)" stroke-width="5" stroke-linecap="round"/><path d="M30 60 L110 60 Q122 60 120 84 L36 84 Q28 72 30 60Z" fill="var(--red)"/><circle cx="70" cy="34" r="16" fill="#f4c9a8"/><path d="M54 30 Q70 2 92 24 Z" fill="var(--red)"/><circle cx="94" cy="24" r="5" fill="#fff"/><path d="M56 40 Q70 66 84 40 Q70 48 56 40Z" fill="#fff"/><rect x="56" y="50" width="28" height="12" fill="var(--red)"/></svg>',
+ '<svg viewBox="0 0 150 120"><g stroke-width="3" stroke-linecap="round"><g stroke="var(--gold)"><path d="M45 45 L45 22 M45 45 L62 32 M45 45 L28 32 M45 45 L62 52 M45 45 L28 52 M45 45 L45 66"/></g><g stroke="var(--red)"><path d="M105 38 L105 18 M105 38 L120 28 M105 38 L90 28 M105 38 L120 48 M105 38 L90 48 M105 38 L105 58"/></g><g stroke="var(--pine)"><path d="M78 80 L78 66 M78 80 L90 72 M78 80 L66 72 M78 80 L90 88 M78 80 L66 88"/></g></g><rect x="10" y="106" width="130" height="6" rx="3" fill="var(--line)"/></svg>',
+ '<svg viewBox="0 0 150 120"><rect x="44" y="18" width="62" height="90" rx="6" fill="var(--red)"/><path d="M44 24 Q75 56 106 24" fill="color-mix(in srgb,var(--red) 75%,#000)"/><circle cx="75" cy="66" r="16" fill="var(--gold)"/><text x="75" y="73" text-anchor="middle" font-size="20" font-weight="700" fill="var(--red)" font-family="Noto Sans TC">福</text></svg>'
+];
+const KEY="dec-english-v1";
+let st={info:{cl:"",no:"",nm:""},best:{},tries:{},fill:{},at:"",hist:[]};
+try{const v=JSON.parse(localStorage.getItem(KEY)||"null");if(v)st=Object.assign(st,v)}catch(e){}
+if(!Array.isArray(st.hist))st.hist=[];
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const plain=s=>s.replace(/\[(.+?)\]/g,"$1");
+const toks=s=>s.split(" ").map(w=>{const m=w.match(/^(.*?)\[(.+?)\](.*)$/);return m?{pre:m[1],ans:m[2],post:m[3]}:{w}});
+const clean=w=>w.replace(/[^A-Za-z']/g,"");
+
+/* ---------- scoring ---------- */
+const ALIAS={slay:"sleigh",sley:"sleigh",clause:"claus",claws:"claus",clas:"claus",xmas:"christmas",yummie:"yummy",envelop:"envelope",dumpling:"dumplings",firework:"fireworks",grandmas:"grandma",eves:"eve",years:"year",gave:"gives"};
+const norm=s=>s.toLowerCase().replace(/[’`]/g,"'").replace(/'s\b/g,"").replace(/[^a-z\s]/g," ").split(/\s+/).filter(Boolean);
+function lev(a,b){const d=Array.from({length:a.length+1},(_,i)=>[i]);for(let j=1;j<=b.length;j++)d[0][j]=j;for(let i=1;i<=a.length;i++)for(let j=1;j<=b.length;j++)d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]==b[j-1]?0:1));return d[a.length][b.length]}
+function sim(t,h){if(t==h||ALIAS[h]==t)return 1;const v=1-lev(t,h)/Math.max(t.length,h.length);return v>=0.6?v:0}
+function grade(target,heard){
+ const T=norm(target).map(w=>w.replace(/s$/,"")==w?w:w),H=norm(heard);
+ const n=T.length,m=H.length,dp=Array.from({length:n+1},()=>new Array(m+1).fill(0));
+ for(let i=1;i<=n;i++)for(let j=1;j<=m;j++)dp[i][j]=Math.max(dp[i-1][j],dp[i][j-1],dp[i-1][j-1]+sim(T[i-1],H[j-1]));
+ const q=new Array(n).fill(0);let i=n,j=m;
+ while(i>0&&j>0){const s=sim(T[i-1],H[j-1]);if(s>0&&Math.abs(dp[i][j]-(dp[i-1][j-1]+s))<1e-9){q[i-1]=s;i--;j--}else if(dp[i-1][j]>=dp[i][j-1])i--;else j--}
+ const extra=Math.max(0,m-n),score=Math.round(100*dp[n][m]/(n+extra*0.5));
+ return{score:Math.max(0,Math.min(100,score)),q};
+}
+const word=s=>s>=90?"太棒了！":s>=80?"很好！通過":s>=60?"不錯，再試一次會更好":"再聽一次，慢慢唸";
+
+/* ---------- audio out ---------- */
+let tts=null,dict=null,voice=null;
+function pickVoice(){if(!window.speechSynthesis)return;const v=speechSynthesis.getVoices().filter(x=>/^en[-_]US/i.test(x.lang));voice=v.find(x=>/Google|Samantha|Aria|Jenny|Natural/i.test(x.name))||v[0]||null}
+if(window.speechSynthesis){pickVoice();speechSynthesis.onvoiceschanged=pickVoice}
+function say(text,rate){
+ if(window.speechSynthesis&&(voice||!tts)){speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang="en-US";if(voice)u.voice=voice;u.rate=rate;speechSynthesis.speak(u);return}
+ if(tts)tts.speak(text,{language:"en",rate:Math.max(.7,rate)}).catch(()=>{});
+}
+
+/* ---------- audio in ---------- */
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+let active=null; // {k,btn,texts,partial,stop}
+function finish(){
+ if(!active)return;const a=active;active=null;clearTimeout(a.timer);
+ a.btn.classList.remove("on");a.btn.textContent="● 錄音";
+ const all=[...a.texts];if(a.partial)all.push(a.partial);
+ const joined=a.texts.join(" ")+(a.partial?" "+a.partial:"");if(a.texts.length>1||a.partial)all.push(joined);
+ evaluate(a.k,all.filter(t=>t&&t.trim()));
+}
+function record(k,btn){
+ if(active){const same=active.k==k;if(active.stop)active.stop();else finish();if(same)return}
+ const box=document.querySelector(`[data-k="${k}"] .heard`);
+ if(dict){
+  active={k,btn,texts:[],partial:"",stop:()=>{dict.stop().catch(()=>{}).finally(finish)}};
+  dict.start().catch(e=>{active=null;btn.classList.remove("on");btn.textContent="● 錄音";box.innerHTML='<div class="msg">'+(e&&e.code=="not_granted"||e=="not_granted"?"麥克風沒有開啟，請允許使用麥克風。":"無法開始錄音，請再按一次。")+"</div>"});
+ }else if(SR){
+  const r=new SR();r.lang="en-US";r.interimResults=true;r.maxAlternatives=5;r.continuous=false;
+  active={k,btn,texts:[],partial:"",stop:()=>{try{r.stop()}catch(e){finish()}}};const a=active;
+  r.onresult=ev=>{a.partial="";for(let i=ev.resultIndex;i<ev.results.length;i++){const res=ev.results[i];if(res.isFinal){for(let x=0;x<res.length;x++)a.texts.push(res[x].transcript)}else a.partial=res[0].transcript}box.innerHTML='<div class="msg">聽到：'+esc(a.partial||a.texts[0]||"")+"</div>"};
+  r.onerror=ev=>{if(ev.error=="not-allowed"||ev.error=="service-not-allowed"){active=null;btn.classList.remove("on");btn.textContent="● 錄音";box.innerHTML='<div class="msg">麥克風沒有開啟。請在瀏覽器允許麥克風，或改用 Chrome / Edge 開啟。</div>'}};
+  r.onend=()=>{if(active===a)finish()};
+  try{r.start()}catch(e){active=null;return}
+ }else{box.innerHTML='<div class="msg">這個瀏覽器不支援語音辨識，請改用 Chrome 或 Edge（電腦或平板）。</div>';return}
+ btn.classList.add("on");btn.textContent="■ 停止";box.innerHTML='<div class="msg">請開始唸… 唸完按「停止」</div>';
+ active.timer=setTimeout(()=>{if(active&&active.k==k&&active.stop)active.stop()},12000);
+}
+function evaluate(k,texts){
+ const [p,i]=k.split("-").map(Number),target=plain(P[p].s[i]);
+ const box=document.querySelector(`[data-k="${k}"] .heard`);
+ if(!texts.length){if(box)box.innerHTML='<div class="msg">沒有聽到聲音，請靠近麥克風再唸一次。</div>';return}
+ let best=null,bt="";for(const t of texts){const g=grade(target,t);if(!best||g.score>best.score){best=g;bt=t}}
+ st.tries[k]=(st.tries[k]||0)+1;if(best.score>(st.best[k]??-1))st.best[k]=best.score;st.at=new Date().toLocaleString("zh-TW");save();
+ const words=target.split(" ");
+ if(box)box.innerHTML='<div class="t">'+words.map((w,j)=>`<span class="${best.q[j]>=.9?"ok":best.q[j]>0?"part":"miss"}">${esc(w)}</span>`).join(" ")+'</div>這次 <b class="msg">'+best.score+" 分</b>，"+word(best.score)+"　｜　辨識到：「"+esc(bt)+"」";
+ const sc=document.querySelector(`[data-k="${k}"] .sc`);if(sc)sc.innerHTML=st.best[k]+"<small>最高分</small>";
+ avgBar();tabs();
+}
+
+/* ---------- redo ---------- */
+const started=p=>Object.keys(st.fill).some(k=>k.startsWith(p+"-"))||Object.keys(st.best).some(k=>k.startsWith(p+"-"));
+const round=p=>st.hist.filter(h=>h.p==p).length+1;
+function redo(p){
+ if(started(p))st.hist.push({p,r:round(p),avg:pAvg(p),n:P[p].s.filter((_,i)=>st.best[p+"-"+i]!=null).length,pass:pPass(p),at:new Date().toLocaleString("zh-TW")});
+ for(const o of [st.best,st.tries,st.fill])for(const k of Object.keys(o))if(k.startsWith(p+"-"))delete o[k];
+ save();
+}
+/* ---------- views ---------- */
+let cur=0;
+const pAvg=p=>Math.round(P[p].s.reduce((a,_,i)=>a+(st.best[p+"-"+i]||0),0)/P[p].s.length);
+const pDone=p=>P[p].s.every((_,i)=>st.best[p+"-"+i]!=null);
+const pPass=p=>pDone(p)&&pAvg(p)>=PASS;
+function tabs(){
+ document.getElementById("tabs").innerHTML=P.map((x,p)=>`<button data-tab="${p}" aria-current="${cur==p}" class="${pPass(p)?"done":""}"><span class="n">${p+1}</span>${esc(x.zh)}</button>`).join("")+`<button data-tab="s" aria-current="${cur=="s"}">分數表</button>`;
+}
+function filled(p,i){return toks(P[p].s[i]).every((t,j)=>!t.ans||st.fill[p+"-"+i+"-"+j])}
+function line(p,i){
+ return toks(P[p].s[i]).map((t,j)=>{
+  if(t.w)return `<span class="w en" tabindex="0" data-say="${esc(clean(t.w))}">${esc(t.w)}</span>`;
+  const fk=p+"-"+i+"-"+j;
+  if(st.fill[fk])return `${esc(t.pre)}<span class="w en fill" tabindex="0" data-say="${esc(t.ans)}">${esc(t.ans)}</span>${esc(t.post)}`;
+  return `${esc(t.pre)}<select data-f="${fk}" data-a="${esc(t.ans)}" aria-label="選擇單字"><option value="">選字…</option>${P[p].bank.map(b=>`<option>${esc(b[0])}</option>`).join("")}</select>${esc(t.post)}`;
+ }).join(" ");
+}
+function sentence(p,i){
+ const k=p+"-"+i,ok=filled(p,i),b=st.best[k];
+ return `<div class="sent" data-k="${k}"><p class="line">${line(p,i)}</p><div class="ctl">
+  <button class="b1" data-listen="${k}" ${ok?"":"disabled"}>▶ 聽整句</button>
+  <button class="b2" data-slow="${k}" ${ok?"":"disabled"}>慢速</button>
+  <button class="rec" data-rec="${k}" ${ok?"":"disabled"}>● 錄音</button>
+  ${ok?"":'<span class="lock">先選字完成填空</span>'}
+  <span class="sc">${b!=null?b+"<small>最高分</small>":'—<small>尚未錄音</small>'}</span></div><div class="heard"></div></div>`;
+}
+function avgBar(){const e=document.getElementById("avg");if(!e||cur=="s")return;const v=pAvg(cur);e.innerHTML=`<span style="white-space:nowrap">本篇平均 <b class="msg">${v}</b> 分</span><span class="bar"><i style="width:${v}%"></i></span>${pPass(cur)?'<span class="pass">✓ 通過</span>':`${PASS} 分以上且每句都唸過即通過`}`}
+function showP(p){
+ const x=P[p];
+ document.getElementById("view").innerHTML=`<div class="hero">${ART[p]}<div><h2 class="en">${p+1}. ${esc(x.t)}</h2><div class="zh">${esc(x.zh)}</div><div class="avg" id="avg"></div><div class="redo"><span class="note" style="margin:0">第 ${round(p)} 次練習</span><button class="b2" data-redo="${p}">↻ 再做一次</button><span class="confirm" id="rc"><span>清空本篇的填空和分數，重新開始？（這次成績會存進練習紀錄）</span><button class="rec" data-redoyes="${p}">重新開始</button><button class="b2" data-redono>取消</button></span></div></div></div>
+ <p class="note">點任何一個英文字可以聽它的發音；選字填空完成後，先聽整句，再按「錄音」唸一次，唸完按「停止」看分數。可以重複練習，系統記錄最高分。</p>
+ <div class="bank"><b>單字庫</b>${x.bank.map(b=>`<button class="chip" data-say="${esc(b[0])}"><span class="en">${esc(b[0])}</span><small>${esc(b[1])}</small></button>`).join("")}</div>
+ ${x.s.map((_,i)=>sentence(p,i)).join("")}`;
+ avgBar();
+}
+function showS(){
+ const i=st.info,rows=P.map((x,p)=>{const n=x.s.filter((_,j)=>st.best[p+"-"+j]!=null).length,t=x.s.reduce((a,_,j)=>a+(st.tries[p+"-"+j]||0),0);
+  return `<tr><td>${p+1}. ${esc(x.t)} ${esc(x.zh)}</td><td class="num">${n} / ${x.s.length}</td><td class="num">${x.s.map((_,j)=>st.best[p+"-"+j]??"—").join(" · ")}</td><td class="num">${t}</td><td class="num"><b>${pAvg(p)}</b></td><td>${pPass(p)?'<span class="pass">✓ 通過</span>':'<span class="fail">未通過</span>'}</td><td class="num">第 ${round(p)} 次</td></tr>`}).join("");
+ const hist=st.hist.slice().reverse().map(h=>`<tr><td>${esc(h.at)}</td><td>${h.p+1}. ${esc(P[h.p].t)}</td><td class="num">第 ${h.r} 次</td><td class="num">${h.n} / ${P[h.p].s.length}</td><td class="num"><b>${h.avg}</b></td><td>${h.pass?'<span class="pass">✓ 通過</span>':'<span class="fail">未通過</span>'}</td></tr>`).join("");
+ const tot=Math.round(P.reduce((a,_,p)=>a+pAvg(p),0)/P.length),np=P.filter((_,p)=>pPass(p)).length;
+ document.getElementById("view").innerHTML=`<div class="sheet"><h2 class="en">Score Sheet 分數表</h2>
+ <div class="meta"><span>班級：<b>${esc(i.cl||"＿＿")}</b></span><span>座號：<b>${esc(i.no||"＿＿")}</b></span><span>姓名：<b>${esc(i.nm||"＿＿＿＿")}</b></span><span>最後練習：<b>${esc(st.at||"—")}</b></span></div>
+ <div class="big"><div class="v">${tot}</div><div>四篇平均分數<br><b class="${np==4?"pass":"fail"}">${np} / 4 篇通過</b></div></div>
+ <table class="stack"><thead><tr><th>篇章</th><th style="text-align:right">已唸句數</th><th style="text-align:right">各句最高分</th><th style="text-align:right">練習次數</th><th style="text-align:right">平均</th><th>結果</th><th style="text-align:right">目前</th></tr></thead><tbody>${rows}</tbody></table>
+ <p class="note" style="margin-top:12px">通過標準：該篇每一句都唸過，且平均 ${PASS} 分以上。</p>
+ ${hist?`<h3 style="margin:26px 0 6px">之前的練習紀錄</h3><table class="stack"><thead><tr><th>時間</th><th>篇章</th><th style="text-align:right">次數</th><th style="text-align:right">已唸句數</th><th style="text-align:right">平均</th><th>結果</th></tr></thead><tbody>${hist}</tbody></table>`:""}
+ <div class="sign"><span>老師確認簽名：</span><span class="ln"></span></div>
+ <div class="acts"><button class="b1" id="copy">複製成績文字</button><button class="b2" id="all">↻ 四篇全部再做一次</button><button class="b2" id="reset">清除紀錄</button>
+ <span class="confirm" id="ca"><span>四篇的填空和分數都清空、重新開始？（目前成績會存進練習紀錄）</span><button class="rec" id="ayes">重新開始</button><button class="b2" id="ano">取消</button></span><span class="confirm" id="cf"><span>確定清除這台裝置上的所有分數和練習紀錄？</span><button class="rec" id="yes">清除</button><button class="b2" id="no2">取消</button></span><span class="note" id="cm" style="margin:0"></span></div></div>`;
+}
+function show(v){cur=v;tabs();if(v=="s")showS();else showP(v);try{history.replaceState(null,"",v=="s"?"#scores":"#story-"+(v+1))}catch(e){}}
+
+/* ---------- events ---------- */
+for(const id of ["cl","no","nm"]){const el=document.getElementById(id);el.value=st.info[id]||"";el.addEventListener("input",()=>{st.info[id]=el.value.trim();save()})}
+document.addEventListener("click",e=>{
+ const t=e.target.closest("button,.w");if(!t)return;
+ if(t.dataset.tab!=null){show(t.dataset.tab=="s"?"s":+t.dataset.tab);return}
+ if(t.dataset.say){say(t.dataset.say,.85);return}
+ const k=t.dataset.listen||t.dataset.slow;
+ if(k){const [p,i]=k.split("-").map(Number);say(plain(P[p].s[i]),t.dataset.slow?.6:.9);return}
+ if(t.dataset.rec){if(window.speechSynthesis)speechSynthesis.cancel();record(t.dataset.rec,t);return}
+ if(t.id=="copy"){const i=st.info,txt=`December English Practice 分數表\n班級 ${i.cl}　座號 ${i.no}　姓名 ${i.nm}\n`+P.map((x,p)=>`${p+1}. ${x.t}：平均 ${pAvg(p)} 分，${pPass(p)?"通過":"未通過"}`).join("\n")+`\n最後練習：${st.at}`;
+  navigator.clipboard.writeText(txt).then(()=>document.getElementById("cm").textContent="已複製",()=>document.getElementById("cm").textContent="無法複製，請直接給老師看畫面");return}
+ if(t.dataset.redo!=null){document.getElementById("rc").classList.add("on");return}
+ if(t.dataset.redono!=null){document.getElementById("rc").classList.remove("on");return}
+ if(t.dataset.redoyes!=null){if(active){clearTimeout(active.timer);active=null;if(dict)dict.stop().catch(()=>{})}const p=+t.dataset.redoyes;redo(p);show(p);return}
+ if(t.id=="all"){document.getElementById("ca").classList.add("on");return}
+ if(t.id=="ano"){document.getElementById("ca").classList.remove("on");return}
+ if(t.id=="ayes"){P.forEach((_,p)=>redo(p));show(0);return}
+ if(t.id=="reset"){document.getElementById("cf").classList.add("on");return}
+ if(t.id=="no2"){document.getElementById("cf").classList.remove("on");return}
+ if(t.id=="yes"){st.best={};st.tries={};st.fill={};st.at="";st.hist=[];save();show("s")}
+});
+document.addEventListener("keydown",e=>{const w=e.target.closest&&e.target.closest(".w");if(w&&(e.key=="Enter"||e.key==" ")){e.preventDefault();say(w.dataset.say,.85)}});
+document.addEventListener("change",e=>{
+ const s=e.target;if(!s.dataset.f)return;
+ if(s.value.toLowerCase()==s.dataset.a.toLowerCase()){st.fill[s.dataset.f]=1;save();const [p,i]=s.dataset.f.split("-").map(Number);say(s.dataset.a,.85);
+  const el=document.querySelector(`[data-k="${p}-${i}"]`);el.outerHTML=sentence(p,i)}
+ else{s.classList.add("no");s.value="";say("Try again",1)}
+});
+const h=location.hash;show(h=="#scores"?"s":/^#story-[1-4]$/.test(h)?+h.slice(7)-1:0);
+if(window.claude&&claude.use){
+ claude.use("tts").then(t=>{tts=t}).catch(()=>{});
+ claude.use("dictation").then(d=>{if(!d)return;dict=d;
+  d.onFinal(({text})=>{if(active){active.texts.push(text);active.partial=""}});
+  d.onPartial(({text})=>{if(!active)return;active.partial=text;const b=document.querySelector(`[data-k="${active.k}"] .heard`);if(b)b.innerHTML='<div class="msg">聽到：'+esc(text)+"</div>"});
+  d.onState(({state})=>{if(state=="idle"&&active)setTimeout(finish,50)});
+ }).catch(()=>{});
+}
+}
+</script>
+</body>
+</html>
