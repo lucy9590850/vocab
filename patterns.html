@@ -570,6 +570,56 @@ details.culture p{margin:4px 0 0;font-size:.72rem;line-height:1.5;color:var(--in
 .note{background:var(--sunk);border-radius:14px;padding:10px 14px;font-size:.88rem;color:var(--muted);margin:0}
 nav button{white-space:nowrap}
 @media (max-width:440px){nav button{font-size:.92rem;padding:8px 2px}}
+
+/* 小農場 */
+.garden{gap:14px}
+.g-hud{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.g-sun{display:flex;align-items:center;gap:10px}.g-sun>div{display:flex;flex-direction:column}
+.g-sun b{font-family:var(--round);font-weight:400;font-size:1.25rem}
+.g-sunicon{width:44px;height:44px;animation:g-spin 12s linear infinite}.g-sunicon svg{width:100%;height:100%}
+@keyframes g-spin{to{transform:rotate(360deg)}}
+.g-scene{border-radius:20px;padding:6px 12px 14px;background:linear-gradient(#d9f0ff 0,#eef9ff 40%,#e6f6d3 40%,#cdeaa8 100%);display:flex;flex-direction:column;gap:6px}
+.g-row-title{font-family:var(--round);font-weight:400;font-size:1.05rem;margin:6px 2px 0;color:#2f5d2a}
+.g-row{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.g-slot{background:rgba(255,255,255,.85);border:2px solid #fff;border-radius:18px;padding:8px 8px 10px;display:flex;flex-direction:column;align-items:center;gap:5px;text-align:center;box-shadow:0 3px 0 rgba(80,130,60,.18);min-width:0}
+.g-slot.empty{background:rgba(255,255,255,.5);border:2px dashed rgba(90,140,70,.45);box-shadow:none}
+.g-slot.empty .g-art{opacity:.6}
+.g-slot.ready{border-color:var(--sun);box-shadow:0 0 0 3px rgba(255,200,58,.35),0 3px 0 rgba(168,101,10,.25)}
+.g-slot .btn{width:100%;font-size:.85rem;padding:8px 6px;white-space:normal;line-height:1.25}
+.g-artbox{position:relative;display:block;width:100%;max-width:130px}
+.g-art{display:block;width:100%;height:auto;overflow:visible}
+.g-art.sm{max-width:96px;margin:0 auto}
+.g-name{display:flex;align-items:center;gap:4px;flex-wrap:wrap;justify-content:center;line-height:1.2}
+.g-name .icon-btn,.g-en .icon-btn{width:28px;height:28px}.g-name .icon-btn svg,.g-en .icon-btn svg{width:14px;height:14px}
+.g-en{font-family:"Baloo 2",var(--body);font-weight:700;color:var(--accent);display:inline-flex;align-items:center;gap:4px}
+.g-rar{font-size:.72rem;font-weight:700;padding:1px 8px;border-radius:999px;background:#eef2f6;color:#66758a}
+.g-rar.r-R{background:#e1efff;color:#2f6fd0}.g-rar.r-SR{background:#fff0c4;color:#a8650a}.g-rar.r-M{background:#f1e6ff;color:#7a4fd0}
+.g-prog{width:100%;display:flex;flex-direction:column;gap:1px}.g-prog .bar{margin-bottom:3px}.g-prog .bar{height:9px}.g-prog .bar span{background:linear-gradient(90deg,#8bd36a,#3f9a3c)}
+.g-artbox.pop .g-art{animation:g-pop .5s}
+@keyframes g-pop{40%{transform:scale(1.08) translateY(-3px)}}
+.g-plus{position:absolute;top:10%;left:50%;transform:translateX(-50%);font-family:"Baloo 2",var(--body);font-weight:800;color:#f5a623;font-size:1.2rem;animation:g-up 1s forwards;pointer-events:none;text-shadow:0 1px 0 #fff}
+@keyframes g-up{to{opacity:0;transform:translate(-50%,-26px)}}
+.g-sway{transform-origin:60px 80px;animation:g-sway 3.2s ease-in-out infinite}
+@keyframes g-sway{50%{transform:rotate(2.5deg)}}
+.g-wobble{transform-origin:60px 104px;animation:g-wob 1.6s ease-in-out infinite}
+@keyframes g-wob{0%,60%,100%{transform:rotate(0)}70%{transform:rotate(-5deg)}80%{transform:rotate(5deg)}90%{transform:rotate(-3deg)}}
+.g-bob{animation:g-bob 2.4s ease-in-out infinite}
+@keyframes g-bob{50%{transform:translateY(-2.5px)}}
+.g-glow{animation:g-bob 3s ease-in-out infinite}
+.g-item .g-artbox{max-width:96px}
+.g-myst{display:grid;place-items:center;aspect-ratio:1;max-width:84px;margin:6px auto;border-radius:50%;background:radial-gradient(circle at 35% 30%,#f3e8ff,#b48cff);color:#fff;font:800 2.6rem "Baloo 2",var(--body);text-shadow:0 2px 0 rgba(90,50,170,.35)}
+.g-books{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px}
+.g-book{background:var(--surface);border:2px solid var(--line);border-radius:18px;padding:10px 8px;display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center}
+.g-book.on{border-color:var(--accent);background:var(--accent-soft)}
+.g-book.locked .g-art{filter:brightness(0);opacity:.13}
+.g-book .btn{font-size:.85rem;padding:7px 10px}
+.g-note{line-height:1.4}
+.g-bookwrap{display:flex;flex-direction:column;gap:8px}.g-bookwrap h3{margin:6px 0 0}
+.me-pet{width:40px;height:32px;margin-left:-14px;margin-right:-6px;align-self:flex-end}
+.me-pet svg{width:100%;height:100%;display:block}
+@media (max-width:520px){.g-row{gap:6px}.g-slot{padding:6px 4px 8px;border-radius:14px}.g-slot .btn{font-size:.78rem;padding:7px 4px}.g-rar{font-size:.66rem}.g-prog .small{font-size:.66rem}}
+@media (max-width:440px){nav{gap:2px;padding:4px}nav button{padding:8px 2px;font-size:.9rem}}
+@media (prefers-reduced-motion:reduce){.g-sway,.g-wobble,.g-bob,.g-glow,.g-sunicon{animation:none}}
 </style>
 <style>
 .grades.g3{grid-template-columns:repeat(3,1fr)}
@@ -687,7 +737,7 @@ const CLOUD={url:"https://script.google.com/macros/s/AKfycbz7_x5_evFDC67VHQZtVzK
 const CLOUD_ON=()=>!!CLOUD.url&&/\.github\.io$/i.test(location.hostname);
 const cloudGet=params=>fetch(CLOUD.url+"?"+new URLSearchParams(params)).then(r=>r.json());
 const cloudPost=obj=>fetch(CLOUD.url,{method:"POST",body:JSON.stringify(obj)}).then(r=>r.json());
-const PKEYS=["points","earned","tickets","owned","wear","art","best","review","log","claimed","created","quizCount","rpsPaid","rpsDay","matchBest","matchDay","tasksDone","patBest"];
+const PKEYS=["points","earned","tickets","owned","wear","art","best","review","log","claimed","created","quizCount","rpsPaid","rpsDay","matchBest","matchDay","tasksDone","patBest","garden"];
 function packProfile(p){const d={};PKEYS.forEach(k=>d[k]=p[k]);d.log=(p.log||[]).slice(0,20).map(e=>{const x=Object.assign({},e);delete x.report;return x});return d}
 let syncTimer=null;
 function scheduleSync(){if(!CLOUD_ON())return;const p=P();if(!p||!p.pinH)return;clearTimeout(syncTimer);syncTimer=setTimeout(syncUp,2500)}
@@ -881,6 +931,7 @@ function Results(){
   if(!quiz.rewarded){quiz.rewarded=true;
     quiz.tickets=quiz.right*2>=n?(quiz.right===n?2:1):0;p.tickets=(p.tickets||0)+quiz.tickets;
     if(quiz.right*2>=n)p.quizCount=(p.quizCount||0)+1;
+    if(quiz.right){if(!p.garden||typeof p.garden!=="object")p.garden={};p.garden.sun=(+p.garden.sun||0)+quiz.right}
     p.patBest=p.patBest||{};
     if(quiz.ids.length===1){const id=quiz.ids[0],b=p.patBest[id];
       if(!b||quiz.right/n>b.r/b.n||(quiz.right/n===b.r/b.n&&n>b.n))p.patBest[id]={r:quiz.right,n,d:today()}}
@@ -889,6 +940,7 @@ function Results(){
   return h("section",{class:"panel"},
     h("h2",{text:quiz.right===n?"全部答對，太強了！":ratio>=.6?"做得好！繼續保持":"再練一下，下次會更好"}),
     h("div",{class:"row",style:"align-items:baseline;gap:14px"},h("span",{class:"score-big",text:quiz.score}),h("span",{class:"muted",text:`/ ${quiz.max} 點 · 答對 ${quiz.right} / ${n} 題`})),
+    quiz.right?h("p",{style:"margin:0;font-weight:700;color:#a8650a",text:`獲得 ${quiz.right} 個陽光，回到單字練習站的「農場」就能澆水、孵蛋！`}):null,
     h("p",{style:"margin:0",text:quiz.tickets?`獲得 ${quiz.tickets} 張抽獎券，回到單字練習站就能抽獎！`:"答對一半以上就能拿到抽獎券，再試一次吧！"}),
     quiz.wrongs.length?h("div",{style:"display:flex;flex-direction:column;gap:8px"},h("h3",{text:"答錯的題目"}),
       h("ul",{class:"wrong-list"},...quiz.wrongs.map(({q})=>h("li",{},h("span",{class:"small muted",text:`${QT[q.k].name}・句型 ${q.pid}`}),

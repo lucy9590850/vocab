@@ -117,7 +117,7 @@ const CLOUD={url:"https://script.google.com/macros/s/AKfycbz7_x5_evFDC67VHQZtVzK
 const CLOUD_ON=()=>!!CLOUD.url&&/\.github\.io$/i.test(location.hostname);
 const cloudGet=params=>fetch(CLOUD.url+"?"+new URLSearchParams(params)).then(r=>r.json());
 const cloudPost=obj=>fetch(CLOUD.url,{method:"POST",body:JSON.stringify(obj)}).then(r=>r.json());
-const PKEYS=["points","earned","tickets","owned","wear","art","best","review","log","claimed","created","quizCount","rpsPaid","rpsDay","matchBest","matchDay","tasksDone","patBest"];
+const PKEYS=["points","earned","tickets","owned","wear","art","best","review","log","claimed","created","quizCount","rpsPaid","rpsDay","matchBest","matchDay","tasksDone","patBest","garden"];
 function packProfile(p){const d={};PKEYS.forEach(k=>d[k]=p[k]);d.log=(p.log||[]).slice(0,20).map(e=>{const x=Object.assign({},e);delete x.report;return x});return d}
 let syncTimer=null;
 function scheduleSync(){if(!CLOUD_ON())return;const p=P();if(!p||!p.pinH)return;clearTimeout(syncTimer);syncTimer=setTimeout(syncUp,2500)}
@@ -311,6 +311,7 @@ function Results(){
   if(!quiz.rewarded){quiz.rewarded=true;
     quiz.tickets=quiz.right*2>=n?(quiz.right===n?2:1):0;p.tickets=(p.tickets||0)+quiz.tickets;
     if(quiz.right*2>=n)p.quizCount=(p.quizCount||0)+1;
+    if(quiz.right){if(!p.garden||typeof p.garden!=="object")p.garden={};p.garden.sun=(+p.garden.sun||0)+quiz.right}
     p.patBest=p.patBest||{};
     if(quiz.ids.length===1){const id=quiz.ids[0],b=p.patBest[id];
       if(!b||quiz.right/n>b.r/b.n||(quiz.right/n===b.r/b.n&&n>b.n))p.patBest[id]={r:quiz.right,n,d:today()}}
@@ -319,6 +320,7 @@ function Results(){
   return h("section",{class:"panel"},
     h("h2",{text:quiz.right===n?"全部答對，太強了！":ratio>=.6?"做得好！繼續保持":"再練一下，下次會更好"}),
     h("div",{class:"row",style:"align-items:baseline;gap:14px"},h("span",{class:"score-big",text:quiz.score}),h("span",{class:"muted",text:`/ ${quiz.max} 點 · 答對 ${quiz.right} / ${n} 題`})),
+    quiz.right?h("p",{style:"margin:0;font-weight:700;color:#a8650a",text:`獲得 ${quiz.right} 個陽光，回到單字練習站的「農場」就能澆水、孵蛋！`}):null,
     h("p",{style:"margin:0",text:quiz.tickets?`獲得 ${quiz.tickets} 張抽獎券，回到單字練習站就能抽獎！`:"答對一半以上就能拿到抽獎券，再試一次吧！"}),
     quiz.wrongs.length?h("div",{style:"display:flex;flex-direction:column;gap:8px"},h("h3",{text:"答錯的題目"}),
       h("ul",{class:"wrong-list"},...quiz.wrongs.map(({q})=>h("li",{},h("span",{class:"small muted",text:`${QT[q.k].name}・句型 ${q.pid}`}),

@@ -33,6 +33,7 @@
 - 雲端同步的欄位清單是 `PKEYS`，**vocab.html 和 patterns/page.html 各有一份，新增欄位兩邊都要加**。兩頁同網域、共用同一份 localStorage，靠 `storage` 事件互相更新。
 - 題型與點數 `TYPES`：listen 10、meaning 15、speak 20、spell 30、order 40，用提示只拿一半。答對一半以上得 1 張抽獎券，全對 2 張；`p.quizCount` 累積到 100 次解鎖紋面（`earn:100` 的道具）。句型頁沿用同樣規則（填空 10、重組 15、找錯 15、改寫 20）。
 - 道具 `ITEMS`：稀有度 N/R/SR/SSR/UR，季節道具用 MM-DD 區間，泰雅族道具附文化說明。造型只有一種畫風（flat），只有淺色主題。
+- 小農場（`tab==="garden"`，`Garden()`）：資料在 `p.garden`（`sun` 陽光、`pots` 3 個花盆、`nests` 3 個鳥巢、`pets`、`got` 圖鑑、`partner` 夥伴），用 `fixGarden()` 整理。物種清單 `GSP`（植物 9、動物 9，`r` 為 N/R/SR），圖案是 SVG：植物成熟樣子在 `PLANT_ART`、動物在 `PET_ART`，共用漸層在 `GDEFS`（啟動時插入頁面一次）。`gArt(id, 階段0–4)` 畫出各成長階段。檢測答對 1 題得 1 個陽光（單字站 `addSun`、句型頁 Results 也會加），照顧 1 次用 1 個；數值設定在 `G_NEED`、`G_PRICE`、`G_REWARD`、`G_DAY`、`G_MYST`。
 - 1200 單字很多，清單採分頁（每頁 50）、例句點開才產生、搜尋有防抖。新增大量內容時注意效能。
 - 語音：`say()` 用瀏覽器語音合成，`VOICE_RANK` 挑最自然的聲音。說的題型用 SpeechRecognition（Chrome／Edge 支援；嵌在別的網頁或預覽框裡時麥克風常被擋，要用正式網址測）。
 - 成績送老師：Google 表單（`FORM`）＋ Apps Script 的 `action:'result'`。句型頁的紀錄代號是 `PAT-句型編號`。

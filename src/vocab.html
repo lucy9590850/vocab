@@ -571,6 +571,56 @@ details.culture p{margin:4px 0 0;font-size:.72rem;line-height:1.5;color:var(--in
 .note{background:var(--sunk);border-radius:14px;padding:10px 14px;font-size:.88rem;color:var(--muted);margin:0}
 nav button{white-space:nowrap}
 @media (max-width:440px){nav button{font-size:.92rem;padding:8px 2px}}
+
+/* 小農場 */
+.garden{gap:14px}
+.g-hud{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.g-sun{display:flex;align-items:center;gap:10px}.g-sun>div{display:flex;flex-direction:column}
+.g-sun b{font-family:var(--round);font-weight:400;font-size:1.25rem}
+.g-sunicon{width:44px;height:44px;animation:g-spin 12s linear infinite}.g-sunicon svg{width:100%;height:100%}
+@keyframes g-spin{to{transform:rotate(360deg)}}
+.g-scene{border-radius:20px;padding:6px 12px 14px;background:linear-gradient(#d9f0ff 0,#eef9ff 40%,#e6f6d3 40%,#cdeaa8 100%);display:flex;flex-direction:column;gap:6px}
+.g-row-title{font-family:var(--round);font-weight:400;font-size:1.05rem;margin:6px 2px 0;color:#2f5d2a}
+.g-row{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.g-slot{background:rgba(255,255,255,.85);border:2px solid #fff;border-radius:18px;padding:8px 8px 10px;display:flex;flex-direction:column;align-items:center;gap:5px;text-align:center;box-shadow:0 3px 0 rgba(80,130,60,.18);min-width:0}
+.g-slot.empty{background:rgba(255,255,255,.5);border:2px dashed rgba(90,140,70,.45);box-shadow:none}
+.g-slot.empty .g-art{opacity:.6}
+.g-slot.ready{border-color:var(--sun);box-shadow:0 0 0 3px rgba(255,200,58,.35),0 3px 0 rgba(168,101,10,.25)}
+.g-slot .btn{width:100%;font-size:.85rem;padding:8px 6px;white-space:normal;line-height:1.25}
+.g-artbox{position:relative;display:block;width:100%;max-width:130px}
+.g-art{display:block;width:100%;height:auto;overflow:visible}
+.g-art.sm{max-width:96px;margin:0 auto}
+.g-name{display:flex;align-items:center;gap:4px;flex-wrap:wrap;justify-content:center;line-height:1.2}
+.g-name .icon-btn,.g-en .icon-btn{width:28px;height:28px}.g-name .icon-btn svg,.g-en .icon-btn svg{width:14px;height:14px}
+.g-en{font-family:"Baloo 2",var(--body);font-weight:700;color:var(--accent);display:inline-flex;align-items:center;gap:4px}
+.g-rar{font-size:.72rem;font-weight:700;padding:1px 8px;border-radius:999px;background:#eef2f6;color:#66758a}
+.g-rar.r-R{background:#e1efff;color:#2f6fd0}.g-rar.r-SR{background:#fff0c4;color:#a8650a}.g-rar.r-M{background:#f1e6ff;color:#7a4fd0}
+.g-prog{width:100%;display:flex;flex-direction:column;gap:1px}.g-prog .bar{margin-bottom:3px}.g-prog .bar{height:9px}.g-prog .bar span{background:linear-gradient(90deg,#8bd36a,#3f9a3c)}
+.g-artbox.pop .g-art{animation:g-pop .5s}
+@keyframes g-pop{40%{transform:scale(1.08) translateY(-3px)}}
+.g-plus{position:absolute;top:10%;left:50%;transform:translateX(-50%);font-family:"Baloo 2",var(--body);font-weight:800;color:#f5a623;font-size:1.2rem;animation:g-up 1s forwards;pointer-events:none;text-shadow:0 1px 0 #fff}
+@keyframes g-up{to{opacity:0;transform:translate(-50%,-26px)}}
+.g-sway{transform-origin:60px 80px;animation:g-sway 3.2s ease-in-out infinite}
+@keyframes g-sway{50%{transform:rotate(2.5deg)}}
+.g-wobble{transform-origin:60px 104px;animation:g-wob 1.6s ease-in-out infinite}
+@keyframes g-wob{0%,60%,100%{transform:rotate(0)}70%{transform:rotate(-5deg)}80%{transform:rotate(5deg)}90%{transform:rotate(-3deg)}}
+.g-bob{animation:g-bob 2.4s ease-in-out infinite}
+@keyframes g-bob{50%{transform:translateY(-2.5px)}}
+.g-glow{animation:g-bob 3s ease-in-out infinite}
+.g-item .g-artbox{max-width:96px}
+.g-myst{display:grid;place-items:center;aspect-ratio:1;max-width:84px;margin:6px auto;border-radius:50%;background:radial-gradient(circle at 35% 30%,#f3e8ff,#b48cff);color:#fff;font:800 2.6rem "Baloo 2",var(--body);text-shadow:0 2px 0 rgba(90,50,170,.35)}
+.g-books{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px}
+.g-book{background:var(--surface);border:2px solid var(--line);border-radius:18px;padding:10px 8px;display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center}
+.g-book.on{border-color:var(--accent);background:var(--accent-soft)}
+.g-book.locked .g-art{filter:brightness(0);opacity:.13}
+.g-book .btn{font-size:.85rem;padding:7px 10px}
+.g-note{line-height:1.4}
+.g-bookwrap{display:flex;flex-direction:column;gap:8px}.g-bookwrap h3{margin:6px 0 0}
+.me-pet{width:40px;height:32px;margin-left:-14px;margin-right:-6px;align-self:flex-end}
+.me-pet svg{width:100%;height:100%;display:block}
+@media (max-width:520px){.g-row{gap:6px}.g-slot{padding:6px 4px 8px;border-radius:14px}.g-slot .btn{font-size:.78rem;padding:7px 4px}.g-rar{font-size:.66rem}.g-prog .small{font-size:.66rem}}
+@media (max-width:440px){nav{gap:2px;padding:4px}nav button{padding:8px 2px;font-size:.9rem}}
+@media (prefers-reduced-motion:reduce){.g-sway,.g-wobble,.g-bob,.g-glow,.g-sunicon{animation:none}}
 </style>
 
 <div class="app">
@@ -589,6 +639,7 @@ nav button{white-space:nowrap}
     <button role="tab" data-tab="quiz" aria-selected="false">檢測</button>
     <button role="tab" data-tab="style" aria-selected="false">造型</button>
     <button role="tab" data-tab="draw" aria-selected="false">抽獎</button>
+    <button role="tab" data-tab="garden" aria-selected="false">農場</button>
     <button role="tab" data-tab="plaza" aria-selected="false">廣場</button>
     <button role="tab" data-tab="sets" aria-selected="false">單字集</button>
   </nav>
@@ -814,6 +865,337 @@ function Av(wear,cls="av",label,art){
   img.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(avatarSVG(wear,label,"flat").replace("<svg ",'<svg width="120" height="120" '));
   return h("span",{class:cls},c)}
 
+/* ---------- 小農場：圖案 ---------- */
+const GSP=[
+ {id:"sunflower",type:"plant",r:"N",name:"向日葵",en:"sunflower",bud:"#f6c431"},
+ {id:"tulip",type:"plant",r:"N",name:"鬱金香",en:"tulip",bud:"#f2546b"},
+ {id:"strawberry",type:"plant",r:"N",name:"草莓",en:"strawberry",bud:"#ffffff"},
+ {id:"tomato",type:"plant",r:"N",name:"番茄",en:"tomato",bud:"#ffd23f"},
+ {id:"cactus",type:"plant",r:"R",name:"仙人掌",en:"cactus",bud:"#ff8fb6"},
+ {id:"watermelon",type:"plant",r:"R",name:"西瓜",en:"watermelon",bud:"#ffd84a"},
+ {id:"sakura",type:"plant",r:"R",name:"櫻花",en:"cherry blossom",bud:"#ffb3cc"},
+ {id:"millet",type:"plant",r:"SR",name:"小米",en:"millet",bud:"#e9b949",note:"小米是泰雅族重要的傳統作物，部落會依照小米的播種、收成舉行祭典。"},
+ {id:"rose",type:"plant",r:"SR",name:"彩虹玫瑰",en:"rainbow rose",bud:"#c77dff"},
+ {id:"chick",type:"pet",r:"N",name:"小雞",en:"chick",egg:["#fff6e3","#f1dcb4","#e6c993"]},
+ {id:"duck",type:"pet",r:"N",name:"鴨子",en:"duck",egg:["#f4fbff","#cfe3ee","#b7d3e3"]},
+ {id:"turtle",type:"pet",r:"N",name:"烏龜",en:"turtle",egg:["#ffffff","#e7e2d6","#cfc6b3"]},
+ {id:"penguin",type:"pet",r:"N",name:"企鵝",en:"penguin",egg:["#f2f5f9","#c9d3df","#8e9cb0"]},
+ {id:"owl",type:"pet",r:"R",name:"貓頭鷹",en:"owl",egg:["#fffaf0","#eadcc3","#b98d5c"]},
+ {id:"magpie",type:"pet",r:"R",name:"台灣藍鵲",en:"Taiwan blue magpie",egg:["#d8f2ea","#9fd3c3","#5d8f80"],note:"台灣藍鵲是台灣特有種鳥類，有長長的藍色尾羽，常常成群活動。"},
+ {id:"dino",type:"pet",r:"R",name:"小恐龍",en:"dinosaur",egg:["#eefbe0","#bfe6a0","#6fb24f"]},
+ {id:"pheasant",type:"pet",r:"SR",name:"帝雉",en:"Mikado pheasant",egg:["#f3ead8","#d6c19a","#8a6d43"],note:"帝雉又叫黑長尾雉，是台灣特有種，住在中高海拔的森林，印在舊版千元鈔上。"},
+ {id:"dragon",type:"pet",r:"SR",name:"小飛龍",en:"dragon",egg:["#efe4ff","#c3a6ff","#f2c14e"]}
+];
+const GSPI=Object.fromEntries(GSP.map(s=>[s.id,s]));
+
+const gEye=(x,y,r=3.4)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="#2b1d14"/><circle cx="${x+r*.38}" cy="${y-r*.4}" r="${r*.38}" fill="#fff"/>`;
+const gBlush=(x,y,rx=4,ry=2.4)=>`<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="#ff8fa3" opacity=".45"/>`;
+const gSmile=(x,y,w=4,c="#5a3415")=>`<path d="M${x-w} ${y} Q${x} ${y+w*.9} ${x+w} ${y}" stroke="${c}" stroke-width="1.6" fill="none" stroke-linecap="round"/>`;
+const gStar=(x,y,s=4,c="#fff")=>`<path d="M${x} ${y-s} Q${x+s*.2} ${y-s*.2} ${x+s} ${y} Q${x+s*.2} ${y+s*.2} ${x} ${y+s} Q${x-s*.2} ${y+s*.2} ${x-s} ${y} Q${x-s*.2} ${y-s*.2} ${x} ${y-s}Z" fill="${c}"/>`;
+const gLeaf=(x,y,len,ang,fill="url(#gd-leaf)")=>`<g transform="translate(${x} ${y}) rotate(${ang})"><path d="M0 0 C${len*.3} ${-len*.32} ${len*.75} ${-len*.3} ${len} 0 C${len*.75} ${len*.3} ${len*.3} ${len*.32} 0 0Z" fill="${fill}"/><path d="M1 0 L${len*.86} 0" stroke="#2f7f33" stroke-width=".9" opacity=".45"/></g>`;
+
+const GDEFS=(()=>{
+  const lg=(id,a,b,x2=0,y2=1)=>`<linearGradient id="${id}" x1="0" y1="0" x2="${x2}" y2="${y2}"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient>`;
+  const rg=(id,a,b,cx=.38,cy=.32)=>`<radialGradient id="${id}" cx="${cx}" cy="${cy}" r=".75"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></radialGradient>`;
+  let d=lg("gd-pot","#f0976a","#c45a33")+lg("gd-pot2","#7cc3f0","#3f86c9")+lg("gd-pot3","#f4d77a","#d39a2c")+rg("gd-soil","#8a5a35","#4e2e19",.5,.4)
+   +lg("gd-leaf","#9ddc72","#3f9a3c",.3,1)+lg("gd-leaf2","#7ccc5a","#2f7f33",.3,1)+lg("gd-nest","#d9a865","#8a5a2b")
+   +lg("gd-sunpet","#ffe36b","#f5a623")+lg("gd-red","#ff7b7b","#d4282e")+lg("gd-pink","#ffc4d6","#f46d98")
+   +rg("gd-straw","#ff7a7a","#c9182b")+rg("gd-tom","#ff8a6b","#d62d20")+rg("gd-tomg","#b9e27a","#5ea53a")
+   +lg("gd-cactus","#8fdc7e","#3c8f43",1,0)+rg("gd-wm","#b6ec8a","#3f9a3c",.4,.35)+lg("gd-gold","#ffe58a","#d99a22")
+   +`<linearGradient id="gd-rainbow" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff6b8a"/><stop offset=".25" stop-color="#ffb84d"/><stop offset=".45" stop-color="#ffe066"/><stop offset=".65" stop-color="#6bd47b"/><stop offset=".82" stop-color="#5fa8ff"/><stop offset="1" stop-color="#a77bff"/></linearGradient>`
+   +rg("gd-chick","#fff1a3","#ffc22e")+rg("gd-duck","#ffffff","#d9e3ee")+lg("gd-shell","#8fdc6e","#3a8a3d")+rg("gd-peng","#4d5b7c","#1c2333")
+   +rg("gd-owl","#d9a674","#8a5a35")+rg("gd-mag","#6cb6ff","#1d5ec4")+rg("gd-dino","#aef08a","#4fae4a")+rg("gd-drag","#c9a8ff","#6b45d6")
+   +rg("gd-phe","#6a6fc4","#1e2152")+lg("gd-bark","#9a6a45","#5e3b22")
+   +`<radialGradient id="gd-shine" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>`
+   +`<clipPath id="gd-wmclip"><ellipse cx="60" cy="68" rx="21" ry="15"/></clipPath>`;
+  GSP.filter(s=>s.egg).forEach(s=>d+=rg("gd-egg-"+s.id,s.egg[0],s.egg[1],.38,.3));
+  return `<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>${d}</defs></svg>`})();
+
+/* 花盆：c 選花盆顏色 */
+function gPot(c="gd-pot"){return `<ellipse cx="60" cy="114" rx="30" ry="4.5" fill="#000" opacity=".12"/>`+
+  `<path d="M35 86 H85 L80 110 Q79 115 74 115 H46 Q41 115 40 110Z" fill="url(#${c})"/>`+
+  `<path d="M40 90 L44 110" stroke="#fff" stroke-width="2.4" opacity=".25" stroke-linecap="round"/>`+
+  `<rect x="31" y="79" width="58" height="11" rx="4.5" fill="url(#${c})"/><rect x="31" y="86" width="58" height="4" rx="2" fill="#000" opacity=".1"/>`+
+  `<rect x="35" y="81" width="30" height="2.6" rx="1.3" fill="#fff" opacity=".4"/>`}
+const gSoil=()=>`<ellipse cx="60" cy="81" rx="25" ry="4.2" fill="url(#gd-soil)"/>`;
+const gStem=(d,w=3.6)=>`<path d="${d}" stroke="#4f9e3c" stroke-width="${w}" fill="none" stroke-linecap="round"/><path d="${d}" stroke="#8fd46e" stroke-width="${w*.35}" fill="none" stroke-linecap="round" opacity=".6" transform="translate(-.6 0)"/>`;
+
+function gTulip(x,y,s,fill,light){return `<g transform="translate(${x} ${y}) scale(${s})">`+
+  `<path d="M-11 0 C-13 -12 -7 -18 -2 -12 C0 -19 6 -19 8 -12 C12 -18 14 -10 11 0 C9 11 -9 11 -11 0Z" fill="${fill}"/>`+
+  `<path d="M-6 6 C-9 -4 -4 -15 0 -16 C4 -15 9 -4 6 6 C4 11 -4 11 -6 6Z" fill="${light}"/>`+
+  `<path d="M-3 -9 C-2 -12 -1 -13 0 -13" stroke="#fff" stroke-width="1.6" opacity=".6" fill="none" stroke-linecap="round"/></g>`}
+function gBloom(x,y,s,c1,c2){let o=`<g transform="translate(${x} ${y}) scale(${s})">`;
+  for(let i=0;i<5;i++)o+=`<ellipse cx="0" cy="-4.2" rx="3.3" ry="4.6" fill="${c1}" transform="rotate(${i*72})"/>`;
+  return o+`<circle r="2.2" fill="${c2}"/><circle r="1" cx="-.6" cy="-.6" fill="#fff" opacity=".7"/></g>`}
+function gStraw(x,y,s=1){return `<g transform="translate(${x} ${y}) scale(${s})"><path d="M0 -6 C7 -7 9 1 6 6 C4 10 1 12 0 12 C-1 12 -4 10 -6 6 C-9 1 -7 -7 0 -6Z" fill="url(#gd-straw)"/>`+
+  [[-3,-1],[2,-2],[-1,3],[3,4],[-4,5],[0,8],[4,0]].map(([a,b])=>`<ellipse cx="${a}" cy="${b}" rx=".6" ry=".9" fill="#ffe27a"/>`).join("")+
+  `<path d="M-5 -6 L-2 -4 L0 -8 L2 -4 L5 -6 L3 -2 L-3 -2Z" fill="#4caf50"/><ellipse cx="-2.5" cy="0" rx="1.4" ry="2.6" fill="#fff" opacity=".35"/></g>`}
+function gTom(x,y,r,ripe=true){return `<g transform="translate(${x} ${y})"><circle r="${r}" fill="url(#${ripe?"gd-tom":"gd-tomg"})"/>`+
+  `<ellipse cx="${-r*.35}" cy="${-r*.35}" rx="${r*.28}" ry="${r*.18}" fill="#fff" opacity=".55" transform="rotate(-30 ${-r*.35} ${-r*.35})"/>`+
+  `<path d="M0 ${-r} l-4 -1.5 l2.5 3 l-3.5 1.2 l4 .3 l1 2.6 l1 -2.6 l4 -.3 l-3.5 -1.2 l2.5 -3Z" fill="#3f8f3a"/></g>`}
+
+const PLANT_ART={
+ sunflower(){let o=gStem("M60 80 C58 66 62 54 60 40",4.2)+gLeaf(59,68,24,-160)+gLeaf(61,58,24,-25);
+  for(let i=0;i<16;i++)o+=`<ellipse cx="60" cy="15" rx="4.6" ry="11" fill="#f5a623" transform="rotate(${i*22.5+11} 60 31)"/>`;
+  for(let i=0;i<16;i++)o+=`<ellipse cx="60" cy="16" rx="4.4" ry="10.5" fill="url(#gd-sunpet)" transform="rotate(${i*22.5} 60 31)"/>`;
+  o+=`<circle cx="60" cy="31" r="11.5" fill="#6b3d17"/><circle cx="60" cy="31" r="9" fill="#8a5326"/>`;
+  for(let i=0;i<14;i++){const a=i*2.4,rr=1.6+i*.5;o+=`<circle cx="${(60+Math.cos(a)*rr).toFixed(1)}" cy="${(31+Math.sin(a)*rr).toFixed(1)}" r=".8" fill="#5a3010"/>`}
+  return o+gEye(56,29,1.7)+gEye(64,29,1.7)+gSmile(60,33,2.6,"#3b1d08")+gBlush(53.5,33,2,1.2)+gBlush(66.5,33,2,1.2)},
+ tulip(){return gStem("M60 80 C60 66 59 50 60 36")+gStem("M57 80 C52 70 46 62 42 54",3)+
+  `<path d="M56 81 C40 72 36 54 42 42 C46 56 52 68 60 81Z" fill="url(#gd-leaf)"/><path d="M63 81 C80 70 84 52 78 40 C74 56 68 68 59 81Z" fill="url(#gd-leaf2)"/>`+
+  gTulip(42,52,.8,"#f46d98","url(#gd-pink)")+gTulip(60,32,1.15,"#d4282e","url(#gd-red)")},
+ strawberry(){return gStem("M60 80 C56 70 48 66 40 70",2.4)+gStem("M60 80 C64 70 72 66 80 70",2.4)+gStem("M60 80 C60 70 60 60 60 52",2.6)+
+  gLeaf(60,56,18,-130)+gLeaf(60,56,18,-50)+gLeaf(60,56,17,-90)+gLeaf(58,68,16,-165,"url(#gd-leaf2)")+gLeaf(62,68,16,-15,"url(#gd-leaf2)")+
+  gStraw(38,78,1.15)+gStraw(82,78,1.05)+gStraw(52,70,.8)+gBloom(70,58,1.1,"#fff","#ffd23f")+gBloom(48,52,.9,"#fff","#ffd23f")},
+ tomato(){return `<rect x="73" y="18" width="4" height="64" rx="2" fill="#d9b26a"/><rect x="73" y="18" width="1.6" height="64" fill="#fff" opacity=".35"/>`+
+  gStem("M60 80 C62 70 56 62 62 54 C68 46 60 38 66 28",3.2)+`<path d="M62 60 Q70 58 75 60 M64 40 Q70 38 75 40" stroke="#c9963d" stroke-width="1.6" fill="none"/>`+
+  gLeaf(60,66,15,-160)+gLeaf(63,50,14,-20)+gLeaf(62,38,13,-150)+gLeaf(66,28,12,-40)+
+  gTom(50,58,8.5)+gTom(70,50,7.5)+gTom(54,40,6.5,false)+gTom(60,70,7)},
+ cactus(){return `<path d="M48 82 V44 C48 30 72 30 72 44 V82Z" fill="url(#gd-cactus)"/>`+
+  `<path d="M48 66 H42 C37 66 35 63 35 58 V48 C35 43 42 43 42 48 V58 H48Z" fill="url(#gd-cactus)"/><path d="M72 58 H78 C83 58 85 55 85 50 V42 C85 37 78 37 78 42 V50 H72Z" fill="url(#gd-cactus)"/>`+
+  `<path d="M55 36 V80 M65 36 V80" stroke="#2f7a36" stroke-width="1.2" opacity=".35"/>`+
+  [[50,48],[50,60],[70,52],[70,68],[60,74],[38,52],[82,46],[56,58]].map(([x,y])=>`<path d="M${x} ${y} l-2.2 -1.4 M${x} ${y} l2.2 -1.4" stroke="#fff" stroke-width=".9" opacity=".8" stroke-linecap="round"/>`).join("")+
+  gBloom(60,30,1.6,"#ff8fb6","#ffd23f")+gEye(55,46,2.4)+gEye(65,46,2.4)+gSmile(60,51,3)+gBlush(51,51,2.6,1.6)+gBlush(69,51,2.6,1.6)},
+ watermelon(){return gLeaf(56,70,28,-172)+gLeaf(64,70,28,-8)+gLeaf(58,62,24,-140,"url(#gd-leaf2)")+gLeaf(62,62,24,-40,"url(#gd-leaf2)")+
+  `<path d="M82 54 c5 -3 8 2 4 5 c-4 3 -6 -2 -2 -4" stroke="#4f9e3c" stroke-width="1.4" fill="none"/>`+gBloom(84,46,1.1,"#ffd84a","#f5a623")+
+  `<ellipse cx="60" cy="68" rx="21" ry="15" fill="url(#gd-wm)"/><g clip-path="url(#gd-wmclip)" stroke="#215c24" stroke-width="3.4" fill="none" stroke-linecap="round" opacity=".85">`+
+  [-15,-7.5,0,7.5,15].map(x=>`<path d="M${60+x*.6} 52 C${60+x*1.25} 60 ${60+x*1.25} 76 ${60+x*.6} 84"/>`).join("")+
+  `</g><ellipse cx="51" cy="61" rx="7" ry="3.4" fill="#fff" opacity=".4" transform="rotate(-22 51 61)"/><path d="M60 53 q1 -5 6 -6" stroke="#4f9e3c" stroke-width="2.2" fill="none" stroke-linecap="round"/>`},
+ sakura(){let o=`<path d="M57 82 C58 70 55 62 50 54 L53 52 C58 58 60 62 61 66 C63 58 68 52 74 48 L76 51 C70 56 64 64 63 82Z" fill="url(#gd-bark)"/><path d="M53 55 C48 48 44 44 38 42 L39 39 C46 41 51 46 55 52Z" fill="url(#gd-bark)"/>`;
+  [[38,38,13],[56,30,16],[78,40,14],[46,52,9],[70,26,10]].forEach(([x,y,r])=>o+=`<circle cx="${x}" cy="${y}" r="${r}" fill="#ffd6e4" opacity=".9"/>`);
+  [[30,36],[40,30],[44,42],[50,24],[58,20],[62,32],[68,24],[74,34],[84,38],[78,46],[52,38],[36,46],[46,54],[66,42],[86,30]].forEach(([x,y],i)=>o+=gBloom(x,y,.85+(i%3)*.12,"url(#gd-pink)","#fff3a0"));
+  return o+`<ellipse cx="24" cy="64" rx="2.4" ry="1.4" fill="#ff9fbe" transform="rotate(30 24 64)"/><ellipse cx="94" cy="60" rx="2.4" ry="1.4" fill="#ff9fbe" transform="rotate(-20 94 60)"/><ellipse cx="88" cy="74" rx="2" ry="1.2" fill="#ffb3cc"/>`},
+ millet(){let o="";
+  [["M60 81 C60 60 58 40 62 26",62,26,[1,.9]],["M54 81 C52 62 46 48 40 40",40,40,[-.9,.8]],["M66 81 C68 64 74 50 82 42",82,42,[.9,.85]],["M50 81 C46 68 38 60 30 58",30,58,[-1,.5]],["M70 81 C74 70 82 64 90 62",90,62,[1,.5]]]
+   .forEach(([d,x,y,[dx,dy]],k)=>{o+=gStem(d,2.4);for(let i=0;i<11;i++){const t=i/10;const px=x+dx*t*14+Math.sin(t*3)*1.2,py=y+dy*t*16+t*t*6;
+     o+=`<circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="${(3.6-t*1.4).toFixed(1)}" fill="url(#gd-gold)"/><circle cx="${(px-1).toFixed(1)}" cy="${(py-1).toFixed(1)}" r="${(1-t*.3).toFixed(1)}" fill="#fff6c8" opacity=".7"/>`}});
+  return `<path d="M58 81 C44 70 40 60 36 50 C46 60 52 68 61 79Z" fill="url(#gd-leaf)"/><path d="M62 81 C76 70 80 62 86 54 C74 62 68 70 59 79Z" fill="url(#gd-leaf2)"/>`+o},
+ rose(){let o=gStem("M60 80 C58 66 62 56 60 44",3.4)+`<path d="M60 68 l-3 -2 l3 -.5 M60 58 l3 -2 l-3 -.5" stroke="#3f8a33" stroke-width="1.4" fill="none"/>`+gLeaf(59,68,18,-155)+gLeaf(61,58,18,-25);
+  const ol='stroke="#8a3fb8" stroke-width=".8" stroke-opacity=".35"';
+  o+=`<path d="M41 30 C38 15 52 10 60 17 C68 10 82 15 79 30 C77 42 67 47 60 47 C53 47 43 42 41 30Z" fill="url(#gd-rainbow)" ${ol}/>`+
+   `<path d="M43 30 C44 43 55 49 60 48 C55 42 49 36 43 30Z" fill="#7a5cff" opacity=".55"/><path d="M77 30 C76 43 65 49 60 48 C65 42 71 36 77 30Z" fill="#ff6b8a" opacity=".45"/>`+
+   `<path d="M47 33 C50 44 70 44 73 33 C67 38 53 38 47 33Z" fill="url(#gd-rainbow)" ${ol}/>`+
+   `<path d="M49 27 C48 18 72 18 71 27 C70 34 50 34 49 27Z" fill="url(#gd-rainbow)" ${ol}/>`+
+   `<path d="M53 27 C53 21 67 21 67 27 C67 31 57 32 56 27 C56 24 63 24 63 27" stroke="#fff" stroke-width="1.6" fill="none" opacity=".8" stroke-linecap="round"/>`+
+   `<path d="M46 22 C50 16 56 15 59 17" stroke="#fff" stroke-width="1.6" fill="none" opacity=".6" stroke-linecap="round"/>`+
+   `<path d="M54 47 L60 42 L66 47 L60 50Z" fill="#4caf50"/>`;
+  return o+gStar(34,20,4)+gStar(88,26,3.2)+gStar(80,8,2.4,"#fff7b0")+gStar(40,44,2.4,"#fff7b0")}
+};
+
+/* 鳥巢 */
+const gNestBack=()=>`<ellipse cx="60" cy="112" rx="40" ry="5" fill="#000" opacity=".12"/><ellipse cx="60" cy="98" rx="38" ry="11" fill="#6b4220"/>`;
+const gNestFront=()=>`<path d="M20 97 C22 116 98 116 100 97 C92 106 28 106 20 97Z" fill="url(#gd-nest)"/>`+
+  [[26,102,34,108],[38,105,50,110],[56,106,68,110],[74,105,86,108],[88,101,95,104],[30,99,44,104],[62,103,80,103]].map(([a,b,c,d])=>`<path d="M${a} ${b} Q${(a+c)/2} ${b+4} ${c} ${d}" stroke="#f3cf8e" stroke-width="1.4" fill="none" opacity=".75" stroke-linecap="round"/>`).join("")+
+  `<path d="M22 98 Q60 108 98 98" stroke="#a8743d" stroke-width="2" fill="none"/>`;
+
+const PET_ART={
+ chick(){return `<ellipse cx="60" cy="74" rx="27" ry="25" fill="url(#gd-chick)"/><path d="M57 50 C55 42 60 40 60 46 C61 40 67 42 63 50" fill="#ffc22e"/>`+
+  `<ellipse cx="35" cy="78" rx="6" ry="10" fill="#ffcf4a" transform="rotate(25 35 78)"/><ellipse cx="85" cy="78" rx="6" ry="10" fill="#ffcf4a" transform="rotate(-25 85 78)"/>`+
+  gEye(51,68,3.8)+gEye(69,68,3.8)+`<path d="M55 75 L60 72 L65 75 L60 79Z" fill="#ff9b2f"/><path d="M55 75 L65 75" stroke="#d9741a" stroke-width=".8"/>`+gBlush(45,76)+gBlush(75,76)+
+  `<ellipse cx="50" cy="58" rx="7" ry="4" fill="#fff" opacity=".45" transform="rotate(-20 50 58)"/>`},
+ duck(){return `<path d="M30 80 C30 64 46 62 56 66 C58 52 60 40 72 38 C86 36 92 50 86 60 C96 62 98 80 88 92 C76 104 40 104 30 80Z" fill="url(#gd-duck)"/>`+
+  `<path d="M38 82 C44 72 62 72 70 80 C62 90 46 92 38 82Z" fill="#e3ebf3"/><path d="M28 74 L22 66 L32 70Z" fill="#e3ebf3"/>`+
+  `<path d="M84 50 C92 48 100 50 100 54 C100 58 92 58 84 57Z" fill="#ff9b2f"/><path d="M85 54 H99" stroke="#d9741a" stroke-width="1"/>`+gEye(76,48,3.4)+gBlush(78,57,3.4,2)+
+  `<ellipse cx="66" cy="44" rx="5" ry="3" fill="#fff" opacity=".8" transform="rotate(-30 66 44)"/>`},
+ turtle(){return `<ellipse cx="28" cy="90" rx="7" ry="5" fill="#8fd97a"/><ellipse cx="90" cy="92" rx="7" ry="5" fill="#8fd97a"/><path d="M24 84 L18 86 L24 88Z" fill="#8fd97a"/>`+
+  `<circle cx="94" cy="74" r="11" fill="#9ee387"/>`+gEye(97,71,2.8)+gSmile(97,78,3)+gBlush(101,77,2.4,1.5)+
+  `<path d="M28 88 C28 58 92 58 92 88Z" fill="url(#gd-shell)"/><path d="M26 86 Q60 94 94 86 L94 90 Q60 98 26 90Z" fill="#c9a24c"/>`+
+  `<path d="M52 66 L68 66 L74 76 L68 86 L52 86 L46 76Z" fill="#6fbf55" stroke="#2f7a2c" stroke-width="1.4"/><path d="M52 66 L44 62 M68 66 L76 62 M74 76 L88 76 M46 76 L32 76 M52 86 L46 90 M68 86 L74 90" stroke="#2f7a2c" stroke-width="1.4"/>`+
+  `<ellipse cx="48" cy="68" rx="8" ry="3.5" fill="#fff" opacity=".35" transform="rotate(-25 48 68)"/>`},
+ penguin(){return `<ellipse cx="60" cy="68" rx="25" ry="33" fill="url(#gd-peng)"/><ellipse cx="34" cy="74" rx="6" ry="15" fill="#273049" transform="rotate(18 34 74)"/><ellipse cx="86" cy="74" rx="6" ry="15" fill="#273049" transform="rotate(-18 86 74)"/>`+
+  `<ellipse cx="60" cy="78" rx="17" ry="22" fill="#fbfcff"/><path d="M45 56 C45 46 58 46 60 52 C62 46 75 46 75 56 C75 66 66 70 60 70 C54 70 45 66 45 56Z" fill="#fbfcff"/>`+
+  gEye(53,57,3.4)+gEye(67,57,3.4)+`<path d="M56 63 L64 63 L60 68Z" fill="#ff9b2f"/>`+gBlush(48,64,3,1.8)+gBlush(72,64,3,1.8)+
+  `<ellipse cx="50" cy="42" rx="6" ry="3" fill="#fff" opacity=".25" transform="rotate(-25 50 42)"/>`},
+ owl(){return `<path d="M38 46 L36 30 L50 42Z M82 46 L84 30 L70 42Z" fill="#8a5a35"/><ellipse cx="60" cy="70" rx="28" ry="31" fill="url(#gd-owl)"/>`+
+  `<ellipse cx="34" cy="76" rx="7" ry="17" fill="#7a4c2b" transform="rotate(14 34 76)"/><ellipse cx="86" cy="76" rx="7" ry="17" fill="#7a4c2b" transform="rotate(-14 86 76)"/>`+
+  `<ellipse cx="60" cy="82" rx="16" ry="16" fill="#f3d9b5"/>`+[[54,76],[66,76],[60,82],[54,88],[66,88]].map(([x,y])=>`<path d="M${x-3} ${y} L${x} ${y+3} L${x+3} ${y}" stroke="#b98d5c" stroke-width="1.4" fill="none"/>`).join("")+
+  `<circle cx="49" cy="58" r="11" fill="#f6e3c6"/><circle cx="71" cy="58" r="11" fill="#f6e3c6"/><circle cx="49" cy="58" r="7.5" fill="#ffc83a"/><circle cx="71" cy="58" r="7.5" fill="#ffc83a"/>`+
+  gEye(49,58,4.6)+gEye(71,58,4.6)+`<path d="M57 64 L63 64 L60 70Z" fill="#e08a2c"/>`},
+ magpie(){return `<path d="M44 82 C30 90 14 98 4 108 L10 112 C22 104 34 96 48 90Z" fill="#2f74d6"/><path d="M4 108 L10 112 L13 108 L7 104Z" fill="#fff"/><path d="M14 100 L19 104 M24 94 L29 98" stroke="#1c2333" stroke-width="2.4"/>`+
+  `<path d="M46 86 C38 96 26 106 20 114 L26 116 C32 108 42 98 50 90Z" fill="#3b86e8"/><path d="M20 114 L26 116 L28 112 L22 110Z" fill="#fff"/>`+
+  `<ellipse cx="60" cy="74" rx="22" ry="17" fill="url(#gd-mag)" transform="rotate(-15 60 74)"/><path d="M48 70 C54 62 70 64 74 72 C66 80 54 80 48 70Z" fill="#1d5ec4"/>`+
+  [[56,74],[62,76],[68,76]].map(([x,y])=>`<ellipse cx="${x}" cy="${y}" rx="2.4" ry="1.4" fill="#fff" opacity=".85"/>`).join("")+
+  `<circle cx="78" cy="54" r="12" fill="#1c2333"/><path d="M88 52 L102 56 L88 60Z" fill="#e8342f"/>`+gEye(81,51,2.8)+`<circle cx="81" cy="51" r="4.2" fill="none" stroke="#ffd23f" stroke-width="1.2"/>`+
+  `<path d="M58 90 L56 98 M64 90 L64 98" stroke="#e8342f" stroke-width="2.4" stroke-linecap="round"/>`},
+ dino(){return `<path d="M36 86 C24 86 14 80 10 70 C18 76 28 78 38 76Z" fill="#6fcf5a"/>`+
+  `<ellipse cx="56" cy="80" rx="24" ry="20" fill="url(#gd-dino)"/><ellipse cx="58" cy="86" rx="14" ry="12" fill="#e9f9c8"/>`+
+  `<path d="M44 62 l4 -8 l4 7 l4 -9 l4 9 l4 -8 l3 8" fill="#ff9b4a"/><path d="M28 78 l2 -6 l4 5 l2 -6 l4 6" fill="#ff9b4a"/>`+
+  `<circle cx="62" cy="54" r="19" fill="url(#gd-dino)"/><ellipse cx="74" cy="60" rx="10" ry="7" fill="#9be27a"/>`+gEye(58,50,3.8)+gEye(70,50,3.8)+
+  `<circle cx="77" cy="58" r="1" fill="#2f6b26"/><circle cx="80" cy="58" r="1" fill="#2f6b26"/>`+gSmile(70,63,5,"#2f6b26")+gBlush(52,58)+
+  `<ellipse cx="44" cy="84" rx="3" ry="5" fill="#6fcf5a" transform="rotate(30 44 84)"/><ellipse cx="72" cy="80" rx="3" ry="5" fill="#6fcf5a" transform="rotate(-30 72 80)"/><ellipse cx="54" cy="42" rx="6" ry="3" fill="#fff" opacity=".4" transform="rotate(-20 54 42)"/>`},
+ dragon(){return `<path d="M40 64 C22 50 14 54 12 62 C18 60 22 64 22 70 C28 66 32 70 34 74Z" fill="#7ee0d0" stroke="#3aa597" stroke-width="1.2"/><path d="M80 64 C98 50 106 54 108 62 C102 60 98 64 98 70 C92 66 88 70 86 74Z" fill="#7ee0d0" stroke="#3aa597" stroke-width="1.2"/>`+
+  `<path d="M80 92 C96 94 104 86 100 78 L106 76 L100 72 L96 78 C98 84 92 88 82 86Z" fill="#8f6be8"/>`+
+  `<ellipse cx="60" cy="80" rx="22" ry="20" fill="url(#gd-drag)"/><path d="M50 72 H70 M48 79 H72 M49 86 H71 M52 93 H68" stroke="#f2c14e" stroke-width="4" stroke-linecap="round"/>`+
+  `<path d="M46 40 L42 26 L52 36Z M74 40 L78 26 L68 36Z" fill="#f2c14e"/><circle cx="60" cy="52" r="19" fill="url(#gd-drag)"/><ellipse cx="60" cy="60" rx="10" ry="7" fill="#d9c6ff"/>`+
+  gEye(52,48,3.8)+gEye(68,48,3.8)+`<circle cx="57" cy="59" r="1" fill="#4a2f99"/><circle cx="63" cy="59" r="1" fill="#4a2f99"/>`+gSmile(60,63,4,"#4a2f99")+gBlush(46,56)+gBlush(74,56)+
+  `<ellipse cx="52" cy="40" rx="6" ry="3" fill="#fff" opacity=".4" transform="rotate(-20 52 40)"/>`},
+ pheasant(){return `<path d="M44 84 C30 92 16 100 6 112 L14 114 C26 104 38 96 50 90Z" fill="#33366e"/>`+
+  [0,1,2,3,4].map(i=>{const t=i/5;return `<path d="M${44-t*36} ${86+t*24} l-4 4" stroke="#f2f2f2" stroke-width="2.6" transform="translate(${-i*.2} 0)"/>`}).join("")+
+  `<path d="M48 88 C38 98 30 108 26 116 L32 117 C36 110 44 100 52 92Z" fill="#2a2d5c"/>`+
+  `<ellipse cx="62" cy="74" rx="22" ry="18" fill="url(#gd-phe)" transform="rotate(-12 62 74)"/><path d="M50 70 C56 62 72 64 76 74 C68 82 56 82 50 70Z" fill="#2b2e70"/>`+
+  [[56,72],[62,75],[68,74],[60,78]].map(([x,y])=>`<ellipse cx="${x}" cy="${y}" rx="2" ry="1.2" fill="#e8e8f5" opacity=".9"/>`).join("")+
+  `<circle cx="80" cy="52" r="12" fill="url(#gd-phe)"/><ellipse cx="83" cy="51" rx="6" ry="7" fill="#e8342f"/>`+gEye(84,50,2.6)+`<path d="M90 54 L98 57 L90 59Z" fill="#cfcfcf"/>`+
+  `<ellipse cx="74" cy="44" rx="5" ry="2.6" fill="#8d92ff" opacity=".6" transform="rotate(-20 74 44)"/><path d="M58 90 L56 98 M66 90 L66 98" stroke="#8a8a8a" stroke-width="2.2" stroke-linecap="round"/>`}
+};
+
+function gEgg(sp,crack=0){const e=sp.egg;let spots="";
+  if(sp.id==="dragon")spots=[[52,70],[66,64],[60,82],[70,90],[48,88]].map(([x,y])=>`<path d="M${x-4} ${y} Q${x} ${y-4} ${x+4} ${y} Q${x} ${y+2} ${x-4} ${y}Z" fill="${e[2]}"/>`).join("");
+  else spots=[[50,68,3],[68,62,2.4],[64,80,3.4],[48,88,2.6],[72,92,2.2],[58,96,1.8]].map(([x,y,r])=>`<ellipse cx="${x}" cy="${y}" rx="${r}" ry="${r*.8}" fill="${e[2]}" opacity=".75"/>`).join("");
+  let c="";
+  if(crack>=1)c+=`<path d="M44 74 L50 70 L54 76 L60 70 L64 77 L70 71 L76 75" stroke="#5a4632" stroke-width="1.8" fill="none" stroke-linejoin="round"/>`;
+  if(crack>=2)c+=`<path d="M60 70 L58 62 L62 56 M70 71 L74 64" stroke="#5a4632" stroke-width="1.6" fill="none"/>`+gStar(84,52,4,"#ffe066")+gStar(34,60,3,"#ffe066");
+  return `<path d="M60 48 C75 48 84 70 84 84 C84 99 73 106 60 106 C47 106 36 99 36 84 C36 70 45 48 60 48Z" fill="url(#gd-egg-${sp.id})"/>`+spots+
+    `<ellipse cx="51" cy="64" rx="6" ry="9" fill="url(#gd-shine)" transform="rotate(20 51 64)"/>`+c}
+const gShellFront=sp=>`<path d="M36 90 C36 104 47 110 60 110 C73 110 84 104 84 90 L78 94 L72 88 L66 95 L60 88 L54 95 L48 88 L42 94Z" fill="url(#gd-egg-${sp.id})"/>`;
+
+/* 依成長階段（0–4）畫出圖案 */
+function gArt(spId,stage,cls="g-art"){const sp=GSPI[spId];let body="";
+  if(sp.type==="plant"){
+    const pot=sp.r==="SR"?"gd-pot3":sp.r==="R"?"gd-pot2":"gd-pot";
+    let top="";
+    if(stage===0)top=`<ellipse cx="60" cy="78" rx="8" ry="3.2" fill="#6b4226"/><ellipse cx="60" cy="76.5" rx="3.4" ry="2.2" fill="#c8a165"/><ellipse cx="59" cy="75.8" rx="1.2" ry=".7" fill="#fff" opacity=".6"/>`;
+    else if(stage===1)top=gStem("M60 80 C60 74 60 70 60 66",2.6)+gLeaf(60,66,11,-150)+gLeaf(60,66,11,-30);
+    else if(stage===2)top=gStem("M60 80 C59 70 61 60 60 50",3)+gLeaf(60,68,15,-160)+gLeaf(60,62,15,-20)+gLeaf(60,52,12,-135)+gLeaf(60,52,12,-45);
+    else if(stage===3)top=gStem("M60 80 C59 68 61 54 60 40",3.4)+gLeaf(60,70,18,-160)+gLeaf(60,62,18,-20)+gLeaf(60,52,14,-145)+
+      `<path d="M60 26 C68 30 68 40 60 42 C52 40 52 30 60 26Z" fill="${sp.bud}"/><path d="M60 42 C55 40 53 36 54 33 L60 38 L66 33 C67 36 65 40 60 42Z" fill="#4caf50"/><ellipse cx="57.5" cy="32" rx="1.6" ry="3" fill="#fff" opacity=".45"/>`;
+    else top=PLANT_ART[sp.id]();
+    body=gPot(pot)+gSoil()+`<g class="${stage>0&&stage<4?"g-sway":stage===4?"g-glow":""}">${top}</g>`;
+  }else{
+    let mid;
+    if(stage<=2)mid=`<g class="${stage>0?"g-wobble":""}">${gEgg(sp,stage)}</g>`;
+    else if(stage===3)mid=`<g transform="translate(60 106) scale(.72) translate(-60 -100)">${PET_ART[sp.id]()}</g>`+gShellFront(sp);
+    else mid=`<g class="g-bob">${PET_ART[sp.id]()}</g>`;
+    body=gNestBack()+mid+gNestFront();
+  }
+  return `<svg class="${cls}" viewBox="0 0 120 120" role="img" aria-label="${sp.name}">${body}</svg>`}
+
+/* ---------- 小農場：規則與畫面 ---------- */
+const G_NEED={N:10,R:15,SR:25};            /* 長大需要照顧幾次 */
+const G_PRICE={N:60,R:150,SR:300};          /* 種子、蛋的價錢（點數） */
+const G_REWARD={N:100,R:220,SR:450};        /* 植物收成可換回的點數 */
+const G_DAY=5;                              /* 同一個每天最多照顧幾次 */
+const G_MYST={price:100,w:{N:70,R:25,SR:5}};/* 神秘種子／神秘蛋 */
+let gView="farm",gShop="plant",gPending=null,gFx=null;
+
+function fixGarden(p){
+  const g=p.garden&&typeof p.garden==="object"?p.garden:{};
+  const ok=sl=>sl&&GSPI[sl.sp]?{sp:sl.sp,g:+sl.g||0,d:sl.d||"",n:+sl.n||0}:null;
+  const row=(a,type)=>[0,1,2].map(i=>{const sl=ok(Array.isArray(a)?a[i]:null);return sl&&GSPI[sl.sp].type===type?sl:null});
+  p.garden={sun:Math.max(0,+g.sun||0),pots:row(g.pots,"plant"),nests:row(g.nests,"pet"),
+    pets:(Array.isArray(g.pets)?g.pets:[]).filter(x=>x&&GSPI[x.sp]),got:g.got&&typeof g.got==="object"?g.got:{},
+    partner:GSPI[g.partner]?g.partner:null,gift:g.gift?1:0};
+  return p.garden}
+/* 檢測結束時呼叫：答對幾題就給幾個陽光 */
+function addSun(p,n){if(!n)return 0;fixGarden(p);p.garden.sun+=n;return n}
+
+const gStageOf=sl=>{const f=sl.g/G_NEED[GSPI[sl.sp].r];return f>=1?4:f>=.7?3:f>=.4?2:f>0?1:0};
+const gCaredToday=sl=>sl.d===today()?sl.n:0;
+const gRarName={N:"普通",R:"稀有",SR:"超稀有"};
+function gPetArt(spId,cls="g-pet"){return `<svg class="${cls}" viewBox="8 26 104 80" role="img" aria-label="${GSPI[spId].name}">${PET_ART[spId]()}</svg>`}
+const gArtEl=(id,st,cls)=>h("span",{class:"g-artbox",html:gArt(id,st,cls)});
+
+function gCare(kind,i){
+  const p=P(),gd=p.garden,sl=gd[kind][i];if(!sl)return;const sp=GSPI[sl.sp];
+  if(gStageOf(sl)===4)return;
+  if(gd.sun<1){toast("陽光用完了！去做一次檢測，答對幾題就拿到幾個陽光。");return}
+  if(sl.d!==today()){sl.d=today();sl.n=0}
+  if(sl.n>=G_DAY){toast(`${sp.name}今天已經照顧 ${G_DAY} 次了，明天再來看看它吧！`);return}
+  const before=gStageOf(sl);gd.sun--;sl.g++;sl.n++;save();
+  const after=gStageOf(sl);gFx={kind,i,grew:after>before};
+  if(after===4){setTimeout(confetti,120);toast(`${sp.name}（${sp.en}）長大了！`);setTimeout(()=>say(sp.en),300)}
+  else if(after>before)toast(sp.type==="plant"?["","發芽了！","長出新葉子了！","長出花苞了！"][after]:["","蛋殼裂開了！","快要破殼了！","破殼了！是"+sp.name+"寶寶！"][after]);
+  render()}
+function gCollect(kind,i){
+  const p=P(),gd=p.garden,sl=gd[kind][i];if(!sl||gStageOf(sl)<4)return;const sp=GSPI[sl.sp];
+  gd.got[sp.id]=(gd.got[sp.id]||0)+1;gd[kind][i]=null;
+  if(sp.type==="plant"){p.points+=G_REWARD[sp.r];p.earned=(p.earned||0)+G_REWARD[sp.r];toast(`收成${sp.name}，得到 ${G_REWARD[sp.r]} 點！`)}
+  else{gd.pets.push({sp:sp.id,at:today()});if(!gd.partner)gd.partner=sp.id;toast(`${sp.name}住進寵物屋了！`)}
+  save();render();bump();confetti()}
+function gBuy(spId,type){
+  const p=P(),gd=p.garden,kind=type==="plant"?"pots":"nests";const i=gd[kind].indexOf(null);
+  const price=spId?G_PRICE[GSPI[spId].r]:G_MYST.price;
+  if(i<0){toast(type==="plant"?"三個花盆都種滿了，先把植物照顧長大、收成吧！":"三個鳥巢都滿了，先把蛋孵出來吧！");gPending=null;render();return}
+  if(p.points<price){toast(`點數不夠，還差 ${price-p.points} 點。多做幾次檢測吧！`);gPending=null;render();return}
+  if(!spId){const r=Object.entries(G_MYST.w);let x=Math.random()*100,rar="N";for(const[k,w]of r){if((x-=w)<0){rar=k;break}}
+    const pool=GSP.filter(s=>s.type===type&&s.r===rar);spId=pool[Math.floor(Math.random()*pool.length)].id}
+  p.points-=price;gd[kind][i]={sp:spId,g:0,d:"",n:0};gPending=null;gView="farm";save();
+  const sp=GSPI[spId];toast(`${type==="plant"?"種下":"放進鳥巢"}：${sp.name}（${gRarName[sp.r]}）`);render();bump()}
+
+function GSlot(kind,i){
+  const p=P(),sl=p.garden[kind][i],plant=kind==="pots";
+  if(!sl)return h("div",{class:"g-slot empty"},
+    h("span",{class:"g-artbox",html:`<svg class="g-art" viewBox="0 0 120 120" aria-hidden="true">${plant?gPot()+gSoil():gNestBack()+gNestFront()}</svg>`}),
+    h("b",{text:plant?"空花盆":"空鳥巢"}),
+    h("button",{class:"btn",text:plant?"去挑種子":"去挑蛋",onclick:()=>{gView="shop";gShop=plant?"plant":"pet";render()}}));
+  const sp=GSPI[sl.sp],st=gStageOf(sl),need=G_NEED[sp.r],done=gCaredToday(sl);
+  const fx=gFx&&gFx.kind===kind&&gFx.i===i;
+  const act=st===4?(plant?`收成 +${G_REWARD[sp.r]} 點`:"帶回寵物屋"):(plant?"澆水":st>=3?"餵食":"保暖");
+  const full=st<4&&done>=G_DAY;
+  return h("div",{class:`g-slot r-${sp.r}${st===4?" ready":""}`},
+    h("span",{class:"g-artbox"+(fx?" pop":""),html:gArt(sp.id,st)+(fx?`<span class="g-plus">+1</span>`:"")}),
+    h("div",{class:"g-name"},h("b",{text:plant||st>=3?sp.name:sp.name+"的蛋"}),
+      st>=3?h("span",{class:"g-en",text:sp.en}):null,st>=3?spk(sp.en):null),
+    h("span",{class:"g-rar r-"+sp.r,text:gRarName[sp.r]}),
+    st<4?h("div",{class:"g-prog"},h("div",{class:"bar"},h("span",{style:`width:${Math.min(100,sl.g/need*100)}%`})),
+      h("span",{class:"small muted",text:`成長 ${sl.g}/${need}`}),h("span",{class:"small muted",text:`今天 ${done}/${G_DAY} 次`})):h("span",{class:"small",style:"color:var(--ok);font-weight:700",text:"長大了！"}),
+    h("button",{class:"btn"+(st===4?" primary":""),disabled:full,text:full?"明天再來":act,title:full?"今天照顧夠了，明天再來":st<4?"用 1 個陽光":null,
+      onclick:()=>st===4?gCollect(kind,i):gCare(kind,i)}))}
+
+function GardenShop(){
+  const p=P(),type=gShop;
+  const items=[{id:null,name:type==="plant"?"神秘種子":"神秘蛋",r:"?",price:G_MYST.price}].concat(GSP.filter(s=>s.type===type).map(s=>({id:s.id,name:s.name,r:s.r,price:G_PRICE[s.r]})));
+  return h("div",{class:"g-shop"},
+    h("div",{class:"view-tabs"},...[["plant","種子"],["pet","蛋"]].map(([k,n])=>h("button",{class:"view-tab",role:"tab","aria-selected":gShop===k,onclick:()=>{gShop=k;gPending=null;render()}},n))),
+    h("p",{class:"small muted",style:"margin:0",text:type==="plant"?"買了會直接種進空花盆。長大收成可以換回更多點數！":"買了會直接放進空鳥巢。孵出來的動物會住進寵物屋，可以選一隻當你的夥伴。"}),
+    h("div",{class:"items"},...items.map(it=>{
+      const key=it.id||"myst-"+type,conf=gPending===key,days=it.id?Math.ceil(G_NEED[it.r]/G_DAY):null;
+      return h("button",{class:"item g-item"+(conf?" confirm":""),onclick:()=>{if(!conf){gPending=key;render();return}gBuy(it.id,type)}},
+        it.id?h("span",{class:"g-artbox",html:type==="plant"?gArt(it.id,4,"g-art sm"):gArt(it.id,0,"g-art sm")}):h("span",{class:"g-artbox g-myst",text:"?"}),
+        h("span",{class:"nm",text:it.name}),
+        h("span",{class:"g-rar r-"+(it.id?it.r:"M"),text:it.id?gRarName[it.r]:"隨機"}),!it.id?h("span",{class:"small muted",text:"有機會開出超稀有"}):null,
+        it.id?h("span",{class:"small muted",text:`約 ${days} 天長大`}):null,
+        h("span",{class:"st",text:conf?(p.points>=it.price?`確定用 ${it.price} 點買？`:`還差 ${it.price-p.points} 點`):`★ ${it.price} 點`}))})))}
+
+function GardenBook(){
+  const p=P(),got=p.garden.got;const n=GSP.filter(s=>got[s.id]).length;
+  const card=s=>{const has=!!got[s.id];
+    return h("div",{class:"g-book"+(has?"":" locked")},
+      h("span",{class:"g-artbox",html:gArt(s.id,4,"g-art sm")}),
+      h("b",{text:has?s.name:"？？？"}),
+      has?h("span",{class:"g-en"},s.en,spk(s.en)):h("span",{class:"small muted",text:gRarName[s.r]}),
+      has&&s.note?h("span",{class:"small muted g-note",text:s.note}):null,
+      has?h("span",{class:"small muted",text:`養大 ${got[s.id]} 次`}):null)};
+  return h("div",{class:"g-bookwrap"},
+    h("p",{style:"margin:0",text:`已經養大 ${n} / ${GSP.length} 種。養大後可以在這裡聽英文怎麼說！`}),
+    h("h3",{text:"植物"}),h("div",{class:"g-books"},...GSP.filter(s=>s.type==="plant").map(card)),
+    h("h3",{text:"動物"}),h("div",{class:"g-books"},...GSP.filter(s=>s.type==="pet").map(card)))}
+
+function GardenPets(){
+  const p=P(),gd=p.garden;const ids=[...new Set(gd.pets.map(x=>x.sp))];
+  if(!ids.length)return h("div",{class:"empty",style:"padding:24px"},h("p",{class:"muted",text:"寵物屋還是空的。把鳥巢裡的蛋孵大，牠就會搬進來！"}));
+  return h("div",{class:"g-books"},...ids.map(id=>{const s=GSPI[id],cnt=gd.pets.filter(x=>x.sp===id).length,on=gd.partner===id;
+    return h("div",{class:"g-book"+(on?" on":"")},h("span",{class:"g-artbox",html:gPetArt(id,"g-art sm")}),
+      h("b",{text:s.name+(cnt>1?` ×${cnt}`:"")}),h("span",{class:"g-en"},s.en,spk(s.en)),
+      h("button",{class:"btn"+(on?"":" primary"),text:on?"夥伴中・取消":"設為夥伴",onclick:()=>{gd.partner=on?null:id;save();render();if(!on)toast(`${s.name}現在是你的夥伴，會陪在你的頭像旁邊！`)}}))}))}
+
+function Garden(){
+  const p=P();fixGarden(p);const gd=p.garden;
+  if(!gd.gift){gd.gift=1;gd.sun+=5;if(!gd.pots[0])gd.pots[0]={sp:"sunflower",g:0,d:"",n:0};if(!gd.nests[0])gd.nests[0]={sp:"chick",g:0,d:"",n:0};save();
+    setTimeout(()=>toast("歡迎來到小農場！送你一顆向日葵種子、一顆蛋和 5 個陽光"),200)}
+  const tabs=[["farm","農場"],["shop","商店"],["pets","寵物屋"],["book","圖鑑"]];
+  const body=gView==="shop"?GardenShop():gView==="book"?GardenBook():gView==="pets"?GardenPets():
+    h("div",{class:"g-scene"},
+      h("h3",{class:"g-row-title",text:"花園"}),h("div",{class:"g-row"},...[0,1,2].map(i=>GSlot("pots",i))),
+      h("h3",{class:"g-row-title",text:"孵蛋窩"}),h("div",{class:"g-row"},...[0,1,2].map(i=>GSlot("nests",i))));
+  gFx=null;
+  return h("section",{class:"panel garden"},
+    h("div",{class:"g-hud"},
+      h("div",{class:"g-sun"},h("span",{class:"g-sunicon",html:'<svg viewBox="0 0 40 40" aria-hidden="true"><g stroke="#ffb300" stroke-width="3" stroke-linecap="round">'+[0,45,90,135,180,225,270,315].map(a=>`<path d="M20 3 V8" transform="rotate(${a} 20 20)"/>`).join("")+'</g><circle cx="20" cy="20" r="9" fill="#ffd23f"/><circle cx="17" cy="17" r="3" fill="#fff" opacity=".6"/></svg>'}),
+        h("div",{},h("b",{text:`陽光 ${gd.sun} 個`}),h("span",{class:"small muted",text:"檢測答對 1 題得 1 個陽光，照顧 1 次用 1 個"}))),
+      gd.sun<1?h("button",{class:"btn primary",text:"去做檢測",onclick:()=>{tab="quiz";render()}}):null),
+    h("div",{class:"view-tabs",role:"tablist"},...tabs.map(([k,n])=>h("button",{class:"view-tab",role:"tab","aria-selected":gView===k,onclick:()=>{gView=k;gPending=null;render()}},n))),
+    body)}
+
 /* ---------- 老師的 Google 表單（設定好後填入；留空時改用複製／LINE 傳送） ---------- */
 const FORM={url:"https://docs.google.com/forms/d/e/1FAIpQLSePWj5_O49NlXZ2hRoZpZ-6cJPUQcz4tiy7ZvlxHNw47vhE6w/viewform",entry:{date:"entry.1994162901",cls:"entry.1141725819",seat:"entry.1278388917",name:"entry.403464333",set:"entry.1850431944",mode:"entry.1566534260",score:"entry.1216531556",right:"entry.1366700211",detail:"entry.1278479389"}};
 
@@ -834,7 +1216,7 @@ function fixProfile(p){
   p.owned=Array.isArray(p.owned)?p.owned.filter(id=>ITEM[id]):[];STARTER.forEach(id=>{if(!p.owned.includes(id))p.owned.push(id)});
   p.wear=Object.assign({},DEFAULT_WEAR,p.wear||{});Object.keys(DEFAULT_WEAR).forEach(s=>{if(!p.owned.includes(p.wear[s]))p.wear[s]=DEFAULT_WEAR[s]});
   p.best=p.best||{};p.review=p.review||{};p.log=Array.isArray(p.log)?p.log:[];p.claimed=Array.isArray(p.claimed)?p.claimed:[];
-  p.rpsPaid=Array.isArray(p.rpsPaid)?p.rpsPaid:[];p.rpsDay=p.rpsDay||{};
+  p.rpsPaid=Array.isArray(p.rpsPaid)?p.rpsPaid:[];p.rpsDay=p.rpsDay||{};fixGarden(p);
   if(typeof p.quizCount!=="number")p.quizCount=p.log.filter(e=>e.right*2>=e.n).length;
   if(!ARTS_IDS.includes(p.art))p.art="flat";return p}
 const ARTS_IDS=["flat","sticker","crayon","pixel"];
@@ -920,6 +1302,7 @@ function updateHeader(){
   if(!p){me.replaceChildren();return}
   me.replaceChildren(h("button",{class:"me-btn","aria-label":"我的角色",onclick:()=>{if(quiz&&!quiz.done&&!confirmLeave("tab-style"))return;tab="style";quiz=quiz&&quiz.done?null:quiz;render()}},
     Av(p.wear,"av",p.name+"的頭像"),
+    p.garden&&p.garden.partner&&GSPI[p.garden.partner]?h("span",{class:"me-pet",html:gPetArt(p.garden.partner,"")}):null,
     h("span",{class:"me-info"},h("b",{text:`${p.cls}-${p.seat} ${p.name}`}),
       h("span",{},h("span",{text:`★ ${p.points} 點`}),h("span",{text:`券 ${p.tickets} 張`})))))}
 function render(){
@@ -941,7 +1324,7 @@ function render(){
   lb.replaceChildren(...gradeSets(S.grade).map(x=>h("button",{class:"lesson"+(x.builtin?"":" custom"),"aria-pressed":!!cs&&x.id===cs.id,onclick:()=>{if(quiz&&!quiz.done&&x.id!==S.cur&&!confirmLeave(x.id))return;pickSet(x.id)}},
     h("span",{text:x.name}),h("small",{text:`${x.words.length} 字`}))));
   document.querySelectorAll("nav button").forEach(b=>b.setAttribute("aria-selected",b.dataset.tab===tab));
-  let main=tab==="plaza"?Plaza():tab==="style"?Style():tab==="draw"?Draw():tab==="sets"?Sets():(!cs||!cs.words.length)?EmptyGrade():tab==="learn"?Learn():Quiz();
+  let main=tab==="plaza"?Plaza():tab==="style"?Style():tab==="draw"?Draw():tab==="garden"?Garden():tab==="sets"?Sets():(!cs||!cs.words.length)?EmptyGrade():tab==="learn"?Learn():Quiz();
   if(tab==="learn"||(tab==="quiz"&&!quiz)){let tp=null;try{tp=TaskPanel()}catch(e){tp=null}if(tp)main=h("div",{style:"display:flex;flex-direction:column;gap:16px"},tp,main)}
   v.replaceChildren(main)}
 function EmptyGrade(){
@@ -1497,6 +1880,7 @@ function Results(){
   if(!quiz.celebrated){quiz.celebrated=true;if(quiz.right/n>=.6)setTimeout(confetti,150)}
   if(!quiz.rewarded){quiz.rewarded=true;
     quiz.tickets=quiz.right*2>=n?(quiz.right===n?2:1):0;p.tickets+=quiz.tickets;
+    quiz.sun=addSun(p,quiz.right);
     if(quiz.right*2>=n){p.quizCount=(p.quizCount||0)+1;quiz.earned=grantEarned(p);if(quiz.earned.length)setTimeout(confetti,400)}
     quiz.entry={id:Date.now(),t:quiz.time,set:curSet().name,score:quiz.score,max,right:quiz.right,n,sent:false,
       vals:{date:today(),cls:p.cls,seat:p.seat,name:p.name,set:setName(),mode:modeName(),score:`${quiz.score}/${max}`,right:`${quiz.right}/${n}`,detail:detailLine()},
@@ -1525,6 +1909,9 @@ function Results(){
       h("div",{},h("strong",{text:quiz.tickets?`獲得 ${quiz.tickets} 張抽獎券`:"這次沒有拿到抽獎券"}),
         h("span",{class:"small muted",text:quiz.tickets===2?"全部答對，多送你一張！":quiz.tickets?"全部答對可以多拿一張":"答對一半以上就能拿到抽獎券，再試一次吧"})),
       p.tickets?h("button",{class:"btn primary",text:"去抽獎",onclick:()=>{quiz=null;tab="draw";render()}}):null),
+    quiz.sun?h("div",{class:"reward sunrow"},h("span",{class:"g-sunicon",style:"width:36px;height:36px",html:'<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="10" fill="#ffd23f"/><g stroke="#ffb300" stroke-width="3" stroke-linecap="round"><path d="M20 3V7M20 33V37M3 20H7M33 20H37M8 8L11 11M29 29L32 32M8 32L11 29M29 11L32 8"/></g></svg>'}),
+      h("div",{},h("strong",{text:`獲得 ${quiz.sun} 個陽光`}),h("span",{class:"small muted",text:"可以拿去農場澆水、孵蛋"})),
+      h("button",{class:"btn",text:"去農場",onclick:()=>{quiz=null;tab="garden";gView="farm";render()}})):null,
     h("div",{class:"stat-grid"},...Object.entries(quiz.byType).map(([k,v])=>h("div",{class:"stat"},h("span",{class:"small muted",text:TYPES[k].name}),h("b",{text:`${v.ok} / ${v.n}`})))),
     uniqWrong.length?h("div",{class:"review"},h("h3",{class:"small",text:"要再複習的單字（已加入複習清單）"}),...uniqWrong.map(w=>h("div",{class:"review-item"},spk(w.w),h("strong",{text:w.w}),h("span",{class:"muted",text:w.m})))):null,
     h("div",{class:"row"},h("button",{class:"btn primary",text:"再測一次",onclick:()=>{quiz=null;startQuiz()}}),h("button",{class:"btn",text:"換題型",onclick:()=>{quiz=null;render()}}),h("button",{class:"btn",text:"回去學習",onclick:()=>{quiz=null;tab="learn";render()}})))}
@@ -1592,7 +1979,7 @@ async function pinHash(id,pin){
   catch(e){let h=0;for(const c of src)h=(h*31+c.charCodeAt(0))|0;return "x"+(h>>>0).toString(16)}}
 const cloudGet=params=>fetch(CLOUD.url+"?"+new URLSearchParams(params)).then(r=>r.json());
 const cloudPost=obj=>fetch(CLOUD.url,{method:"POST",body:JSON.stringify(obj)}).then(r=>r.json());
-const PKEYS=["points","earned","tickets","owned","wear","art","best","review","log","claimed","created","quizCount","rpsPaid","rpsDay","matchBest","matchDay","tasksDone","patBest"];
+const PKEYS=["points","earned","tickets","owned","wear","art","best","review","log","claimed","created","quizCount","rpsPaid","rpsDay","matchBest","matchDay","tasksDone","patBest","garden"];
 function packProfile(p){const d={};PKEYS.forEach(k=>d[k]=p[k]);d.log=(p.log||[]).slice(0,20).map(e=>{const x=Object.assign({},e);delete x.report;return x});return d}
 function plazaInfo(p){return {w:p.wear,a:p.art,o:p.owned.length,t:(p.log||[]).map(x=>x.id).filter(Boolean).slice(0,30)}}
 function applyCloud(p,r){
@@ -1994,6 +2381,7 @@ function Sets(){
           const id="s"+Date.now();S.sets.push({id,grade:gsel.value,name:name.value.trim()||`自訂單字集 ${S.sets.length+1}`,words});S.grade=gsel.value;S.cur=id;quiz=null;save();
           toast(`已匯入 ${words.length} 個單字`);tab="learn";render()}}))))}
 
+document.body.insertAdjacentHTML("beforeend",GDEFS);
 render();
 if(P()&&P().pinH)syncDown();
 /* 句型練習頁在另一個分頁更新了點數或抽獎券時，這裡也跟著更新 */
