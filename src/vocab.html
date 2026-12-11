@@ -714,6 +714,21 @@ span.crumb{color:var(--ink);text-decoration:none;cursor:default}
 @media (max-width:520px){.g-cards,.s-cards,.m-cards{grid-template-columns:repeat(2,1fr);gap:10px}.z-card{padding:12px 8px}.z-card b{font-size:1.05rem}
   .gc-num{width:52px;height:52px;font-size:1.4rem}.v-wrap{border-radius:20px;border-width:3px}.z-bubble span{font-size:.95rem}.tw-list li{grid-template-columns:48px 1fr;}.tw-gift{grid-column:1/-1}}
 @media (prefers-reduced-motion:reduce){.v-cloud,.v-twinkle,.lv-burst svg{animation:none}}
+
+.bp-res{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;text-align:center;font-size:.8rem;color:var(--muted)}
+.bp-res span{background:var(--sunk);border-radius:14px;padding:8px 4px;display:flex;flex-direction:column}
+.bp-res b{font:800 1.3rem "Baloo 2",var(--body);color:var(--ink)}
+.bp-titles{display:flex;flex-wrap:wrap;gap:8px}
+.bp-title{border-radius:999px;padding:4px 12px;background:var(--sunk);color:var(--muted);font-weight:700;font-size:.88rem}
+.bp-title.on{background:var(--sun);color:#3b2a1e}
+.bp-items{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:8px}
+.bp-item{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:.78rem;text-align:center;background:var(--sunk);border-radius:14px;padding:6px 4px;border:2px solid transparent}
+.bp-item .av{width:60px;height:60px}.bp-item .av svg{width:100%;height:100%}
+.bp-item.r-SR{border-color:#ffd23f}.bp-item.r-SSR{border-color:#ff8fb6}.bp-item.r-UR{border-color:#a77bff}
+.bp-sec{gap:10px}.bp-sec h3,.bp-more summary{margin:0;font-family:var(--round);font-weight:400;font-size:1.1rem}
+.bp-more summary{cursor:pointer}.bp-more[open] summary{margin-bottom:10px}
+.v-boat{animation:g-bob 3s ease-in-out infinite}
+@media (max-width:520px){.bp-res{grid-template-columns:repeat(2,1fr)}}
 </style>
 
 <div class="app">
@@ -1274,7 +1289,7 @@ function GardenPets(){
 function Garden(){
   const p=P();fixGarden(p);const gd=p.garden;
   if(!gd.gift){gd.gift=1;gd.sun+=5;if(!gd.pots[0])gd.pots[0]={sp:"sunflower",g:0,d:"",n:0};if(!gd.nests[0])gd.nests[0]={sp:"chick",g:0,d:"",n:0};save();
-    setTimeout(()=>toast("歡迎來到小農場！送你一顆向日葵種子、一顆蛋和 5 個陽光"),200)}
+    setTimeout(()=>toast("歡迎來到開心農場！送你一顆向日葵種子、一顆蛋和 5 個陽光"),200)}
   const tabs=[["farm","農場"],["shop","商店"],["pets","寵物屋"],["book","圖鑑"]];
   const body=gView==="shop"?GardenShop():gView==="book"?GardenBook():gView==="pets"?GardenPets():
     h("div",{class:"g-scene"},
@@ -1379,11 +1394,18 @@ const VBLD={
    <path d="M0 -40 Q-14 -50 -20 -30 M0 -40 Q14 -50 20 -30 M0 -42 Q0 -56 0 -42" stroke="#7cc6ee" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="0" cy="-44" r="4" fill="#a8dcf7"/>
    <rect x="-58" y="-26" width="22" height="5" rx="2" fill="#a8743d"/><rect x="36" y="-26" width="22" height="5" rx="2" fill="#a8743d"/>
    <g transform="translate(46 -36)"><rect x="-16" y="-34" width="32" height="24" rx="2" fill="#fffaf0" stroke="#8a5a2b" stroke-width="2.4"/><path d="M-10 -26 H10 M-10 -20 H6" stroke="#c9a874" stroke-width="2"/><circle cx="8" cy="-28" r="2" fill="#ff6b8a"/><path d="M-12 -10 V8 M12 -10 V8" stroke="#8a5a2b" stroke-width="3"/></g></g>`,
- tower:(x,y)=>`<g transform="translate(${x} ${y})"><ellipse cx="0" cy="4" rx="34" ry="6" fill="#000" opacity=".1"/>
-   <path d="M-22 2 L-14 -110 H14 L22 2Z" fill="#fff8ec"/>${[-20,-56,-92].map(by=>`<path d="M${-21+(-by)*.07} ${by} H${21-(-by)*.07} V${by-10} H${-21+(-by)*.07}Z" fill="#ffcf3f"/>`).join("")}
-   <rect x="-18" y="-124" width="36" height="16" rx="3" fill="#8fd0ff"/><path d="M-22 -124 L0 -146 L22 -124Z" fill="#3a7bd5"/>
-   <path d="M0 -156 L3 -149 L10 -148 L5 -143 L6 -136 L0 -140 L-6 -136 L-5 -143 L-10 -148 L-3 -149Z" fill="#ffd23f" class="v-twinkle"/>
-   <path d="M-8 2 V-14 Q0 -22 8 -14 V2Z" fill="#8a5a35"/></g>`,
+ tower:(x,y)=>`<g transform="translate(${x} ${y})"><ellipse cx="0" cy="4" rx="58" ry="8" fill="#000" opacity=".1"/>
+   <path d="M-34 -96 Q-34 -118 0 -118 Q34 -118 34 -96" stroke="#c9631f" stroke-width="7" fill="none" stroke-linecap="round"/>
+   <rect x="-50" y="-100" width="100" height="102" rx="30" fill="#ff9b3d"/><rect x="-50" y="-100" width="100" height="102" rx="30" fill="url(#v-bag)" opacity=".5"/>
+   <path d="M-50 -66 Q-50 -102 0 -102 Q50 -102 50 -66 L46 -54 Q0 -42 -46 -54Z" fill="#ff7a1a"/><path d="M-46 -54 Q0 -42 46 -54" stroke="#c9631f" stroke-width="2.4" fill="none"/>
+   <rect x="-8" y="-58" width="16" height="12" rx="3" fill="#ffd23f" stroke="#c9631f" stroke-width="2"/>
+   <rect x="-36" y="-34" width="72" height="34" rx="12" fill="#ffb35c"/><path d="M-36 -24 H36" stroke="#c9631f" stroke-width="2"/>
+   <path d="M-12 2 V-18 Q0 -28 12 -18 V2Z" fill="#8a5a35"/><circle cx="7" cy="-8" r="1.6" fill="#ffd23f"/>
+   <circle cx="-30" cy="-80" r="7" fill="#bfe6ff" stroke="#fff" stroke-width="2.4"/><circle cx="30" cy="-80" r="7" fill="#bfe6ff" stroke="#fff" stroke-width="2.4"/>
+   <path d="M-56 -70 Q-64 -40 -56 -8 M56 -70 Q64 -40 56 -8" stroke="#c9631f" stroke-width="6" fill="none" stroke-linecap="round"/>
+   <path d="M0 -132 L3 -125 L10 -124 L5 -119 L6 -112 L0 -116 L-6 -112 L-5 -119 L-10 -124 L-3 -125Z" fill="#ffd23f" class="v-twinkle"/></g>`,
+ pier:(x,y)=>`<g transform="translate(${x} ${y})"><rect x="-30" y="-8" width="60" height="12" rx="3" fill="#c9a874"/>${[-24,-8,8,24].map(px=>`<rect x="${px-2}" y="2" width="4" height="12" fill="#8a5a35"/>`).join("")}
+   <g class="v-boat"><path d="M38 6 Q60 18 82 6 L78 -2 H42Z" fill="#e84a4a"/><path d="M60 -2 V-34" stroke="#8a5a35" stroke-width="2.4"/><path d="M62 -32 L80 -8 H62Z" fill="#fff"/></g></g>`,
  sets:(x,y)=>`<g transform="translate(${x} ${y})"><ellipse cx="0" cy="4" rx="46" ry="7" fill="#000" opacity=".1"/>
    <rect x="-38" y="-46" width="76" height="48" rx="4" fill="#dff1ff"/><path d="M-44 -44 L0 -68 L44 -44Z" fill="#3a7bd5"/>
    <rect x="-28" y="-34" width="24" height="16" rx="2" fill="#fff"/><path d="M-28 -34 L-16 -25 L-4 -34" stroke="#3a7bd5" stroke-width="1.8" fill="none"/>
@@ -1392,15 +1414,14 @@ const VBLD={
 
 /* 村莊的區域設定 */
 const ZONES=[
- {id:"school",name:"單字學校",tab:"learn",animal:"owl",mayor:"貓頭鷹校長",hi:"歡迎來到單字學校！先選年級，再挑一課來學吧。",lv:1,pos:[150,232],ap:[-74,6]},
- {id:"castle",name:"句型城堡",link:"patterns.html",animal:"fox",mayor:"狐狸騎士",hi:"句子的魔法都在城堡裡！",lv:1,pos:[452,222],ap:[-86,6]},
- {id:"tower",name:"榮譽塔",tab:"tower",animal:"bear",mayor:"熊熊塔長",hi:"在這裡看看你的等級和獎勵！",lv:1,pos:[302,176],ap:[34,6]},
+ {id:"school",name:"魔法訓練站",tab:"learn",animal:"owl",mayor:"貓頭鷹導師",hi:"歡迎來到魔法訓練站！先選年級，再挑一課來練習吧。",lv:1,pos:[150,232],ap:[-74,6]},
+ {id:"castle",name:"句型騎士城",link:"patterns.html",animal:"fox",mayor:"狐狸騎士",hi:"一起來打敗句型怪獸吧！",lv:1,pos:[452,222],ap:[-86,6]},
+ {id:"tower",name:"我的背包",tab:"tower",animal:"bear",mayor:"熊熊管家",hi:"這是你的背包，收集到的寶物都在這裡！",lv:1,pos:[302,176],ap:[48,6]},
  {id:"arena",name:"挑戰競技場",tab:"quiz",animal:"lion",mayor:"獅子教練",hi:"準備好接受挑戰了嗎？選好年級和課別就開始！",lv:1,pos:[142,420],ap:[78,6]},
- {id:"style",name:"造型屋",tab:"style",animal:"cat",mayor:"貓咪設計師",hi:"想換什麼新造型呢？",lv:1,pos:[462,412],ap:[-66,6]},
- {id:"plaza",name:"村莊廣場",tab:"plaza",animal:"dog",mayor:"小狗村長",hi:"大家都在廣場聊天、猜拳喔！",lv:4,pos:[302,556],ap:[-46,-4]},
- {id:"farm",name:"小農場",tab:"garden",animal:"rabbit",mayor:"兔子農夫",hi:"今天也來照顧植物和小動物吧！",lv:2,pos:[132,640],ap:[82,6]},
- {id:"draw",name:"扭蛋屋",tab:"draw",animal:"raccoon",mayor:"浣熊老闆",hi:"有抽獎券嗎？來轉扭蛋吧！",lv:3,pos:[476,640],ap:[-62,6]},
- {id:"sets",name:"單字郵局",tab:"sets",animal:"penguin",mayor:"企鵝郵差",hi:"可以在這裡寄來自己的單字集。",lv:1,pos:[302,742],ap:[56,6],small:1}
+ {id:"style",name:"造型沙龍",tab:"style",animal:"cat",mayor:"貓咪設計師",hi:"想換什麼新造型呢？",lv:1,pos:[462,412],ap:[-66,6]},
+ {id:"plaza",name:"勇士廣場",tab:"plaza",animal:"dog",mayor:"小狗隊長",hi:"勇士們都在這裡聊天、猜拳喔！",lv:4,pos:[302,556],ap:[-46,-4]},
+ {id:"farm",name:"開心農場",tab:"garden",animal:"rabbit",mayor:"兔子農夫",hi:"今天也來照顧植物和小動物吧！",lv:2,pos:[132,640],ap:[82,6]},
+ {id:"draw",name:"樂透屋",tab:"draw",animal:"raccoon",mayor:"浣熊老闆",hi:"有抽獎券嗎？來試試手氣吧！",lv:3,pos:[476,640],ap:[-62,6]}
 ];
 const ZONE=Object.fromEntries(ZONES.map(z=>[z.id,z]));
 
@@ -1408,7 +1429,7 @@ function villageSVG(lv){
   let o=`<svg class="village" viewBox="0 0 604 800" role="img" aria-label="動物村莊地圖">
   <defs><linearGradient id="v-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bfe6ff"/><stop offset="1" stop-color="#e9f7ff"/></linearGradient>
   <linearGradient id="v-grass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bfe48f"/><stop offset="1" stop-color="#9fd473"/></linearGradient>
-  <linearGradient id="v-sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7fd0f0"/><stop offset="1" stop-color="#3fa4d8"/></linearGradient></defs>
+  <linearGradient id="v-bag" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".6"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient><linearGradient id="v-sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7fd0f0"/><stop offset="1" stop-color="#3fa4d8"/></linearGradient></defs>
   <rect width="604" height="800" fill="url(#v-grass)"/><rect width="604" height="120" fill="url(#v-sky)"/>
   <circle cx="530" cy="46" r="22" fill="#ffe27a"/><circle cx="530" cy="46" r="30" fill="#ffe27a" opacity=".3"/>
   <g class="v-cloud"><ellipse cx="110" cy="40" rx="30" ry="11" fill="#fff"/><ellipse cx="128" cy="33" rx="18" ry="11" fill="#fff"/></g>
@@ -1426,6 +1447,7 @@ function villageSVG(lv){
     .forEach(([x,y,s],i)=>o+=vTree(x,y,s,i%3===0?"#4fa64a":i%3===1?"#6cc05a":"#58b35a"));
   [[60,270,"#ff8fb6"],[240,380,"#ffd23f"],[372,388,"#a77bff"],[520,300,"#ff8fb6"],[80,560,"#ffd23f"],[530,560,"#ff6b8a"],[250,620,"#a77bff"],[360,640,"#ffd23f"],[200,250,"#ff6b8a"],[420,560,"#ff8fb6"]]
     .forEach(([x,y,c])=>o+=vFlower(x,y,c)+vFlower(x+9,y+4,c));
+  o+=VBLD.pier(286,752);
   ZONES.forEach(z=>{const [x,y]=z.pos,lock=lv<z.lv;
     o+=`<g class="v-zone${lock?" locked":""}" data-z="${z.id}" tabindex="0" role="button" aria-label="${z.name}${lock?`（Lv${z.lv} 解鎖）`:""}">`+
       `<rect class="v-hit" x="${x-(z.small?58:84)}" y="${y-(z.id==="tower"||z.id==="school"||z.id==="castle"?150:z.small?72:108)}" width="${z.small?116:168}" height="${(z.id==="tower"||z.id==="school"||z.id==="castle"?150:z.small?72:108)+46}" rx="20" fill="transparent"/>`+
@@ -1539,19 +1561,33 @@ function ModeStep(z){
 function Locked(z){
   const p=P(),lv=lvOf(p.xp),need=lvTotal(z.lv)-p.xp;
   return h("section",{class:"panel z-locked"},ZoneHead(z,`${z.name}要 Lv${z.lv} 才能進來喔！`),
-    h("p",{text:`你現在是 Lv${lv}，再練習大約 ${need} 分鐘就能解鎖。去單字學校或挑戰競技場練習吧！`}),
-    h("div",{class:"row"},h("button",{class:"btn primary",text:"去單字學校",onclick:()=>go("school")}),h("button",{class:"btn",text:"回村莊地圖",onclick:()=>go(null)})))}
+    h("p",{text:`你現在是 Lv${lv}，再練習大約 ${need} 分鐘就能解鎖。去魔法訓練站或挑戰競技場練習吧！`}),
+    h("div",{class:"row"},h("button",{class:"btn primary",text:"去魔法訓練站",onclick:()=>go("school")}),h("button",{class:"btn",text:"回村莊地圖",onclick:()=>go(null)})))}
 
 function Tower(){
-  const p=P(),lv=lvOf(p.xp);
+  const p=P(),lv=lvOf(p.xp);fixGarden(p);const gd=p.garden;
+  const mine=ITEMS.filter(i=>p.owned.includes(i.id)&&!STARTER.includes(i.id)&&!/-none$/.test(i.id));
+  const rare=mine.filter(i=>["SR","SSR","UR"].includes(i.r));
+  const thumb=it=>h("div",{class:"bp-item r-"+it.r},Av(Object.assign({},p.wear,{[it.slot]:it.id}),"av",it.name),h("span",{text:it.name}));
+  const pets=[...new Set(gd.pets.map(x=>x.sp))],crops=GSP.filter(s=>s.type==="plant"&&gd.got[s.id]);
   const rows=[];for(let n=2;n<=20;n++){const zs=ZONES.filter(z=>z.lv===n).map(z=>"解鎖"+z.name),t=TITLES.find(x=>x[0]===n);
     rows.push(h("li",{class:n<=lv?"got":""},h("span",{class:"tw-lv",text:`Lv${n}`}),h("span",{class:"tw-need",text:`${lvTotal(n)} 分鐘`}),
       h("span",{class:"tw-gift",text:["抽獎券 1 張",n%5===0?"稀有造型 1 件":null,t?`稱號「${t[1]}」`:null,...zs].filter(Boolean).join("、")})))}
+  const sec=(title,kids,empty)=>h("section",{class:"panel bp-sec"},h("h3",{text:title}),...(kids&&kids.length?kids:[h("p",{class:"muted",style:"margin:0",text:empty})]));
   return h("div",{class:"z-stack"},
     LevelCard(p,true),
+    sec("背包裡的寶物",[h("div",{class:"bp-res"},
+        h("span",{},h("b",{text:p.points}),"點數"),h("span",{},h("b",{text:p.tickets}),"抽獎券"),
+        h("span",{},h("b",{text:gd.sun||0}),"陽光"),h("span",{},h("b",{text:mine.length}),"件造型"))]),
+    sec("我的稱號",[h("div",{class:"bp-titles"},...TITLES.map(([n,t])=>h("span",{class:"bp-title"+(lv>=n?" on":""),text:lv>=n?t:`Lv${n} ???`})))]),
+    sec(`稀有造型（${rare.length}）`,rare.length?[h("div",{class:"bp-items"},...rare.map(thumb))]:null,"還沒有稀有造型。每升 5 級就送一件，也可以去樂透屋試試手氣！"),
+    sec(`所有造型（${mine.length}）`,mine.length?[h("div",{class:"bp-items"},...mine.map(thumb)),h("button",{class:"btn",style:"align-self:flex-start",text:"去造型沙龍換裝",onclick:()=>go("style")})]:null,"去造型沙龍用點數換新造型吧！"),
+    sec(`寵物和收成（${pets.length+crops.length}）`,pets.length+crops.length?[h("div",{class:"g-books"},
+      ...pets.map(id=>h("div",{class:"g-book"},h("span",{class:"g-artbox",html:gPetArt(id,"g-art sm")}),h("b",{text:GSPI[id].name}),h("span",{class:"g-en"},GSPI[id].en,spk(GSPI[id].en)))),
+      ...crops.map(sp=>h("div",{class:"g-book"},h("span",{class:"g-artbox",html:gArt(sp.id,4,"g-art sm")}),h("b",{text:`${sp.name} ×${gd.got[sp.id]}`}),h("span",{class:"g-en"},sp.en,spk(sp.en)))))]:null,"去開心農場把種子和蛋養大，就會放進背包！"),
     h("section",{class:"panel"},h("h3",{text:"怎麼升級？"}),
-      h("p",{style:"margin:0",text:"在單字學校學習、在挑戰競技場做檢測、在句型城堡練習，每練習 1 分鐘得到 1 點經驗值。要有在作答或操作才會算，開著不動不算喔！"})),
-    h("section",{class:"panel"},h("h3",{text:"等級獎勵"}),h("ol",{class:"tw-list"},...rows)))}
+      h("p",{style:"margin:0",text:"在魔法訓練站學習、在挑戰競技場做檢測、在句型騎士城練習，每練習 1 分鐘得到 1 點經驗值。要有在作答或操作才會算，開著不動不算喔！"})),
+    h("details",{class:"panel bp-more"},h("summary",{text:"看所有等級獎勵"}),h("ol",{class:"tw-list"},...rows)))}
 function LevelCard(p,big){
   fixLevel(p);const lv=lvOf(p.xp),cur=lvTotal(lv),nxt=lvTotal(lv+1),pct=lv>=LV_MAX?100:Math.round((p.xp-cur)/(nxt-cur)*100);
   const todayMin=p.xpDay.d===today()?p.xpDay.n:0;
@@ -1560,7 +1596,7 @@ function LevelCard(p,big){
       h("div",{class:"lv-who"},h("b",{text:p.name}),h("span",{class:"lv-chip",text:`Lv${lv} ${titleOf(lv)}`}))),
     h("div",{class:"lv-bar","aria-label":`經驗值 ${pct}%`},h("span",{style:`width:${pct}%`})),
     h("div",{class:"lv-meta"},h("span",{text:lv>=LV_MAX?"已經是最高等級！":`再練習 ${nxt-p.xp} 分鐘升到 Lv${lv+1}`}),h("span",{text:`今天練習 ${todayMin} 分鐘`})),
-    h("div",{class:"lv-stats"},h("span",{},h("b",{text:p.points}),"點數"),h("span",{},h("b",{text:p.tickets}),"抽獎券"),h("span",{},h("b",{text:p.xp}),"總練習分鐘")))}
+    big?null:h("div",{class:"lv-stats"},h("span",{},h("b",{text:p.points}),"點數"),h("span",{},h("b",{text:p.tickets}),"抽獎券"),h("span",{},h("b",{text:p.xp}),"總練習分鐘")))}
 
 function VillageHome(){
   const p=P(),lv=lvOf(p.xp),cs=curSet(),g=GRADES.find(x=>x.id===S.grade);
@@ -1732,8 +1768,7 @@ function EmptyGrade(){
   return h("section",{class:"panel empty"},
     h("span",{class:"badge",text:g.id}),
     h("h2",{text:`${g.name}的單字還沒加進來`}),
-    h("p",{class:"muted",text:"可以請老師加入內建課別，或到「單字集」分頁自己匯入。"}),
-    h("div",{class:"row",style:"justify-content:center"},h("button",{class:"btn primary",text:"去匯入單字",onclick:()=>{tab="sets";render()}})))}
+    h("p",{class:"muted",text:"請老師把這個年級的單字加進來，再回來練習吧！"}))}
 document.querySelectorAll("nav.tabs-old button").forEach(b=>b.onclick=()=>{
   if(quiz&&!quiz.done&&b.dataset.tab!=="quiz"&&!confirmLeave("tab-"+b.dataset.tab))return;
   if(b.dataset.tab!=="quiz"&&quiz&&!quiz.done)quiz=null;
@@ -2647,8 +2682,10 @@ function tLoad(){
 const fmtAgo=t=>{if(!t)return "從未";const d=Math.floor((Date.now()-t)/864e5);return d<1?"今天":d<2?"昨天":`${d} 天前`};
 function TeacherApp(){
   const wrap=h("div",{class:"teacher"});
+  if(T.post)return h("div",{class:"z-stack"},h("div",{class:"row spread"},h("h2",{text:"單字郵局（老師專用）"}),h("button",{class:"btn",text:"回老師後台",onclick:()=>{T.post=false;render()}})),
+    h("p",{class:"note",text:"在這裡匯入的單字集只會存在這台裝置的瀏覽器裡，學生看不到。要讓全班都能練習，請把單字表傳給 Claude 加進網站。"}),Sets());
   const top=h("div",{class:"row spread"},h("h2",{text:"老師後台"}),
-    h("div",{class:"row"},T.data?h("button",{class:"btn",text:"重新整理",disabled:T.busy,onclick:tLoad}):null,
+    h("div",{class:"row"},h("button",{class:"btn",text:"單字郵局",onclick:()=>{T.post=true;render()}}),T.data?h("button",{class:"btn",text:"重新整理",disabled:T.busy,onclick:tLoad}):null,
       T.data?h("button",{class:"btn",text:"登出",onclick:()=>{T={...T,pw:"",data:null};try{sessionStorage.removeItem("vocab-tpw")}catch(e){};render()}}):null,
       h("button",{class:"btn",text:"回學生頁面",onclick:()=>{history.replaceState(null,"",location.pathname);render()}})));
   if(!CLOUD_ON())return h("section",{class:"panel"},top,h("p",{class:"note",text:"老師後台需要在 GitHub 網站版（github.io）並開啟雲端功能才能使用。"}));

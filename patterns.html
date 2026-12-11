@@ -713,6 +713,21 @@ span.crumb{color:var(--ink);text-decoration:none;cursor:default}
 @media (max-width:520px){.g-cards,.s-cards,.m-cards{grid-template-columns:repeat(2,1fr);gap:10px}.z-card{padding:12px 8px}.z-card b{font-size:1.05rem}
   .gc-num{width:52px;height:52px;font-size:1.4rem}.v-wrap{border-radius:20px;border-width:3px}.z-bubble span{font-size:.95rem}.tw-list li{grid-template-columns:48px 1fr;}.tw-gift{grid-column:1/-1}}
 @media (prefers-reduced-motion:reduce){.v-cloud,.v-twinkle,.lv-burst svg{animation:none}}
+
+.bp-res{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;text-align:center;font-size:.8rem;color:var(--muted)}
+.bp-res span{background:var(--sunk);border-radius:14px;padding:8px 4px;display:flex;flex-direction:column}
+.bp-res b{font:800 1.3rem "Baloo 2",var(--body);color:var(--ink)}
+.bp-titles{display:flex;flex-wrap:wrap;gap:8px}
+.bp-title{border-radius:999px;padding:4px 12px;background:var(--sunk);color:var(--muted);font-weight:700;font-size:.88rem}
+.bp-title.on{background:var(--sun);color:#3b2a1e}
+.bp-items{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:8px}
+.bp-item{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:.78rem;text-align:center;background:var(--sunk);border-radius:14px;padding:6px 4px;border:2px solid transparent}
+.bp-item .av{width:60px;height:60px}.bp-item .av svg{width:100%;height:100%}
+.bp-item.r-SR{border-color:#ffd23f}.bp-item.r-SSR{border-color:#ff8fb6}.bp-item.r-UR{border-color:#a77bff}
+.bp-sec{gap:10px}.bp-sec h3,.bp-more summary{margin:0;font-family:var(--round);font-weight:400;font-size:1.1rem}
+.bp-more summary{cursor:pointer}.bp-more[open] summary{margin-bottom:10px}
+.v-boat{animation:g-bob 3s ease-in-out infinite}
+@media (max-width:520px){.bp-res{grid-template-columns:repeat(2,1fr)}}
 </style>
 <style>
 .grades.g3{grid-template-columns:repeat(3,1fr)}
@@ -769,7 +784,7 @@ input,select,textarea{font:inherit}
   <header>
     <div class="brand">
       <span class="logo" aria-hidden="true">Ss</span>
-      <div class="brand-text"><h1>句型練習站</h1><span>看懂句型、填空改寫，把句子說對寫對</span></div>
+      <div class="brand-text"><h1>句型騎士城</h1><span>看懂句型、填空改寫，把句子說對寫對</span></div>
     </div>
     <div class="row" style="position:relative;gap:10px;flex-wrap:wrap;justify-content:flex-end">
       <div class="me-plain" id="me"></div>
@@ -1033,7 +1048,7 @@ function Results(){
   return h("section",{class:"panel"},
     h("h2",{text:quiz.right===n?"全部答對，太強了！":ratio>=.6?"做得好！繼續保持":"再練一下，下次會更好"}),
     h("div",{class:"row",style:"align-items:baseline;gap:14px"},h("span",{class:"score-big",text:quiz.score}),h("span",{class:"muted",text:`/ ${quiz.max} 點 · 答對 ${quiz.right} / ${n} 題`})),
-    quiz.right?h("p",{style:"margin:0;font-weight:700;color:#a8650a",text:`獲得 ${quiz.right} 個陽光，回到單字練習站的「農場」就能澆水、孵蛋！`}):null,
+    quiz.right?h("p",{style:"margin:0;font-weight:700;color:#a8650a",text:`獲得 ${quiz.right} 個陽光，回動物村莊的「開心農場」就能澆水、孵蛋！`}):null,
     h("p",{style:"margin:0",text:quiz.tickets?`獲得 ${quiz.tickets} 張抽獎券，回到單字練習站就能抽獎！`:"答對一半以上就能拿到抽獎券，再試一次吧！"}),
     quiz.wrongs.length?h("div",{style:"display:flex;flex-direction:column;gap:8px"},h("h3",{text:"答錯的題目"}),
       h("ul",{class:"wrong-list"},...quiz.wrongs.map(({q})=>h("li",{},h("span",{class:"small muted",text:`${QT[q.k].name}・句型 ${q.pid}`}),

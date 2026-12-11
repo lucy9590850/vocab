@@ -56,7 +56,7 @@ input,select,textarea{font:inherit}
   <header>
     <div class="brand">
       <span class="logo" aria-hidden="true">Ss</span>
-      <div class="brand-text"><h1>句型練習站</h1><span>看懂句型、填空改寫，把句子說對寫對</span></div>
+      <div class="brand-text"><h1>句型騎士城</h1><span>看懂句型、填空改寫，把句子說對寫對</span></div>
     </div>
     <div class="row" style="position:relative;gap:10px;flex-wrap:wrap;justify-content:flex-end">
       <div class="me-plain" id="me"></div>
@@ -320,7 +320,7 @@ function Results(){
   return h("section",{class:"panel"},
     h("h2",{text:quiz.right===n?"全部答對，太強了！":ratio>=.6?"做得好！繼續保持":"再練一下，下次會更好"}),
     h("div",{class:"row",style:"align-items:baseline;gap:14px"},h("span",{class:"score-big",text:quiz.score}),h("span",{class:"muted",text:`/ ${quiz.max} 點 · 答對 ${quiz.right} / ${n} 題`})),
-    quiz.right?h("p",{style:"margin:0;font-weight:700;color:#a8650a",text:`獲得 ${quiz.right} 個陽光，回到單字練習站的「農場」就能澆水、孵蛋！`}):null,
+    quiz.right?h("p",{style:"margin:0;font-weight:700;color:#a8650a",text:`獲得 ${quiz.right} 個陽光，回動物村莊的「開心農場」就能澆水、孵蛋！`}):null,
     h("p",{style:"margin:0",text:quiz.tickets?`獲得 ${quiz.tickets} 張抽獎券，回到單字練習站就能抽獎！`:"答對一半以上就能拿到抽獎券，再試一次吧！"}),
     quiz.wrongs.length?h("div",{style:"display:flex;flex-direction:column;gap:8px"},h("h3",{text:"答錯的題目"}),
       h("ul",{class:"wrong-list"},...quiz.wrongs.map(({q})=>h("li",{},h("span",{class:"small muted",text:`${QT[q.k].name}・句型 ${q.pid}`}),
