@@ -620,6 +620,99 @@ nav button{white-space:nowrap}
 @media (max-width:520px){.g-row{gap:6px}.g-slot{padding:6px 4px 8px;border-radius:14px}.g-slot .btn{font-size:.78rem;padding:7px 4px}.g-rar{font-size:.66rem}.g-prog .small{font-size:.66rem}}
 @media (max-width:440px){nav{gap:2px;padding:4px}nav button{padding:8px 2px;font-size:.9rem}}
 @media (prefers-reduced-motion:reduce){.g-sway,.g-wobble,.g-bob,.g-glow,.g-sunicon{animation:none}}
+
+/* 動物村莊 */
+body[data-route="map"] .app{max-width:1060px}
+.crumbs{display:flex;align-items:center;gap:6px;flex-wrap:wrap;background:var(--surface);border:2px solid var(--line);border-radius:999px;padding:5px 12px 5px 5px;font-size:.92rem;align-self:flex-start;max-width:100%}
+.crumb-home{width:34px;height:34px;border-radius:50%;border:0;background:var(--sun);color:#3b2a1e;display:grid;place-items:center;cursor:pointer;flex:none}
+.crumb-home svg{width:18px;height:18px}
+.crumb{font:inherit;border:0;background:none;color:var(--accent);font-weight:700;cursor:pointer;padding:4px 2px;text-decoration:underline;text-underline-offset:3px}
+span.crumb{color:var(--ink);text-decoration:none;cursor:default}
+.crumb-sep{color:var(--muted)}
+.z-stack{display:flex;flex-direction:column;gap:14px}
+.z-head{display:flex;align-items:flex-end;gap:10px}
+.z-mascot{flex:none;display:block;filter:drop-shadow(0 3px 0 rgba(0,0,0,.08))}
+.z-mascot svg{display:block}
+.z-bubble{position:relative;background:#fff;border:2px solid var(--line);border-radius:20px;padding:10px 16px;display:flex;flex-direction:column;gap:2px;margin-bottom:14px;box-shadow:0 3px 0 var(--line)}
+.z-bubble::before{content:"";position:absolute;left:-10px;bottom:12px;width:16px;height:16px;background:#fff;border-left:2px solid var(--line);border-bottom:2px solid var(--line);transform:rotate(45deg)}
+.z-bubble b{font-family:var(--round);font-weight:400;color:var(--accent);font-size:.9rem}
+.z-bubble span{font-size:1.05rem}
+.z-grid{display:grid;gap:12px}
+.g-cards{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+.s-cards{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+.m-cards{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+.z-card{font:inherit;cursor:pointer;border:2px solid var(--line);background:var(--surface);color:var(--ink);border-radius:22px;padding:16px 12px;display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;
+  box-shadow:0 5px 0 var(--line);transition:transform .15s,box-shadow .15s}
+.z-card:hover:not(:disabled){transform:translateY(-3px);box-shadow:0 8px 0 var(--line)}
+.z-card:active:not(:disabled){transform:translateY(2px);box-shadow:0 2px 0 var(--line)}
+.z-card:disabled{opacity:.5;cursor:default}
+.z-card b{font-family:var(--round);font-weight:400;font-size:1.2rem}
+.z-card small{color:var(--muted)}
+.gcard{--c:var(--accent);border-color:color-mix(in srgb,var(--c) 45%,#fff);box-shadow:0 5px 0 color-mix(in srgb,var(--c) 45%,#fff)}
+.gcard[data-g="7"]{--c:var(--g7)}.gcard[data-g="8"]{--c:var(--g8)}.gcard[data-g="9"]{--c:var(--g9)}.gcard[data-g="1200"]{--c:var(--g12)}.gcard[data-g="exam"]{--c:var(--gex)}
+.gc-num{width:64px;height:64px;border-radius:50%;background:var(--c);color:#fff;display:grid;place-items:center;font:800 1.7rem "Baloo 2",var(--body);box-shadow:inset 0 -5px 0 rgba(0,0,0,.15);margin-bottom:4px}
+.gcard:nth-child(4) .gc-num{font-size:1.15rem}
+.scard{position:relative;padding-top:20px}
+.sc-no{width:46px;height:46px;border-radius:14px;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;font:800 1.4rem "Baloo 2",var(--body);margin-bottom:4px}
+.scard.all .sc-no{background:var(--sun);color:#7a4a0a}
+.scard.last{border-color:var(--accent)}
+.scard.last::after{content:"上次";position:absolute;top:8px;right:10px;font-size:.72rem;font-weight:700;color:var(--accent)}
+.sc-best{font-size:.78rem;font-weight:700;color:var(--gold);background:var(--gold-soft);border-radius:999px;padding:1px 8px}
+.mc-art svg{width:72px;height:72px}
+.z-school .learn-tabs{display:none}
+.v-home{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:18px;align-items:start}
+.v-main{display:flex;flex-direction:column;gap:6px}
+.v-hint{margin:0;text-align:center;font-family:var(--round);color:var(--muted)}
+.v-wrap{border-radius:28px;overflow:hidden;border:4px solid #fff;box-shadow:0 6px 0 var(--line),0 10px 30px rgba(80,60,20,.12);background:#bfe48f}
+.village{display:block;width:100%;height:auto}
+.village text{font-family:var(--round),var(--body),sans-serif}
+.v-zone{cursor:pointer;outline:none}
+.v-zone .v-bld{transition:transform .2s;transform-box:fill-box;transform-origin:50% 100%}
+.v-zone:hover .v-bld,.v-zone:focus-visible .v-bld{transform:translateY(-4px) scale(1.03)}
+.v-zone:focus-visible .v-sign rect{stroke:var(--accent);stroke-width:4}
+.v-zone.locked .v-bld{filter:grayscale(.85) brightness(1.05);opacity:.75}
+.v-zone.locked{cursor:not-allowed}
+.v-cloud{animation:v-drift 30s linear infinite alternate}.v-cloud2{animation-duration:40s}
+@keyframes v-drift{to{transform:translateX(50px)}}
+.v-twinkle{transform-box:fill-box;transform-origin:center;animation:v-tw 2s ease-in-out infinite}
+@keyframes v-tw{50%{transform:scale(1.25)}}
+.v-side{display:flex;flex-direction:column;gap:14px;position:sticky;top:12px}
+.v-cont{flex-direction:row;justify-content:flex-start;text-align:left;padding:10px 14px;gap:10px}
+.v-cont small{display:block}.v-cont b{font-size:1.05rem}
+.lv-box{gap:10px}
+.lv-top{display:flex;align-items:center;gap:12px}
+.lv-av{width:64px;height:64px;flex:none}.lv-av svg{width:100%;height:100%}
+.lv-who{display:flex;flex-direction:column;gap:4px;min-width:0}.lv-who b{font-family:var(--round);font-weight:400;font-size:1.25rem}
+.lv-chip{align-self:flex-start;background:var(--sun);color:#3b2a1e;font-weight:800;border-radius:999px;padding:2px 12px;font-size:.9rem}
+.lv-bar{height:14px;border-radius:999px;background:var(--sunk);overflow:hidden;box-shadow:inset 0 2px 0 rgba(0,0,0,.06)}
+.lv-bar span{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#ffd23f,#ff9b2f);transition:width .6s}
+.lv-meta{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:.82rem;color:var(--muted)}
+.lv-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;text-align:center;font-size:.78rem;color:var(--muted)}
+.lv-stats span{background:var(--sunk);border-radius:14px;padding:6px 4px;display:flex;flex-direction:column}
+.lv-stats b{font:800 1.2rem "Baloo 2",var(--body);color:var(--ink)}
+.lv-box.big .lv-av{width:84px;height:84px}
+.tw-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.tw-list li{display:grid;grid-template-columns:56px 76px 1fr;gap:8px;align-items:center;background:var(--sunk);border-radius:12px;padding:8px 10px;font-size:.9rem}
+.tw-list li.got{background:var(--ok-soft)}
+.tw-list li.got .tw-lv::after{content:" ✓";color:var(--ok)}
+.tw-lv{font:800 1rem "Baloo 2",var(--body)}.tw-need{color:var(--muted);font-size:.8rem}
+.me-lv{display:flex;align-items:center;gap:6px}
+.me-lv i{font-style:normal;font-weight:800;font-family:"Baloo 2",var(--body);background:#fff;border-radius:999px;padding:0 8px;font-size:.8rem}
+.me-lvbar{width:70px;height:7px;border-radius:999px;background:rgba(255,255,255,.55);overflow:hidden}.me-lvbar span{display:block;height:100%;background:#ff7a1a;border-radius:999px}
+.lv-pop{position:fixed;inset:0;background:rgba(40,25,10,.45);display:grid;place-items:center;z-index:60;padding:20px;animation:lv-in .25s}
+@keyframes lv-in{from{opacity:0}}
+.lv-card{background:#fffaf0;border-radius:28px;padding:22px 24px;max-width:340px;width:100%;text-align:center;display:flex;flex-direction:column;align-items:center;gap:8px;box-shadow:0 10px 0 rgba(0,0,0,.12);animation:lv-pop .45s cubic-bezier(.2,1.6,.4,1)}
+@keyframes lv-pop{from{transform:scale(.6)}}
+.lv-burst svg{width:150px;height:150px;animation:g-spin 18s linear infinite}
+.lv-card h2{margin:0;font-family:var(--round);font-weight:400;font-size:1.8rem}
+.lv-title{margin:0;font-weight:800;color:var(--gold)}
+.lv-gifts{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:4px;width:100%}
+.lv-gifts li{background:#fff;border-radius:12px;padding:6px 10px;border:2px solid var(--line)}
+.z-locked p{margin:0}
+@media (max-width:860px){.v-home{grid-template-columns:1fr}.v-side{position:static}}
+@media (max-width:520px){.g-cards,.s-cards,.m-cards{grid-template-columns:repeat(2,1fr);gap:10px}.z-card{padding:12px 8px}.z-card b{font-size:1.05rem}
+  .gc-num{width:52px;height:52px;font-size:1.4rem}.v-wrap{border-radius:20px;border-width:3px}.z-bubble span{font-size:.95rem}.tw-list li{grid-template-columns:48px 1fr;}.tw-gift{grid-column:1/-1}}
+@media (prefers-reduced-motion:reduce){.v-cloud,.v-twinkle,.lv-burst svg{animation:none}}
 </style>
 <style>
 .grades.g3{grid-template-columns:repeat(3,1fr)}
@@ -680,7 +773,7 @@ input,select,textarea{font:inherit}
     </div>
     <div class="row" style="position:relative;gap:10px;flex-wrap:wrap;justify-content:flex-end">
       <div class="me-plain" id="me"></div>
-      <a class="back-link" id="backLink" href="./">← 單字練習站</a>
+      <a class="back-link" id="backLink" href="./">← 回動物村莊</a>
     </div>
   </header>
   <div class="grades g3" id="gradeBar" role="tablist" aria-label="選擇年級"></div>
@@ -737,7 +830,7 @@ const CLOUD={url:"https://script.google.com/macros/s/AKfycbz7_x5_evFDC67VHQZtVzK
 const CLOUD_ON=()=>!!CLOUD.url&&/\.github\.io$/i.test(location.hostname);
 const cloudGet=params=>fetch(CLOUD.url+"?"+new URLSearchParams(params)).then(r=>r.json());
 const cloudPost=obj=>fetch(CLOUD.url,{method:"POST",body:JSON.stringify(obj)}).then(r=>r.json());
-const PKEYS=["points","earned","tickets","owned","wear","art","best","review","log","claimed","created","quizCount","rpsPaid","rpsDay","matchBest","matchDay","tasksDone","patBest","garden"];
+const PKEYS=["points","earned","tickets","owned","wear","art","best","review","log","claimed","created","quizCount","rpsPaid","rpsDay","matchBest","matchDay","tasksDone","patBest","garden","xp","xpSec","lvSeen","xpDay","xpAdd"];
 function packProfile(p){const d={};PKEYS.forEach(k=>d[k]=p[k]);d.log=(p.log||[]).slice(0,20).map(e=>{const x=Object.assign({},e);delete x.report;return x});return d}
 let syncTimer=null;
 function scheduleSync(){if(!CLOUD_ON())return;const p=P();if(!p||!p.pinH)return;clearTimeout(syncTimer);syncTimer=setTimeout(syncUp,2500)}
@@ -957,6 +1050,12 @@ function logResult(){
     mode:quiz.filter==="all"||quiz.filter==="retry"?"句型練習":"句型・"+QT[quiz.filter].name,
     score:quiz.score,max:quiz.max,right:quiz.right,n:quiz.qs.length,wrong:quiz.wrongs.map(w=>`${w.q.pid} ${QT[w.q.k].name}：${answerText(w.q)}`.slice(0,80)),task:""}}).catch(()=>{})}
 
+/* 練習時間經驗值：作答中、有在操作，每 1 分鐘 = 1 點（升級獎勵回到單字站時發放） */
+let lastAct=Date.now();
+["pointerdown","keydown","touchstart"].forEach(ev=>addEventListener(ev,()=>{lastAct=Date.now()},{passive:true,capture:true}));
+setInterval(()=>{const p=P();if(!p||document.visibilityState!=="visible"||!(quiz&&!quiz.done)||Date.now()-lastAct>60000)return;
+  p.xpSec=(+p.xpSec||0)+15;
+  if(p.xpSec>=60){p.xpSec-=60;if(typeof p.xp==="number")p.xp+=1;else p.xpAdd=(+p.xpAdd||0)+1;const d=today();if(!p.xpDay||p.xpDay.d!==d)p.xpDay={d,n:0};p.xpDay.n+=1;save()}},15000);
 render();
 if(P())syncDown();
 </script>

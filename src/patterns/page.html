@@ -60,7 +60,7 @@ input,select,textarea{font:inherit}
     </div>
     <div class="row" style="position:relative;gap:10px;flex-wrap:wrap;justify-content:flex-end">
       <div class="me-plain" id="me"></div>
-      <a class="back-link" id="backLink" href="./">← 單字練習站</a>
+      <a class="back-link" id="backLink" href="./">← 回動物村莊</a>
     </div>
   </header>
   <div class="grades g3" id="gradeBar" role="tablist" aria-label="選擇年級"></div>
@@ -117,7 +117,7 @@ const CLOUD={url:"https://script.google.com/macros/s/AKfycbz7_x5_evFDC67VHQZtVzK
 const CLOUD_ON=()=>!!CLOUD.url&&/\.github\.io$/i.test(location.hostname);
 const cloudGet=params=>fetch(CLOUD.url+"?"+new URLSearchParams(params)).then(r=>r.json());
 const cloudPost=obj=>fetch(CLOUD.url,{method:"POST",body:JSON.stringify(obj)}).then(r=>r.json());
-const PKEYS=["points","earned","tickets","owned","wear","art","best","review","log","claimed","created","quizCount","rpsPaid","rpsDay","matchBest","matchDay","tasksDone","patBest","garden"];
+const PKEYS=["points","earned","tickets","owned","wear","art","best","review","log","claimed","created","quizCount","rpsPaid","rpsDay","matchBest","matchDay","tasksDone","patBest","garden","xp","xpSec","lvSeen","xpDay","xpAdd"];
 function packProfile(p){const d={};PKEYS.forEach(k=>d[k]=p[k]);d.log=(p.log||[]).slice(0,20).map(e=>{const x=Object.assign({},e);delete x.report;return x});return d}
 let syncTimer=null;
 function scheduleSync(){if(!CLOUD_ON())return;const p=P();if(!p||!p.pinH)return;clearTimeout(syncTimer);syncTimer=setTimeout(syncUp,2500)}
@@ -337,6 +337,12 @@ function logResult(){
     mode:quiz.filter==="all"||quiz.filter==="retry"?"句型練習":"句型・"+QT[quiz.filter].name,
     score:quiz.score,max:quiz.max,right:quiz.right,n:quiz.qs.length,wrong:quiz.wrongs.map(w=>`${w.q.pid} ${QT[w.q.k].name}：${answerText(w.q)}`.slice(0,80)),task:""}}).catch(()=>{})}
 
+/* 練習時間經驗值：作答中、有在操作，每 1 分鐘 = 1 點（升級獎勵回到單字站時發放） */
+let lastAct=Date.now();
+["pointerdown","keydown","touchstart"].forEach(ev=>addEventListener(ev,()=>{lastAct=Date.now()},{passive:true,capture:true}));
+setInterval(()=>{const p=P();if(!p||document.visibilityState!=="visible"||!(quiz&&!quiz.done)||Date.now()-lastAct>60000)return;
+  p.xpSec=(+p.xpSec||0)+15;
+  if(p.xpSec>=60){p.xpSec-=60;if(typeof p.xp==="number")p.xp+=1;else p.xpAdd=(+p.xpAdd||0)+1;const d=today();if(!p.xpDay||p.xpDay.d!==d)p.xpDay={d,n:0};p.xpDay.n+=1;save()}},15000);
 render();
 if(P())syncDown();
 </script>
