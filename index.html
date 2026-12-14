@@ -1453,7 +1453,7 @@ function villageSVG(lv){
   let o=`<svg class="village" viewBox="0 0 ${W} ${H}" role="img" aria-label="動物村莊地圖">
   <defs><linearGradient id="v-bag" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".6"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>
   <rect width="${W}" height="${H}" fill="#a9d96a"/><image href="art/map.webp" x="0" y="0" width="${W}" height="${H}" preserveAspectRatio="xMidYMid slice"/>`;
-  const road="M302 272 C250 330 180 360 150 344 M302 272 C356 330 430 352 452 336 M302 262 V672 M302 410 C232 440 164 490 142 540 M302 410 C376 440 446 482 462 532 M302 672 C240 706 172 730 126 776 M302 672 C366 706 434 730 480 776 M302 672 V820";
+  const road="M302 262 C266 300 338 350 302 410 C262 468 346 520 304 572 C272 614 330 640 302 672 M298 318 C256 352 236 296 196 340 C176 362 166 368 150 352 M306 318 C348 352 372 296 412 338 C432 360 440 364 452 342 M302 410 C252 404 248 470 206 494 C182 508 162 524 142 540 M302 410 C352 404 360 470 402 494 C426 508 446 522 462 532 M302 672 C254 654 238 726 196 738 C164 748 144 756 126 776 M302 672 C350 654 372 726 416 738 C446 748 466 756 480 776 M302 672 C334 716 268 768 300 822";
   o+=`<path d="${road}" stroke="#e9d3a2" stroke-opacity=".9" stroke-width="24" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`+
      `<path d="${road}" stroke="#f8ecd0" stroke-width="15" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`+
      `<path d="${road}" stroke="#e9d3a2" stroke-width="5" fill="none" stroke-linecap="round" stroke-dasharray="1 16" opacity=".8"/>`;
