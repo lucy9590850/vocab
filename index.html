@@ -1441,19 +1441,19 @@ const ZONES=[
 const ZONE=Object.fromEntries(ZONES.map(z=>[z.id,z]));
 
 /* ChatGPT 畫的插圖（在 art/ 資料夾）：有圖的建築用圖片，還沒有的用原本的向量圖 */
-const VIMG={school:{src:"art/b-school.webp",w:196,r:395/440},castle:{src:"art/b-castle.webp",w:196,r:397/440},tower:{src:"art/b-bag.webp",w:164,r:407/440}};
+const VIMG={school:{src:"art/b-school.webp",w:196,r:395/440},castle:{src:"art/b-castle.webp",w:196,r:397/440},tower:{src:"art/b-bag.webp",w:164,r:407/440},arena:{src:"art/b-arena.webp",w:184,r:405/440},style:{src:"art/b-salon.webp",w:170,r:398/440},plaza:{src:"art/b-plaza.webp",w:178,r:397/440},farm:{src:"art/b-farm.webp",w:180,r:393/440},draw:{src:"art/b-lotto.webp",w:156,r:445/440}};
 /* 村長（ChatGPT 畫的），[寬,高] 是圖檔像素 */
 const MIMG={owl:[280,317],fox:[280,340],bear:[280,403],lion:[280,381],cat:[280,356],dog:[280,282],rabbit:[280,377],raccoon:[280,307]};
 function vMayor(kind,x,y,hgt=64){const m=MIMG[kind];if(!m)return vAnimal(kind,x,y,1.05);const w=Math.round(hgt*m[0]/m[1]);
   return `<ellipse cx="${x}" cy="${y}" rx="${w*.36}" ry="4" fill="#000" opacity=".16"/><image href="art/m-${kind}.webp" x="${x-w/2}" y="${y-hgt}" width="${w}" height="${hgt}"/>`}
-const VPOS={tower:[302,250],school:[150,336],castle:[452,328],arena:[142,505],style:[462,497],plaza:[302,642],farm:[132,744],draw:[476,744]};
-const VAP={tower:[-84,4],school:[-104,10],castle:[-104,10]};
+const VPOS={tower:[302,250],school:[150,336],castle:[452,328],arena:[142,532],style:[462,524],plaza:[302,672],farm:[126,770],draw:[480,770]};
+const VAP={tower:[-84,4],school:[-104,10],castle:[-104,10],arena:[104,8],style:[-98,8],plaza:[-62,-2],farm:[104,6],draw:[-92,6]};
 function villageSVG(lv){
   const W=604,H=906;
   let o=`<svg class="village" viewBox="0 0 ${W} ${H}" role="img" aria-label="動物村莊地圖">
   <defs><linearGradient id="v-bag" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".6"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>
   <rect width="${W}" height="${H}" fill="#a9d96a"/><image href="art/map.webp" x="0" y="0" width="${W}" height="${H}" preserveAspectRatio="xMidYMid slice"/>`;
-  const road="M302 272 C250 330 180 360 150 344 M302 272 C356 330 430 352 452 336 M302 262 V642 M302 402 C232 432 164 470 142 512 M302 402 C376 432 446 462 462 504 M302 642 C240 680 172 704 132 750 M302 642 C366 680 434 704 476 750 M302 642 V820";
+  const road="M302 272 C250 330 180 360 150 344 M302 272 C356 330 430 352 452 336 M302 262 V672 M302 410 C232 440 164 490 142 540 M302 410 C376 440 446 482 462 532 M302 672 C240 706 172 730 126 776 M302 672 C366 706 434 730 480 776 M302 672 V820";
   o+=`<path d="${road}" stroke="#e9d3a2" stroke-opacity=".9" stroke-width="24" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`+
      `<path d="${road}" stroke="#f8ecd0" stroke-width="15" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`+
      `<path d="${road}" stroke="#e9d3a2" stroke-width="5" fill="none" stroke-linecap="round" stroke-dasharray="1 16" opacity=".8"/>`;
