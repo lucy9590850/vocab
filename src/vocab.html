@@ -1440,34 +1440,31 @@ const ZONES=[
 ];
 const ZONE=Object.fromEntries(ZONES.map(z=>[z.id,z]));
 
+/* ChatGPT 畫的插圖（在 art/ 資料夾）：有圖的建築用圖片，還沒有的用原本的向量圖 */
+const VIMG={school:{src:"art/b-school.webp",w:196,r:395/440},castle:{src:"art/b-castle.webp",w:196,r:397/440},tower:{src:"art/b-bag.webp",w:164,r:407/440}};
+const VPOS={tower:[302,250],school:[150,336],castle:[452,328],arena:[142,505],style:[462,497],plaza:[302,642],farm:[132,744],draw:[476,744]};
+const VAP={tower:[-84,4],school:[-104,10],castle:[-104,10]};
 function villageSVG(lv){
-  let o=`<svg class="village" viewBox="0 0 604 800" role="img" aria-label="動物村莊地圖">
-  <defs><linearGradient id="v-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bfe6ff"/><stop offset="1" stop-color="#e9f7ff"/></linearGradient>
-  <linearGradient id="v-grass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bfe48f"/><stop offset="1" stop-color="#9fd473"/></linearGradient>
-  <linearGradient id="v-bag" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".6"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient><linearGradient id="v-sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7fd0f0"/><stop offset="1" stop-color="#3fa4d8"/></linearGradient></defs>
-  <rect width="604" height="800" fill="url(#v-grass)"/><rect width="604" height="120" fill="url(#v-sky)"/>
-  <circle cx="530" cy="46" r="22" fill="#ffe27a"/><circle cx="530" cy="46" r="30" fill="#ffe27a" opacity=".3"/>
-  <g class="v-cloud"><ellipse cx="110" cy="40" rx="30" ry="11" fill="#fff"/><ellipse cx="128" cy="33" rx="18" ry="11" fill="#fff"/></g>
-  <g class="v-cloud v-cloud2"><ellipse cx="360" cy="30" rx="26" ry="9" fill="#fff"/><ellipse cx="374" cy="24" rx="14" ry="9" fill="#fff"/></g>
-  <path d="M0 120 L60 70 L110 100 L180 48 L250 98 L320 60 L390 104 L460 56 L530 96 L604 66 V140 H0Z" fill="#7cbf6a"/>
-  <path d="M0 132 L80 96 L150 124 L230 86 L310 122 L400 90 L480 124 L560 96 L604 110 V150 H0Z" fill="#94cf78"/>
-  <path d="M180 48 L196 62 L188 60 L180 66 L172 60 L164 62Z M460 56 L474 68 L460 66 L448 70Z" fill="#fff" opacity=".85"/>
-  <path d="M0 150 Q302 128 604 150 V170 Q302 150 0 170Z" fill="#bfe48f"/>
-  <path d="M0 770 Q150 750 302 762 Q450 774 604 752 V800 H0Z" fill="url(#v-sea)"/><path d="M30 784 q10 -6 20 0 M120 778 q10 -6 20 0 M420 786 q10 -6 20 0 M520 776 q10 -6 20 0" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round" opacity=".8"/>
-  <path d="M302 250 C250 300 170 320 150 260 M302 250 C360 300 440 310 452 250 M302 250 V560 M302 330 C230 360 160 390 142 430 M302 330 C380 360 450 380 462 420 M302 560 C240 600 170 610 132 650 M302 560 C370 600 440 610 476 650 M302 560 V740"
-     stroke="#f3e2bd" stroke-width="22" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M302 250 C250 300 170 320 150 260 M302 250 C360 300 440 310 452 250 M302 250 V560 M302 330 C230 360 160 390 142 430 M302 330 C380 360 450 380 462 420 M302 560 C240 600 170 610 132 650 M302 560 C370 600 440 610 476 650 M302 560 V740"
-     stroke="#fbf0d6" stroke-width="12" fill="none" stroke-linecap="round" stroke-dasharray="2 14"/>`;
-  [[40,190,.9],[262,300,.8],[350,300,.7],[570,200,1],[40,330,1.1],[566,330,.9],[226,470,.8],[384,470,.8],[42,520,.9],[566,520,1],[220,700,.8],[390,700,.85],[560,740,.7],[30,740,.8],[240,130,.6],[420,130,.6]]
-    .forEach(([x,y,s],i)=>o+=vTree(x,y,s,i%3===0?"#4fa64a":i%3===1?"#6cc05a":"#58b35a"));
-  [[60,270,"#ff8fb6"],[240,380,"#ffd23f"],[372,388,"#a77bff"],[520,300,"#ff8fb6"],[80,560,"#ffd23f"],[530,560,"#ff6b8a"],[250,620,"#a77bff"],[360,640,"#ffd23f"],[200,250,"#ff6b8a"],[420,560,"#ff8fb6"]]
-    .forEach(([x,y,c])=>o+=vFlower(x,y,c)+vFlower(x+9,y+4,c));
-  o+=shade(VBLD.pier(286,752));
-  ZONES.forEach(z=>{const [x,y]=z.pos,lock=lv<z.lv;
+  const W=604,H=906;
+  let o=`<svg class="village" viewBox="0 0 ${W} ${H}" role="img" aria-label="動物村莊地圖">
+  <defs><linearGradient id="v-bag" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".6"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>
+  <rect width="${W}" height="${H}" fill="#a9d96a"/><image href="art/map.webp" x="0" y="0" width="${W}" height="${H}" preserveAspectRatio="xMidYMid slice"/>`;
+  const road="M302 272 C250 330 180 360 150 344 M302 272 C356 330 430 352 452 336 M302 262 V642 M302 402 C232 432 164 470 142 512 M302 402 C376 432 446 462 462 504 M302 642 C240 680 172 704 132 750 M302 642 C366 680 434 704 476 750 M302 642 V820";
+  o+=`<path d="${road}" stroke="#e9d3a2" stroke-opacity=".9" stroke-width="24" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`+
+     `<path d="${road}" stroke="#f8ecd0" stroke-width="15" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`+
+     `<path d="${road}" stroke="#e9d3a2" stroke-width="5" fill="none" stroke-linecap="round" stroke-dasharray="1 16" opacity=".8"/>`;
+  o+=shade(VBLD.pier(290,826));
+  ZONES.forEach(z=>{const [x,y]=VPOS[z.id]||z.pos,lock=lv<z.lv,im=VIMG[z.id];
+    let bld,hit,signY=y+28,lockY=y-56;
+    if(im){const iw=im.w,ih=Math.round(im.w*im.r);
+      bld=`<ellipse cx="${x}" cy="${y+6}" rx="${iw*.42}" ry="10" fill="#000" opacity=".12"/><image href="${im.src}" x="${x-iw/2}" y="${y+10-ih}" width="${iw}" height="${ih}"/>`;
+      hit=`<rect class="v-hit" x="${x-iw/2}" y="${y+10-ih}" width="${iw}" height="${ih+36}" rx="20" fill="transparent"/>`;lockY=y-ih*.45}
+    else{const top=z.id==="tower"||z.id==="school"||z.id==="castle"?150:108;
+      bld=shade(VBLD[z.id](x,y));hit=`<rect class="v-hit" x="${x-84}" y="${y-top}" width="168" height="${top+46}" rx="20" fill="transparent"/>`;
+      if(z.id==="plaza"){signY=y+34;lockY=y-72}}
+    const ap=VAP[z.id]||z.ap;
     o+=`<g class="v-zone${lock?" locked":""}" data-z="${z.id}" tabindex="0" role="button" aria-label="${z.name}${lock?`（Lv${z.lv} 解鎖）`:""}">`+
-      `<rect class="v-hit" x="${x-(z.small?58:84)}" y="${y-(z.id==="tower"||z.id==="school"||z.id==="castle"?150:z.small?72:108)}" width="${z.small?116:168}" height="${(z.id==="tower"||z.id==="school"||z.id==="castle"?150:z.small?72:108)+46}" rx="20" fill="transparent"/>`+
-      `<g class="v-bld">${shade(VBLD[z.id](x,y))}</g>`+vAnimal(z.animal,x+z.ap[0],y+z.ap[1],z.small?.9:1.05)+
-      vSign(x,y+(z.id==="plaza"?34:28),z.name)+(lock?vLock(x,y-(z.id==="plaza"?72:56),z.lv):"")+`</g>`});
+      hit+`<g class="v-bld">${bld}</g>`+vAnimal(z.animal,x+ap[0],y+ap[1],1.05)+vSign(x,signY,z.name)+(lock?vLock(x,lockY,z.lv):"")+`</g>`});
   return o+`</svg>`}
 
 /* ---------- 動物村莊：等級（練習 1 分鐘 = 1 經驗值） ---------- */
