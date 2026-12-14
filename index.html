@@ -729,6 +729,9 @@ span.crumb{color:var(--ink);text-decoration:none;cursor:default}
 .bp-more summary{cursor:pointer}.bp-more[open] summary{margin-bottom:10px}
 .v-boat{animation:g-bob 3s ease-in-out infinite}
 @media (max-width:520px){.bp-res{grid-template-columns:repeat(2,1fr)}}
+
+/* 線條轉角、端點圓滑相連 */
+.av svg *,.village *,.z-mascot *,.mc-art *,.g-art *{stroke-linejoin:round;stroke-linecap:round}
 </style>
 
 <div class="app">
@@ -938,6 +941,18 @@ const ITEM=Object.fromEntries(ITEMS.map(i=>[i.id,i]));
 const STARTER=ITEMS.filter(i=>i.free).map(i=>i.id);
 const DEFAULT_WEAR={animal:"cat",hair:"h-none",outfit:"tee",acc:"a-none",face:"f-none",bg:"sun"};
 let avUid=0;
+/* ---------- 立體感：平塗色改成「左上亮、右下暗」的漸層（跟農場圖案一樣） ---------- */
+const SHADE_DONE={};let shadeDefsEl=null;
+const hex6=c=>{c=c.toLowerCase();if(/^#[0-9a-f]{3}$/.test(c))c="#"+c[1]+c[1]+c[2]+c[2]+c[3]+c[3];return /^#[0-9a-f]{6}$/.test(c)?c:null};
+const hexMix=(c,t,to)=>"#"+[1,3,5].map(i=>{const v=parseInt(c.slice(i,i+2),16),w=to==="w"?255:0;return Math.round(v+(w-v)*t).toString(16).padStart(2,"0")}).join("");
+const hexLum=c=>[1,3,5].reduce((a,i,k)=>a+parseInt(c.slice(i,i+2),16)/255*[.299,.587,.114][k],0);
+function shadeId(c){const id="sh"+c.slice(1);
+  if(!SHADE_DONE[c]){SHADE_DONE[c]=1;
+    if(!shadeDefsEl||!shadeDefsEl.isConnected){document.body.insertAdjacentHTML("beforeend",'<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs id="shade-defs"></defs></svg>');shadeDefsEl=document.getElementById("shade-defs")}
+    shadeDefsEl.insertAdjacentHTML("beforeend",`<radialGradient id="${id}" cx=".36" cy=".3" r=".85"><stop offset="0" stop-color="${hexMix(c,.38,"w")}"/><stop offset=".55" stop-color="${c}"/><stop offset="1" stop-color="${hexMix(c,.2,"b")}"/></radialGradient>`)}
+  return id}
+function shade(svg){return String(svg).replace(/fill="(#[0-9a-fA-F]{3,6})"/g,(m,c)=>{const x=hex6(c);
+  if(!x||x==="#ffffff"||hexLum(x)<.13)return m;return `fill="url(#${shadeId(x)})"`})}
 function avatarSVG(wear,label,art){
   const w=Object.assign({},DEFAULT_WEAR,wear||{});
   const g=s=>ITEM[w[s]]&&ITEM[w[s]].slot===s?ITEM[w[s]]:ITEM[DEFAULT_WEAR[s]];
@@ -961,7 +976,7 @@ function avatarSVG(wear,label,art){
   else if(art==="sticker"){
     fx=`<filter id="${id}t" x="-10%" y="-10%" width="120%" height="120%"><feMorphology in="SourceAlpha" operator="dilate" radius="4.4" result="o2"/><feFlood flood-color="#3b2a1e"/><feComposite in2="o2" operator="in" result="k"/><feMorphology in="SourceAlpha" operator="dilate" radius="3" result="o"/><feFlood flood-color="#ffffff"/><feComposite in2="o" operator="in" result="w"/><feMerge><feMergeNode in="k"/><feMergeNode in="w"/><feMergeNode in="SourceGraphic"/></feMerge></filter>`;
     body=`<g clip-path="url(#${id}c)">${bg.draw}<g filter="url(#${id}t)">${ch}</g></g>`}
-  else body=`<g clip-path="url(#${id}c)">${bg.draw}${ch}</g>`;
+  else body=`<g clip-path="url(#${id}c)">${shade(bg.draw)}${shade(ch)}</g>`;
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="${label||"角色頭像"}">${defs.replace("</defs>",fx+"</defs>")}${body}</svg>`}
 const ARTS=[{id:"flat",name:"原本"},{id:"sticker",name:"貼紙"},{id:"crayon",name:"蠟筆"},{id:"pixel",name:"像素"}];
 const curArt=()=>{try{return (P()&&P().art)||"flat"}catch(e){return "flat"}};
@@ -1339,11 +1354,11 @@ function vAnimal(kind,x,y,s=1){
    penguin:`<ellipse cx="0" cy="-20" rx="13" ry="20" fill="#2f3a55"/><ellipse cx="0" cy="-14" rx="9" ry="13" fill="#fbfcff"/><path d="M-9 -30 Q-9 -36 0 -34 Q9 -36 9 -30 Q9 -24 0 -23 Q-9 -24 -9 -30Z" fill="#fbfcff"/>
      ${e(-4,-30,2.2)}${e(4,-30,2.2)}<path d="M-2.4 -26.5 L2.4 -26.5 L0 -23.5Z" fill="#f0a23a"/>${bl(-7,-25)}${bl(7,-25)}<path d="M-6 -42 L6 -42 L4 -37 L-4 -37Z" fill="#3a7bd5"/><rect x="-7" y="-38" width="14" height="2.4" fill="#2b5fae"/>`
   };
-  return `<g transform="translate(${x} ${y}) scale(${s})"><ellipse cx="0" cy="0" rx="13" ry="3.4" fill="#000" opacity=".14"/>${A[kind]}</g>`}
+  return `<g transform="translate(${x} ${y}) scale(${s})"><ellipse cx="0" cy="0" rx="13" ry="3.4" fill="#000" opacity=".14"/>${shade(A[kind])}</g>`}
 
 /* 招牌 */
 const vSign=(x,y,text,w)=>{w=w||text.length*19+26;return `<g class="v-sign"><rect x="${x-w/2}" y="${y-15}" width="${w}" height="30" rx="15" fill="#fffaf0" stroke="#8a5a2b" stroke-width="2.4"/><text x="${x}" y="${y+6.5}" text-anchor="middle" font-size="18" font-weight="700" fill="${VINK}">${text}</text></g>`};
-const vTree=(x,y,s=1,c="#5fb34f")=>`<g transform="translate(${x} ${y}) scale(${s})"><ellipse cx="0" cy="2" rx="12" ry="3" fill="#000" opacity=".12"/><rect x="-3" y="-14" width="6" height="16" rx="2" fill="#8a5a35"/><circle cx="0" cy="-26" r="15" fill="${c}"/><circle cx="-8" cy="-20" r="10" fill="${c}"/><circle cx="9" cy="-19" r="10" fill="${c}"/><circle cx="-4" cy="-31" r="6" fill="#fff" opacity=".18"/></g>`;
+const vTree=(x,y,s=1,c="#5fb34f")=>shade(`<g transform="translate(${x} ${y}) scale(${s})"><ellipse cx="0" cy="2" rx="12" ry="3" fill="#000" opacity=".12"/><rect x="-3" y="-14" width="6" height="16" rx="2" fill="#8a5a35"/><circle cx="0" cy="-26" r="15" fill="${c}"/><circle cx="-8" cy="-20" r="10" fill="${c}"/><circle cx="9" cy="-19" r="10" fill="${c}"/><circle cx="-4" cy="-31" r="6" fill="#fff" opacity=".18"/></g>`);
 const vFlower=(x,y,c)=>`<g transform="translate(${x} ${y})"><path d="M0 0 V-6" stroke="#4f9e3c" stroke-width="1.4"/>${[0,72,144,216,288].map(a=>`<circle cx="${(Math.cos(a*Math.PI/180)*2.6).toFixed(1)}" cy="${(-7+Math.sin(a*Math.PI/180)*2.6).toFixed(1)}" r="2" fill="${c}"/>`).join("")}<circle cx="0" cy="-7" r="1.3" fill="#ffe066"/></g>`;
 const vLock=(x,y,lv)=>`<g class="v-lock" transform="translate(${x} ${y})"><rect x="-38" y="-18" width="76" height="36" rx="18" fill="${VINK}" opacity=".82"/><rect x="-27" y="-5" width="13" height="11" rx="2.4" fill="#ffd23f"/><path d="M-24.5 -5 V-8.5 Q-20.5 -14 -16.5 -8.5 V-5" stroke="#ffd23f" stroke-width="2.4" fill="none"/><text x="10" y="6.5" text-anchor="middle" font-size="17" font-weight="800" fill="#fff">Lv${lv}</text></g>`;
 
@@ -1447,11 +1462,11 @@ function villageSVG(lv){
     .forEach(([x,y,s],i)=>o+=vTree(x,y,s,i%3===0?"#4fa64a":i%3===1?"#6cc05a":"#58b35a"));
   [[60,270,"#ff8fb6"],[240,380,"#ffd23f"],[372,388,"#a77bff"],[520,300,"#ff8fb6"],[80,560,"#ffd23f"],[530,560,"#ff6b8a"],[250,620,"#a77bff"],[360,640,"#ffd23f"],[200,250,"#ff6b8a"],[420,560,"#ff8fb6"]]
     .forEach(([x,y,c])=>o+=vFlower(x,y,c)+vFlower(x+9,y+4,c));
-  o+=VBLD.pier(286,752);
+  o+=shade(VBLD.pier(286,752));
   ZONES.forEach(z=>{const [x,y]=z.pos,lock=lv<z.lv;
     o+=`<g class="v-zone${lock?" locked":""}" data-z="${z.id}" tabindex="0" role="button" aria-label="${z.name}${lock?`（Lv${z.lv} 解鎖）`:""}">`+
       `<rect class="v-hit" x="${x-(z.small?58:84)}" y="${y-(z.id==="tower"||z.id==="school"||z.id==="castle"?150:z.small?72:108)}" width="${z.small?116:168}" height="${(z.id==="tower"||z.id==="school"||z.id==="castle"?150:z.small?72:108)+46}" rx="20" fill="transparent"/>`+
-      `<g class="v-bld">${VBLD[z.id](x,y)}</g>`+vAnimal(z.animal,x+z.ap[0],y+z.ap[1],z.small?.9:1.05)+
+      `<g class="v-bld">${shade(VBLD[z.id](x,y))}</g>`+vAnimal(z.animal,x+z.ap[0],y+z.ap[1],z.small?.9:1.05)+
       vSign(x,y+(z.id==="plaza"?34:28),z.name)+(lock?vLock(x,y-(z.id==="plaza"?72:56),z.lv):"")+`</g>`});
   return o+`</svg>`}
 
@@ -1556,7 +1571,7 @@ function SetStep(z){
       best?h("span",{class:"sc-best",text:`最高 ${best} 分`}):null)}))}
 function ModeStep(z){
   return h("div",{class:"z-grid m-cards"},...LEARN_MODES.map(m=>h("button",{class:"z-card mcard",onclick:()=>{learnMode=m.id;go(z.id,"play")}},
-    h("span",{class:"mc-art",html:`<svg viewBox="0 0 64 64" aria-hidden="true">${MODE_ART[m.id]}</svg>`}),h("b",{text:m.name}),h("small",{text:MODE_DESC[m.id]}))))}
+    h("span",{class:"mc-art",html:`<svg viewBox="0 0 64 64" aria-hidden="true">${shade(MODE_ART[m.id])}</svg>`}),h("b",{text:m.name}),h("small",{text:MODE_DESC[m.id]}))))}
 
 function Locked(z){
   const p=P(),lv=lvOf(p.xp),need=lvTotal(z.lv)-p.xp;
