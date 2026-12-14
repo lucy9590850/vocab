@@ -659,7 +659,7 @@ span.crumb{color:var(--ink);text-decoration:none;cursor:default}
 .scard.last{border-color:var(--accent)}
 .scard.last::after{content:"上次";position:absolute;top:8px;right:10px;font-size:.72rem;font-weight:700;color:var(--accent)}
 .sc-best{font-size:.78rem;font-weight:700;color:var(--gold);background:var(--gold-soft);border-radius:999px;padding:1px 8px}
-.mc-art svg{width:72px;height:72px}
+.mc-art svg{width:72px;height:72px}.mc-art img{width:88px;height:76px;object-fit:contain;display:block}
 .z-school .learn-tabs{display:none}
 .v-home{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:18px;align-items:start}
 .v-main{display:flex;flex-direction:column;gap:6px}
@@ -1442,6 +1442,10 @@ const ZONE=Object.fromEntries(ZONES.map(z=>[z.id,z]));
 
 /* ChatGPT 畫的插圖（在 art/ 資料夾）：有圖的建築用圖片，還沒有的用原本的向量圖 */
 const VIMG={school:{src:"art/b-school.webp",w:196,r:395/440},castle:{src:"art/b-castle.webp",w:196,r:397/440},tower:{src:"art/b-bag.webp",w:164,r:407/440}};
+/* 村長（ChatGPT 畫的），[寬,高] 是圖檔像素 */
+const MIMG={owl:[280,317],fox:[280,340],bear:[280,403],lion:[280,381],cat:[280,356],dog:[280,282],rabbit:[280,377],raccoon:[280,307]};
+function vMayor(kind,x,y,hgt=64){const m=MIMG[kind];if(!m)return vAnimal(kind,x,y,1.05);const w=Math.round(hgt*m[0]/m[1]);
+  return `<ellipse cx="${x}" cy="${y}" rx="${w*.36}" ry="4" fill="#000" opacity=".16"/><image href="art/m-${kind}.webp" x="${x-w/2}" y="${y-hgt}" width="${w}" height="${hgt}"/>`}
 const VPOS={tower:[302,250],school:[150,336],castle:[452,328],arena:[142,505],style:[462,497],plaza:[302,642],farm:[132,744],draw:[476,744]};
 const VAP={tower:[-84,4],school:[-104,10],castle:[-104,10]};
 function villageSVG(lv){
@@ -1464,7 +1468,7 @@ function villageSVG(lv){
       if(z.id==="plaza"){signY=y+34;lockY=y-72}}
     const ap=VAP[z.id]||z.ap;
     o+=`<g class="v-zone${lock?" locked":""}" data-z="${z.id}" tabindex="0" role="button" aria-label="${z.name}${lock?`（Lv${z.lv} 解鎖）`:""}">`+
-      hit+`<g class="v-bld">${bld}</g>`+vAnimal(z.animal,x+ap[0],y+ap[1],1.05)+vSign(x,signY,z.name)+(lock?vLock(x,lockY,z.lv):"")+`</g>`});
+      hit+`<g class="v-bld">${bld}</g>`+vMayor(z.animal,x+ap[0],y+ap[1])+vSign(x,signY,z.name)+(lock?vLock(x,lockY,z.lv):"")+`</g>`});
   return o+`</svg>`}
 
 /* ---------- 動物村莊：等級（練習 1 分鐘 = 1 經驗值） ---------- */
@@ -1533,7 +1537,7 @@ addEventListener("popstate",e=>{
   if(quiz&&!quiz.done&&!(r.z==="arena"&&r.step==="play")){if(!window.confirm("檢測進行中，確定要離開嗎？")){try{history.pushState({vr:route},"")}catch(err){}return}quiz=null}
   route={z:r.z,step:r.step};tab=r.z?ZONE[r.z].tab:"map";lastTab=tab;render()});
 
-const vMini=(kind,size=64)=>h("span",{class:"z-mascot",html:`<svg viewBox="-26 -52 52 58" width="${size}" height="${size}" aria-hidden="true">${vAnimal(kind,0,0,1)}</svg>`});
+const vMini=(kind,size=64)=>MIMG[kind]?h("span",{class:"z-mascot"},h("img",{src:`art/m-${kind}.webp`,alt:"",style:`height:${Math.round(size*1.25)}px;width:auto;display:block`})):h("span",{class:"z-mascot",html:`<svg viewBox="-26 -52 52 58" width="${size}" height="${size}" aria-hidden="true">${vAnimal(kind,0,0,1)}</svg>`});
 function ZoneHead(z,text){return h("div",{class:"z-head"},vMini(z.animal,72),h("div",{class:"z-bubble"},h("b",{text:`${z.mayor}`}),h("span",{text:text||z.hi})))}
 function Crumbs(){
   const z=ZONE[route.z],g=GRADES.find(x=>x.id===S.grade),cs=curSet(),m=LEARN_MODES.find(x=>x.id===learnMode);
@@ -1568,7 +1572,7 @@ function SetStep(z){
       best?h("span",{class:"sc-best",text:`最高 ${best} 分`}):null)}))}
 function ModeStep(z){
   return h("div",{class:"z-grid m-cards"},...LEARN_MODES.map(m=>h("button",{class:"z-card mcard",onclick:()=>{learnMode=m.id;go(z.id,"play")}},
-    h("span",{class:"mc-art",html:`<svg viewBox="0 0 64 64" aria-hidden="true">${shade(MODE_ART[m.id])}</svg>`}),h("b",{text:m.name}),h("small",{text:MODE_DESC[m.id]}))))}
+    h("span",{class:"mc-art"},h("img",{src:`art/i-${m.id}.webp`,alt:""})),h("b",{text:m.name}),h("small",{text:MODE_DESC[m.id]}))))}
 
 function Locked(z){
   const p=P(),lv=lvOf(p.xp),need=lvTotal(z.lv)-p.xp;
