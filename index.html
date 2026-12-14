@@ -953,6 +953,10 @@ function shadeId(c){const id="sh"+c.slice(1);
   return id}
 function shade(svg){return String(svg).replace(/fill="(#[0-9a-fA-F]{3,6})"/g,(m,c)=>{const x=hex6(c);
   if(!x||x==="#ffffff"||hexLum(x)<.13)return m;return `fill="url(#${shadeId(x)})"`})}
+/* 外框線：跟村長插圖一樣的深棕色描邊（白色亮點、腮紅、深色五官不描） */
+function outline(svg){return String(svg).replace(/<(path|circle|ellipse|rect|polygon)\b([^>]*?)(\/?)>/g,(m,tag,a,sl)=>{
+  if(/stroke=/.test(a)||/opacity=/.test(a)||!/fill=/.test(a)||/fill="none"/.test(a)||/fill="(#fff|#ffffff|#3b2a1e|#2b1d14)"/i.test(a))return m;
+  return `<${tag}${a} stroke="#5a3a22" stroke-width="1.5" stroke-linejoin="round"${sl}>`})}
 function avatarSVG(wear,label,art){
   const w=Object.assign({},DEFAULT_WEAR,wear||{});
   const g=s=>ITEM[w[s]]&&ITEM[w[s]].slot===s?ITEM[w[s]]:ITEM[DEFAULT_WEAR[s]];
@@ -976,7 +980,7 @@ function avatarSVG(wear,label,art){
   else if(art==="sticker"){
     fx=`<filter id="${id}t" x="-10%" y="-10%" width="120%" height="120%"><feMorphology in="SourceAlpha" operator="dilate" radius="4.4" result="o2"/><feFlood flood-color="#3b2a1e"/><feComposite in2="o2" operator="in" result="k"/><feMorphology in="SourceAlpha" operator="dilate" radius="3" result="o"/><feFlood flood-color="#ffffff"/><feComposite in2="o" operator="in" result="w"/><feMerge><feMergeNode in="k"/><feMergeNode in="w"/><feMergeNode in="SourceGraphic"/></feMerge></filter>`;
     body=`<g clip-path="url(#${id}c)">${bg.draw}<g filter="url(#${id}t)">${ch}</g></g>`}
-  else body=`<g clip-path="url(#${id}c)">${shade(bg.draw)}${shade(ch)}</g>`;
+  else body=`<g clip-path="url(#${id}c)">${shade(bg.draw)}${shade(outline(ch))}</g>`;
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="${label||"角色頭像"}">${defs.replace("</defs>",fx+"</defs>")}${body}</svg>`}
 const ARTS=[{id:"flat",name:"原本"},{id:"sticker",name:"貼紙"},{id:"crayon",name:"蠟筆"},{id:"pixel",name:"像素"}];
 const curArt=()=>{try{return (P()&&P().art)||"flat"}catch(e){return "flat"}};
