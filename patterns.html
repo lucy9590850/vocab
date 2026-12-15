@@ -621,6 +621,16 @@ nav button{white-space:nowrap}
 @media (max-width:440px){nav{gap:2px;padding:4px}nav button{padding:8px 2px;font-size:.9rem}}
 @media (prefers-reduced-motion:reduce){.g-sway,.g-wobble,.g-bob,.g-glow,.g-sunicon{animation:none}}
 
+/* 登入畫面：整頁用村莊草地底圖，標題直接浮在圖上（沒有黃色長條） */
+body[data-route="login"]::before{content:"";position:fixed;inset:0;z-index:-1;background:#a9d96a url(art/map.webp) center top/cover no-repeat}
+body[data-route="login"] header{background:none;box-shadow:none;justify-content:center;padding:6px 0 0}
+body[data-route="login"] header::after{display:none}
+body[data-route="login"] .brand-text h1{color:#fff;font-size:2.4rem;-webkit-text-stroke:2px #6b3f1d;paint-order:stroke fill;text-shadow:0 4px 0 #6b3f1d}
+body[data-route="login"] .brand-text span{color:#fff;opacity:1;font-weight:700;text-shadow:0 1px 3px rgba(60,35,15,.9),0 0 8px rgba(60,35,15,.5)}
+body[data-route="login"] .panel{background:rgba(255,252,245,.9);border:0;border-radius:32px;box-shadow:0 12px 30px -12px rgba(40,60,20,.55);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+body[data-route="login"] .note{background:rgba(255,240,220,.7)}
+@media (max-width:440px){body[data-route="login"] .brand-text h1{font-size:1.9rem}}
+
 /* 動物村莊 */
 body[data-route="map"] .app{max-width:1060px}
 .crumbs{display:flex;align-items:center;gap:6px;flex-wrap:wrap;background:var(--surface);border:2px solid var(--line);border-radius:999px;padding:5px 12px 5px 5px;font-size:.92rem;align-self:flex-start;max-width:100%}
