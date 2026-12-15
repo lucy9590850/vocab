@@ -957,6 +957,9 @@ function shade(svg){return String(svg).replace(/fill="(#[0-9a-fA-F]{3,6})"/g,(m,
 function outline(svg){return String(svg).replace(/<(path|circle|ellipse|rect|polygon)\b([^>]*?)(\/?)>/g,(m,tag,a,sl)=>{
   if(/stroke=/.test(a)||/opacity=/.test(a)||!/fill=/.test(a)||/fill="none"/.test(a)||/fill="(#fff|#ffffff|#3b2a1e|#2b1d14)"/i.test(a))return m;
   return `<${tag}${a} stroke="#5a3a22" stroke-width="1.5" stroke-linejoin="round"${sl}>`})}
+/* 衣服插圖（ChatGPT 畫的，art/outfit-*.webp）：全部同一個畫框，放在身體同一個位置 */
+const OIMG=new Set(["tee","uniform","hoodie","jersey","sweater","overalls","suit","hanfu","hero","ninja","astro","princess","vampire","xmas-sweater","tangzhuang"]);
+const OBOX={w:86,y:76,r:641/1004};
 function avatarSVG(wear,label,art){
   const w=Object.assign({},DEFAULT_WEAR,wear||{});
   const g=s=>ITEM[w[s]]&&ITEM[w[s]].slot===s?ITEM[w[s]]:ITEM[DEFAULT_WEAR[s]];
@@ -972,7 +975,8 @@ function avatarSVG(wear,label,art){
   const mouth=an.mouth||`<path d="M55 70 Q57.5 73 60 70 Q62.5 73 65 70" fill="none" stroke="${INK}" stroke-width="1.8" stroke-linecap="round"/>`;
   const defs=`<defs><clipPath id="${id}c"><circle cx="60" cy="60" r="60"/></clipPath><clipPath id="${id}s"><path d="${SH}"/></clipPath><linearGradient id="${id}g" x1="0" x2="1"><stop offset="0" stop-color="#ff7a7a"/><stop offset=".25" stop-color="#ffb35c"/><stop offset=".5" stop-color="#ffe066"/><stop offset=".75" stop-color="#6cc3f0"/><stop offset="1" stop-color="#a594ff"/></linearGradient></defs>`;
   const fix=s=>(s||"").replace(/url\(#GID\)/g,`url(#${id}g)`).replace(/url\(#CID\)/g,`url(#${id}s)`);
-  const ch=`${fix(of.back)}${C(an.ears)}${fix(of.draw)}<circle cx="60" cy="58" r="28" fill="${an.c}"/>${C(an.face)}${eyes}${cheeks}${nose}${mouth}${fix(fc.draw)}${fix(hr.draw)}${an.top||""}${fix(ac.draw)}`;
+  const oi=OIMG.has(of.id)?`<image href="art/outfit-${of.id}.webp" x="${60-OBOX.w/2}" y="${OBOX.y}" width="${OBOX.w}" height="${OBOX.w*OBOX.r}"/>`:"";
+  const ch=`${oi?"":fix(of.back)}${C(an.ears)}${oi||fix(of.draw)}<circle cx="60" cy="58" r="28" fill="${an.c}"/>${C(an.face)}${eyes}${cheeks}${nose}${mouth}${fix(fc.draw)}${fix(hr.draw)}${an.top||""}${fix(ac.draw)}`;
   let fx="",body;
   if(art==="crayon"){
     fx=`<filter id="${id}k" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.7" numOctaves="2" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="3.2" xChannelSelector="R" yChannelSelector="G" result="d"/><feTurbulence type="fractalNoise" baseFrequency="1.9" numOctaves="1" seed="9" result="g"/><feColorMatrix in="g" type="matrix" values="0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 -1.6 0 0 0 0.62" result="ga"/><feComposite in="ga" in2="d" operator="in" result="gm"/><feMerge><feMergeNode in="d"/><feMergeNode in="gm"/></feMerge></filter>`;
