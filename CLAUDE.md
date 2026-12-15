@@ -69,3 +69,9 @@ E|He are my best friend.|are|is;am;be|解說                  ← 找錯：錯�
 - 課本課文和插圖有著作權，網站公開在網路上：單字和自編例句可以，整篇課文不要放上來。
 - 不要放學生個資或老師密碼到這個 repo（它是公開的）。
 - 大改動前先確認老師要的範圍；小修正直接做完再說明。
+
+## 進行中的工作（2026-12-15）
+
+- **角色造型改用 ChatGPT 插圖（紙娃娃）**：老師正在請 ChatGPT 畫。規劃是把造型分開畫：衣服 `outfit-*.png`（只畫肩膀到胸口，形狀都跟 outfit-tee 一樣）、動物頭 `head-*.png`、髮型帽子 `hair-*.png`、臉部裝飾 `face-*.png`、配件 `acc-*.png`、背景 `bg-*.png`，檔名後半段就是 `ITEMS` 的 id（例如 `head-cat.png` → id `cat`）。先試做 7 張：outfit-tee、outfit-hero、head-cat、head-rabbit、hair-witch、acc-glasses、bg-sky，確認疊得齊再畫其他的。收到圖後：裁掉透明空白、轉 webp 放 `art/`，在 `avatarSVG()` 裡有圖的造型改用 `<image>`，位置用每一類的固定錨點（頭中心 (60,58)、半徑 28；身體在 y≥91），個別造型再微調；沒有圖的繼續用向量圖。學生已擁有的造型 id 不變。
+- 泰雅族紋面（ptasan-m、ptasan-f）和泰雅織衣：AI 容易畫錯，要老師（最好請族人）確認過才換；不確定就保留向量圖。
+- 處理 ChatGPT 圖片的方法：上傳的 PNG 都是透明背景；用 Pillow 依透明範圍裁切、縮到需要的寬度、存成 webp（quality 86）。植物圖用「找出橘色花盆再對齊」的方式統一花盆大小位置（見 git 紀錄 0cf16ab 的做法）。
