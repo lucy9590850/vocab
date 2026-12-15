@@ -971,6 +971,10 @@ const ACIMG={"glasses":[60,63,50,.386],"sunglasses":[60,63,50,.328],"headphones"
  "halo":[60,21,34,.675],"hongbao":[87,96,16,1.275],"zongzi":[86,99,22,.863],"lantern":[88,93,18,1.606]};
 function accImg(id){const v=ACIMG[id];if(!v)return "";const w=v[2],hh=w*v[3];
   return `<image href="art/acc-${id}.webp" x="${v[0]-w/2}" y="${v[1]-hh/2}" width="${w}" height="${hh}"/>`}
+/* 臉部裝飾插圖（art/face-*.webp）：[中心 x, 中心 y, 寬, 高寬比]；泰雅紋面等老師確認 */
+const FCIMG={"starface":[60,67,62,.253],"mustache":[60,70,30,.325]};
+function faceImg(id){const v=FCIMG[id];if(!v)return "";const w=v[2],hh=w*v[3];
+  return `<image href="art/face-${id}.webp" x="${v[0]-w/2}" y="${v[1]-hh/2}" width="${w}" height="${hh}"/>`}
 const HAIR_BEHIND={frog:-7};
 function hairImg(id){const v=HRIMG[id];if(!v)return "";const k=62/850,w=v[0]*k,hh=v[1]*k;
   return `<image href="art/hair-${id}.webp" x="${60-w/2}" y="${v[2]}" width="${w}" height="${hh}"/>`}
@@ -995,7 +999,7 @@ function avatarSVG(wear,label,art){
   const hb=hd&&HAIR_BEHIND[an.id]!=null&&HRIMG[hr.id]?`<g transform="translate(0 ${HAIR_BEHIND[an.id]})">${hairImg(hr.id)}</g>`:null;
   const head=hd||`${C(an.ears)}`;
   const face=hd||`<circle cx="60" cy="58" r="28" fill="${an.c}"/>${C(an.face)}${eyes}${cheeks}${nose}${mouth}`;
-  const ch=`${oi?"":fix(of.back)}${hd?"":head}${oi||fix(of.draw)}${hb||""}${face}${hd&&fc.draw?`<g transform="translate(0 3)">${fix(fc.draw)}</g>`:fix(fc.draw)}${hb===null?hairImg(hr.id)||fix(hr.draw):""}${hd?"":an.top||""}${accImg(ac.id)||fix(ac.draw)}`;
+  const ch=`${oi?"":fix(of.back)}${hd?"":head}${oi||fix(of.draw)}${hb||""}${face}${faceImg(fc.id)||(hd&&fc.draw?`<g transform="translate(0 3)">${fix(fc.draw)}</g>`:fix(fc.draw))}${hb===null?hairImg(hr.id)||fix(hr.draw):""}${hd?"":an.top||""}${accImg(ac.id)||fix(ac.draw)}`;
   let fx="",body;
   if(art==="crayon"){
     fx=`<filter id="${id}k" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.7" numOctaves="2" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="3.2" xChannelSelector="R" yChannelSelector="G" result="d"/><feTurbulence type="fractalNoise" baseFrequency="1.9" numOctaves="1" seed="9" result="g"/><feColorMatrix in="g" type="matrix" values="0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 -1.6 0 0 0 0.62" result="ga"/><feComposite in="ga" in2="d" operator="in" result="gm"/><feMerge><feMergeNode in="d"/><feMergeNode in="gm"/></feMerge></filter>`;
