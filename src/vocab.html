@@ -975,6 +975,9 @@ function accImg(id){const v=ACIMG[id];if(!v)return "";const w=v[2],hh=w*v[3];
 const FCIMG={"starface":[60,67,62,.253],"mustache":[60,70,30,.325]};
 function faceImg(id){const v=FCIMG[id];if(!v)return "";const w=v[2],hh=w*v[3];
   return `<image href="art/face-${id}.webp" x="${v[0]-w/2}" y="${v[1]-hh/2}" width="${w}" height="${hh}"/>`}
+/* 背景插圖（art/bg-*.webp，正方形鋪滿）；泰雅山林等老師確認，彩虹還沒有圖 */
+const BGIMG=new Set(["sky","sun","mint","peach","lilac","polka","night","halloween-bg","snow-bg","cny-bg","dragonboat-bg","moon-bg"]);
+const bgImg=id=>BGIMG.has(id)?`<image href="art/bg-${id}.webp" x="0" y="0" width="120" height="120"/>`:"";
 const HAIR_BEHIND={frog:-7};
 function hairImg(id){const v=HRIMG[id];if(!v)return "";const k=62/850,w=v[0]*k,hh=v[1]*k;
   return `<image href="art/hair-${id}.webp" x="${60-w/2}" y="${v[2]}" width="${w}" height="${hh}"/>`}
@@ -1007,7 +1010,7 @@ function avatarSVG(wear,label,art){
   else if(art==="sticker"){
     fx=`<filter id="${id}t" x="-10%" y="-10%" width="120%" height="120%"><feMorphology in="SourceAlpha" operator="dilate" radius="4.4" result="o2"/><feFlood flood-color="#3b2a1e"/><feComposite in2="o2" operator="in" result="k"/><feMorphology in="SourceAlpha" operator="dilate" radius="3" result="o"/><feFlood flood-color="#ffffff"/><feComposite in2="o" operator="in" result="w"/><feMerge><feMergeNode in="k"/><feMergeNode in="w"/><feMergeNode in="SourceGraphic"/></feMerge></filter>`;
     body=`<g clip-path="url(#${id}c)">${bg.draw}<g filter="url(#${id}t)">${ch}</g></g>`}
-  else body=`<g clip-path="url(#${id}c)">${shade(bg.draw)}${shade(outline(ch))}</g>`;
+  else body=`<g clip-path="url(#${id}c)">${bgImg(bg.id)||shade(bg.draw)}${shade(outline(ch))}</g>`;
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="${label||"角色頭像"}">${defs.replace("</defs>",fx+"</defs>")}${body}</svg>`}
 const ARTS=[{id:"flat",name:"原本"},{id:"sticker",name:"貼紙"},{id:"crayon",name:"蠟筆"},{id:"pixel",name:"像素"}];
 const curArt=()=>{try{return (P()&&P().art)||"flat"}catch(e){return "flat"}};
