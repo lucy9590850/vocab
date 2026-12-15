@@ -794,13 +794,15 @@ const SH="M12 124 C14 100 34 91 60 91 C86 91 106 100 108 124Z";
 const mir=(d)=>d; // helper placeholder for readability
 const RAR={N:{name:"普通",refund:30,w:55},R:{name:"稀有",refund:60,w:30},SR:{name:"超稀有",refund:120,w:12},SSR:{name:"傳說",refund:200,w:2},UR:{name:"極稀有",refund:300,w:1}};
 const PRICE={N:120,R:250,SR:450};
-const SLOTS=[{id:"animal",name:"動物"},{id:"hair",name:"髮型"},{id:"outfit",name:"服裝"},{id:"acc",name:"配件"},{id:"face",name:"臉部"},{id:"bg",name:"背景"}];
+const SLOTS=[{id:"animal",name:"動物"},{id:"hair",name:"頭飾"},{id:"outfit",name:"服裝"},{id:"acc",name:"配件"},{id:"face",name:"臉部"},{id:"bg",name:"背景"}];
 /* 季節限定：每年固定期間開放（月-日） */
 const SEASONS={halloween:{name:"萬聖節",from:"10-15",to:"11-15"},xmas:{name:"聖誕節",from:"12-01",to:"12-31"},cny:{name:"春節",from:"01-15",to:"02-28"},dragon:{name:"端午節",from:"05-20",to:"06-20"},moon:{name:"中秋節",from:"09-01",to:"09-30"}};
 const mmdd=()=>{const d=new Date();return String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
 const seasonOpen=id=>{const z=SEASONS[id],t=mmdd();return !!z&&t>=z.from&&t<=z.to};
 const seasonLabel=id=>{const z=SEASONS[id];return `${z.name}限定（${z.from.replace("-","/")}–${z.to.replace("-","/")}）`};
-const obtainable=it=>!it.free&&!it.earn&&(!it.season||seasonOpen(it.season));
+/* off:1 = 已下架：拿不到了，但已經有的學生還能穿 */
+const shown=(it,p)=>!it.off||p.owned.includes(it.id);
+const obtainable=it=>!it.off&&!it.free&&!it.earn&&(!it.season||seasonOpen(it.season));
 /* 學習成就：累積完成（答對一半以上的）檢測次數 */
 const EARN_LABEL="累積練習";
 function grantEarned(p){const got=ITEMS.filter(i=>i.earn&&(p.quizCount||0)>=i.earn&&!p.owned.includes(i.id));got.forEach(i=>p.owned.push(i.id));return got}
@@ -846,17 +848,17 @@ const ITEMS=[
   top:'<path d="M44 36 Q38 22 46 14 Q44 26 50 32Z" fill="#ffe08a"/><path d="M76 36 Q82 22 74 14 Q76 26 70 32Z" fill="#ffe08a"/>'},
  // hair
  {id:"h-none",slot:"hair",name:"不戴",r:"N",free:1,draw:""},
- {id:"tuft",slot:"hair",name:"呆毛",r:"N",free:1,draw:'<path d="M57 33 Q52 22 61 19 Q57 26 64 31" fill="none" stroke="#4a2f20" stroke-width="3.2" stroke-linecap="round"/>'},
- {id:"bangs",slot:"hair",name:"齊瀏海",r:"N",draw:'<path d="M33 52 Q31 29 60 27 Q89 29 87 52 Q80 42 70 44 Q64 38 58 44 Q50 38 44 45 Q38 42 33 52Z" fill="#4a2f20"/>'},
- {id:"spiky",slot:"hair",name:"刺刺頭",r:"N",draw:'<path d="M34 47 L35 30 L44 36 L47 21 L54 32 L60 16 L66 32 L73 21 L76 36 L85 30 L86 47 Q60 36 34 47Z" fill="#2d2d2d"/>'},
- {id:"bun",slot:"hair",name:"丸子頭",r:"N",draw:'<circle cx="60" cy="24" r="10" fill="#3a2a22"/><path d="M36 48 Q36 30 60 29 Q84 30 84 48 Q72 38 60 40 Q48 38 36 48Z" fill="#3a2a22"/><rect x="52" y="31" width="16" height="4" rx="2" fill="#ff8fb1"/>'},
+ {id:"tuft",slot:"hair",off:1,name:"呆毛",r:"N",draw:'<path d="M57 33 Q52 22 61 19 Q57 26 64 31" fill="none" stroke="#4a2f20" stroke-width="3.2" stroke-linecap="round"/>'},
+ {id:"bangs",slot:"hair",off:1,name:"齊瀏海",r:"N",draw:'<path d="M33 52 Q31 29 60 27 Q89 29 87 52 Q80 42 70 44 Q64 38 58 44 Q50 38 44 45 Q38 42 33 52Z" fill="#4a2f20"/>'},
+ {id:"spiky",slot:"hair",off:1,name:"刺刺頭",r:"N",draw:'<path d="M34 47 L35 30 L44 36 L47 21 L54 32 L60 16 L66 32 L73 21 L76 36 L85 30 L86 47 Q60 36 34 47Z" fill="#2d2d2d"/>'},
+ {id:"bun",slot:"hair",off:1,name:"丸子頭",r:"N",draw:'<circle cx="60" cy="24" r="10" fill="#3a2a22"/><path d="M36 48 Q36 30 60 29 Q84 30 84 48 Q72 38 60 40 Q48 38 36 48Z" fill="#3a2a22"/><rect x="52" y="31" width="16" height="4" rx="2" fill="#ff8fb1"/>'},
  {id:"beanie",slot:"hair",name:"毛線帽",r:"N",draw:'<path d="M32 48 Q32 22 60 22 Q88 22 88 48Z" fill="#ffc83a"/><rect x="30" y="43" width="60" height="8" rx="4" fill="#f0a020"/><circle cx="60" cy="18" r="6" fill="#fff"/>'},
- {id:"curly",slot:"hair",name:"捲捲頭",r:"R",draw:'<g fill="#e09a3e"><circle cx="38" cy="44" r="8"/><circle cx="45" cy="34" r="9"/><circle cx="56" cy="29" r="9"/><circle cx="68" cy="29" r="9"/><circle cx="78" cy="35" r="9"/><circle cx="83" cy="45" r="8"/></g>'},
- {id:"bob",slot:"hair",name:"妹妹頭",r:"R",draw:'<path d="M29 68 Q25 29 60 26 Q95 29 91 68 L85 68 Q86 46 74 42 Q60 47 46 42 Q34 46 35 68Z" fill="#3a2a22"/>'},
- {id:"pigtails",slot:"hair",name:"雙馬尾",r:"R",draw:'<circle cx="27" cy="58" r="9" fill="#5a3a26"/><circle cx="93" cy="58" r="9" fill="#5a3a26"/><path d="M34 49 Q34 29 60 28 Q86 29 86 49 Q74 40 60 42 Q46 40 34 49Z" fill="#5a3a26"/><path d="M26 46 L34 50 L26 54Z M38 46 L30 50 L38 54Z" fill="#ff6f9a"/><path d="M94 46 L86 50 L94 54Z M82 46 L90 50 L82 54Z" fill="#ff6f9a"/>'},
+ {id:"curly",slot:"hair",off:1,name:"捲捲頭",r:"R",draw:'<g fill="#e09a3e"><circle cx="38" cy="44" r="8"/><circle cx="45" cy="34" r="9"/><circle cx="56" cy="29" r="9"/><circle cx="68" cy="29" r="9"/><circle cx="78" cy="35" r="9"/><circle cx="83" cy="45" r="8"/></g>'},
+ {id:"bob",slot:"hair",off:1,name:"妹妹頭",r:"R",draw:'<path d="M29 68 Q25 29 60 26 Q95 29 91 68 L85 68 Q86 46 74 42 Q60 47 46 42 Q34 46 35 68Z" fill="#3a2a22"/>'},
+ {id:"pigtails",slot:"hair",off:1,name:"雙馬尾",r:"R",draw:'<circle cx="27" cy="58" r="9" fill="#5a3a26"/><circle cx="93" cy="58" r="9" fill="#5a3a26"/><path d="M34 49 Q34 29 60 28 Q86 29 86 49 Q74 40 60 42 Q46 40 34 49Z" fill="#5a3a26"/><path d="M26 46 L34 50 L26 54Z M38 46 L30 50 L38 54Z" fill="#ff6f9a"/><path d="M94 46 L86 50 L94 54Z M82 46 L90 50 L82 54Z" fill="#ff6f9a"/>'},
  {id:"cap",slot:"hair",name:"棒球帽",r:"R",draw:'<path d="M33 46 Q33 23 60 23 Q87 23 87 46Z" fill="#e5484d"/><path d="M62 44 Q90 41 99 49 Q82 51 62 48Z" fill="#c23238"/><circle cx="60" cy="23" r="3" fill="#c23238"/><path d="M50 30 Q60 26 70 30" stroke="#fff" stroke-width="2" fill="none"/>'},
  {id:"witch",slot:"hair",name:"魔法帽",r:"SR",gacha:1,draw:'<ellipse cx="60" cy="41" rx="35" ry="7" fill="#5b3fb3"/><path d="M42 40 L67 2 L79 40Z" fill="#6f4fd8"/><rect x="44" y="33" width="34" height="6" fill="#ffd166"/><path d="M66 12 l2 4 4 .6 -3 3 .8 4 -3.8 -2 -3.8 2 .8 -4 -3 -3 4 -.6Z" fill="#ffd166"/>'},
- {id:"rainbow",slot:"hair",name:"彩虹瀏海",r:"SSR",gacha:1,grad:1,draw:'<path d="M33 52 Q31 29 60 27 Q89 29 87 52 Q80 42 70 44 Q64 38 58 44 Q50 38 44 45 Q38 42 33 52Z" fill="url(#GID)"/>'},
+ {id:"rainbow",slot:"hair",off:1,name:"彩虹瀏海",r:"SSR",gacha:1,grad:1,draw:'<path d="M33 52 Q31 29 60 27 Q89 29 87 52 Q80 42 70 44 Q64 38 58 44 Q50 38 44 45 Q38 42 33 52Z" fill="url(#GID)"/>'},
  // outfits
  {id:"tee",slot:"outfit",name:"T 恤",r:"N",free:1,draw:'<path d="'+SH+'" fill="#6cc3f0"/><path d="M50 92 Q60 101 70 92" fill="none" stroke="#3f9bcf" stroke-width="3"/>'},
  {id:"uniform",slot:"outfit",name:"學生制服",r:"N",free:1,draw:'<path d="'+SH+'" fill="#fdfdfd"/><path d="M40 93 L60 113 L80 93 L72 92 L60 104 L48 92Z" fill="#2f4a8a"/><path d="M57 104 L63 104 L65 117 L60 121 L55 117Z" fill="#e5484d"/>'},
@@ -966,7 +968,7 @@ const HBOX={w:72,y:19,r:960/1036};
 /* 小狗、無尾熊的臉畫得比較小：放大，下巴位置不變 */
 const HSCALE={dog:1.45,koala:1.45};
 /* 髮型帽子插圖（art/hair-*.webp）：同一比例（原圖 850px ≈ 62），水平置中；[原圖寬, 原圖高, 上緣 y] */
-const HRIMG={"pigtails":[1100,568,24],"pumpkin-hat":[830,677,7],"rainbow":[800,524,21],"santa-hat":[850,633,10,5],"spiky":[850,577,21],"tuft":[310,207,26],"witch":[850,676,6],"bangs":[850,517,21],"beanie":[830,673,6],"bob":[900,651,20],"bun":[790,732,11],"cap":[900,638,9,-6],"curly":[850,573,26]};
+const HRIMG={"pigtails":[1100,568,24],"pumpkin-hat":[830,677,7],"rainbow":[800,524,21],"santa-hat":[850,633,10,5],"spiky":[850,577,21],"tuft":[310,207,26],"witch":[850,676,6],"bangs":[850,517,21],"beanie":[830,673,6],"bob":[900,651,20],"bun":[790,732,11],"cap":[900,638,12,-3],"curly":[850,573,26]};
 /* 配件插圖（art/acc-*.webp）：[中心 x, 中心 y, 寬, 高寬比]。彈弓、獵人陷阱是泰雅族道具，等老師確認圖再加 */
 const ACIMG={"glasses":[60,63,50,.386],"sunglasses":[60,63,50,.328],"headphones":[60,61,72,.764],"scarf":[60,102,54,.872],
  "flower":[80,41,22,.644],"star":[40,40,22,.619],"bat-clip":[80,37,24,.494],"antlers":[60,40,46,.81],"crown":[60,30,30,.725],
@@ -1543,7 +1545,7 @@ function checkLevel(p){
   const from=p.lvSeen,info={from,to:now,tickets:0,items:[],zones:ZONES.filter(z=>z.lv>from&&z.lv<=now),title:titleOf(now)!==titleOf(from)?titleOf(now):null};
   for(let lv=from+1;lv<=now;lv++){
     p.tickets+=1;info.tickets+=1;
-    if(lv%5===0){const pool=ITEMS.filter(i=>i.gacha&&(i.r==="SR"||i.r==="SSR")&&!p.owned.includes(i.id));
+    if(lv%5===0){const pool=ITEMS.filter(i=>!i.off&&i.gacha&&(i.r==="SR"||i.r==="SSR")&&!p.owned.includes(i.id));
       if(pool.length){const it=pool[Math.floor(Math.random()*pool.length)];p.owned.push(it.id);info.items.push(it)}else{p.tickets+=2;info.tickets+=2}}}
   p.lvSeen=now;save();lvQueue.push(info);setTimeout(flushLevelUp,400)}
 function flushLevelUp(){
@@ -2248,11 +2250,11 @@ const MILESTONES=[{n:10,t:1},{n:20,t:2},{n:30,t:2},{n:40,t:3},{n:55,t:4},{n:ITEM
 const machineOf=slot=>MACHINES.find(m=>m.slots.includes(slot));
 function Book(p){
   p.claimed=Array.isArray(p.claimed)?p.claimed:[];
-  const total=ITEMS.length,have=ITEMS.filter(i=>p.owned.includes(i.id)).length;
+  const total=ITEMS.filter(i=>shown(i,p)).length,have=ITEMS.filter(i=>p.owned.includes(i.id)).length;
   const ms=h("div",{class:"ms-row"},...MILESTONES.map(m=>{const n=Math.min(m.n,total),done=p.claimed.includes(m.n),ok=have>=n;
     return h("button",{class:"ms"+(done?" done":ok?" ready":""),disabled:done||!ok,onclick:()=>{p.claimed.push(m.n);p.tickets+=m.t;save();render();bump();confetti();toast(`收集滿 ${n} 件！獲得 ${m.t} 張抽獎券`)}},
       h("b",{text:n===total?"全部收齊":`收集 ${n} 件`}),h("span",{text:done?"已領取":ok?`領取 ${m.t} 張券`:`獎勵 ${m.t} 張券`}))}));
-  const secs=SLOTS.map(sl=>{const its=ITEMS.filter(i=>i.slot===sl.id),got=its.filter(i=>p.owned.includes(i.id)).length;
+  const secs=SLOTS.map(sl=>{const its=ITEMS.filter(i=>i.slot===sl.id&&shown(i,p)),got=its.filter(i=>p.owned.includes(i.id)).length;
     return h("div",{class:"book-sec"},
       h("div",{class:"row spread"},h("h3",{text:sl.name}),h("span",{class:"pill",text:`${got} / ${its.length}`+(got===its.length?" ✓":"")})),
       h("div",{class:"items"},...its.map(it=>{const own=p.owned.includes(it.id),mystery=!own&&it.gacha&&!it.atayal&&(it.r==="SR"||it.r==="SSR");
@@ -2273,7 +2275,7 @@ function itemState(p,it){
   return "buy"}
 function Style(){
   const p=P();
-  const items=ITEMS.filter(i=>i.slot===styleSlot);
+  const items=ITEMS.filter(i=>i.slot===styleSlot&&shown(i,p));
   const grid=h("div",{class:"items"},...items.map(it=>{
     const st=itemState(p,it),price=PRICE[it.r];
     const confirm=pendingBuy===it.id;
@@ -2289,18 +2291,19 @@ function Style(){
       Av(Object.assign({},p.wear,{[it.slot]:it.id}),"av",it.name),
       h("span",{class:"nm",text:it.name}),h("span",{class:"st",text:txt}))}));
   const ownedN=ITEMS.filter(i=>p.owned.includes(i.id)).length;
+  const allN=ITEMS.filter(i=>shown(i,p)).length;
   return h("div",{style:"display:flex;flex-direction:column;gap:16px"},
     h("section",{class:"panel"},
       h("div",{class:"profile"},Av(p.wear,"av",p.name+"的頭像"),
         h("div",{},h("div",{class:"p-name",text:p.name}),h("div",{class:"muted",text:`${p.cls} 班 ${p.seat} 號`}),
           h("div",{class:"p-stats"},h("span",{class:"pill gold",html:ICON_STAR+` 可用 ${p.points} 點`}),h("span",{class:"pill",text:`累積 ${p.earned} 點`}),
-            h("span",{class:"pill",html:ICON_TICKET+` 抽獎券 ${p.tickets}`}),h("span",{class:"pill",text:`收集 ${ownedN} / ${ITEMS.length}`}),h("span",{class:"pill",text:`練習 ${p.quizCount||0} 次`})),
+            h("span",{class:"pill",html:ICON_TICKET+` 抽獎券 ${p.tickets}`}),h("span",{class:"pill",text:`收集 ${ownedN} / ${allN}`}),h("span",{class:"pill",text:`練習 ${p.quizCount||0} 次`})),
           CloudBox(p),
           h("div",{class:"row",style:"margin-top:10px"},h("button",{class:"btn",text:"換其他同學登入",onclick:()=>{S.who=null;quiz=null;save();render()}}))))),
     h("section",{class:"panel"},
       h("div",{class:"view-tabs",role:"tablist"},
         h("button",{class:"view-tab",role:"tab","aria-selected":styleView==="dress",onclick:()=>{styleView="dress";render()}},"換造型"),
-        h("button",{class:"view-tab",role:"tab","aria-selected":styleView==="book",onclick:()=>{styleView="book";pendingBuy=null;render()}},`收集圖鑑 ${ownedN}/${ITEMS.length}`)),
+        h("button",{class:"view-tab",role:"tab","aria-selected":styleView==="book",onclick:()=>{styleView="book";pendingBuy=null;render()}},`收集圖鑑 ${ownedN}/${allN}`)),
       ...(styleView==="book"?[Book(p)]:[
       h("p",{class:"small muted",style:"margin:0",text:"用點數兌換，或到「抽獎」抽限定款"}),
       h("div",{class:"slots-tabs",role:"tablist"},...SLOTS.map(s=>h("button",{class:"slot-tab",role:"tab","aria-selected":s.id===styleSlot,onclick:()=>{styleSlot=s.id;pendingBuy=null;render()}},s.name))),
@@ -2310,7 +2313,7 @@ function Style(){
 /* ---------- 抽獎 ---------- */
 const MACHINES=[
   {id:"claw",name:"夾娃娃機",slots:["animal","acc","face"],desc:"夾出新的動物、配件或臉部造型"},
-  {id:"capsule",name:"扭蛋機",slots:["hair","bg"],desc:"轉出新的髮型或背景"},
+  {id:"capsule",name:"扭蛋機",slots:["hair","bg"],desc:"轉出新的頭飾或背景"},
   {id:"chest",name:"寶箱",slots:["outfit"],desc:"打開就是一套新服裝"}];
 const PALETTE=["var(--g7)","var(--g8)","var(--g9)","var(--g12)","var(--sun)","#6cc3f0"];
 function machineArt(id,prizeColor){
