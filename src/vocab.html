@@ -963,6 +963,8 @@ const OBOX={w:86,y:76,r:641/1004};
 /* 動物頭插圖（art/head-*.webp）：全部同一個畫框（下巴對齊），臉、眼睛、耳朵都在圖裡 */
 const HIMG=new Set(["cat","dog","rabbit","bear","fox","frog","panda","penguin","koala","tiger","unicorn","dragon"]);
 const HBOX={w:72,y:19,r:960/1036};
+/* 小狗、無尾熊的臉畫得比較小：放大，下巴位置不變 */
+const HSCALE={dog:1.25,koala:1.3};
 /* 髮型帽子插圖（art/hair-*.webp）：同一比例（原圖 850px ≈ 62），水平置中；[原圖寬, 原圖高, 上緣 y] */
 const HRIMG={"pigtails":[1100,568,24],"pumpkin-hat":[830,677,7],"rainbow":[800,524,21],"santa-hat":[850,633,10],"spiky":[850,577,21],"tuft":[310,207,26],"witch":[850,676,6],"bangs":[850,517,21],"beanie":[830,673,6],"bob":[900,651,20],"bun":[790,732,11],"cap":[900,638,9],"curly":[850,573,26]};
 /* 配件插圖（art/acc-*.webp）：[中心 x, 中心 y, 寬, 高寬比]。彈弓、獵人陷阱是泰雅族道具，等老師確認圖再加 */
@@ -997,7 +999,8 @@ function avatarSVG(wear,label,art){
   const defs=`<defs><clipPath id="${id}c"><circle cx="60" cy="60" r="60"/></clipPath><clipPath id="${id}s"><path d="${SH}"/></clipPath><linearGradient id="${id}g" x1="0" x2="1"><stop offset="0" stop-color="#ff7a7a"/><stop offset=".25" stop-color="#ffb35c"/><stop offset=".5" stop-color="#ffe066"/><stop offset=".75" stop-color="#6cc3f0"/><stop offset="1" stop-color="#a594ff"/></linearGradient></defs>`;
   const fix=s=>(s||"").replace(/url\(#GID\)/g,`url(#${id}g)`).replace(/url\(#CID\)/g,`url(#${id}s)`);
   const oi=OIMG.has(of.id)?`<image href="art/outfit-${of.id}.webp" x="${60-OBOX.w/2}" y="${OBOX.y}" width="${OBOX.w}" height="${OBOX.w*OBOX.r}"/>`:"";
-  const hd=HIMG.has(an.id)?`<image href="art/head-${an.id}.webp" x="${60-HBOX.w/2}" y="${HBOX.y}" width="${HBOX.w}" height="${HBOX.w*HBOX.r}"/>`:"";
+  const hs=HSCALE[an.id]||1,hw=HBOX.w*hs,hh=hw*HBOX.r,hy=HBOX.y+HBOX.w*HBOX.r*.99-hh*.99;
+  const hd=HIMG.has(an.id)?`<image href="art/head-${an.id}.webp" x="${60-hw/2}" y="${hy}" width="${hw}" height="${hh}"/>`:"";
   /* 青蛙的眼睛長在頭頂：髮型帽子插圖改放在頭後面，往上移一點，才不會遮住眼睛 */
   const hb=hd&&HAIR_BEHIND[an.id]!=null&&HRIMG[hr.id]?`<g transform="translate(0 ${HAIR_BEHIND[an.id]})">${hairImg(hr.id)}</g>`:null;
   const head=hd||`${C(an.ears)}`;
