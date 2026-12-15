@@ -1176,7 +1176,18 @@ function gEgg(sp,crack=0){const e=sp.egg;let spots="";
 const gShellFront=sp=>`<path d="M36 90 C36 104 47 110 60 110 C73 110 84 104 84 90 L78 94 L72 88 L66 95 L60 88 L54 95 L48 88 L42 94Z" fill="url(#gd-egg-${sp.id})"/>`;
 
 /* 依成長階段（0–4）畫出圖案 */
+/* 開心農場的 ChatGPT 插圖（art/ 資料夾），[寬,高] 是圖檔像素；沒有圖的會用原本的向量圖 */
+const GIMG={"a-chick":[300,286],"a-dino":[225,300],"a-dragon":[300,249],"a-duck":[216,300],"a-magpie":[300,265],"a-owl":[257,300],"a-penguin":[250,300],"a-pheasant":[300,196],"a-turtle":[300,209],"e-egg0":[205,260],"e-egg1":[210,260],"e-egg2":[260,244],"e-nest":[260,196],"e-shell":[260,206]};
+const gImg=(n,cx,bottom,h,maxW=999)=>{const d=GIMG[n];let w=h*d[0]/d[1];if(w>maxW){h=h*maxW/w;w=maxW}return `<image href="art/${n}.webp" x="${(cx-w/2).toFixed(1)}" y="${(bottom-h).toFixed(1)}" width="${w.toFixed(1)}" height="${h.toFixed(1)}"/>`};
+const gHasImg=sp=>sp.type==="pet"&&GIMG["a-"+sp.id]&&GIMG["e-nest"];
 function gArt(spId,stage,cls="g-art"){const sp=GSPI[spId];let body="";
+  if(gHasImg(sp)){
+    const nest=`<ellipse cx="60" cy="114" rx="40" ry="5" fill="#000" opacity=".12"/>`+gImg("e-nest",60,119,70);
+    let mid;
+    if(stage<=2)mid=`<g class="${stage>0?"g-wobble":""}">${gImg("e-egg"+stage,60,102,64)}</g>`;
+    else if(stage===3)mid=gImg("a-"+sp.id,60,100,54,70)+gImg("e-shell",60,110,38);
+    else mid=`<g class="g-bob">${gImg("a-"+sp.id,60,106,84,104)}</g>`;
+    return `<svg class="${cls}" viewBox="0 0 120 120" role="img" aria-label="${sp.name}">${nest+mid}</svg>`}
   if(sp.type==="plant"){
     const pot=sp.r==="SR"?"gd-pot3":sp.r==="R"?"gd-pot2":"gd-pot";
     let top="";
@@ -1218,7 +1229,7 @@ function addSun(p,n){if(!n)return 0;fixGarden(p);p.garden.sun+=n;return n}
 const gStageOf=sl=>{const f=sl.g/G_NEED[GSPI[sl.sp].r];return f>=1?4:f>=.7?3:f>=.4?2:f>0?1:0};
 const gCaredToday=sl=>sl.d===today()?sl.n:0;
 const gRarName={N:"普通",R:"稀有",SR:"超稀有"};
-function gPetArt(spId,cls="g-pet"){return `<svg class="${cls}" viewBox="8 26 104 80" role="img" aria-label="${GSPI[spId].name}">${PET_ART[spId]()}</svg>`}
+function gPetArt(spId,cls="g-pet"){if(GIMG["a-"+spId])return `<svg class="${cls}" viewBox="0 0 100 100" role="img" aria-label="${GSPI[spId].name}">${gImg("a-"+spId,50,98,96,98)}</svg>`;return `<svg class="${cls}" viewBox="8 26 104 80" role="img" aria-label="${GSPI[spId].name}">${PET_ART[spId]()}</svg>`}
 const gArtEl=(id,st,cls)=>h("span",{class:"g-artbox",html:gArt(id,st,cls)});
 
 function gCare(kind,i){
@@ -1251,7 +1262,7 @@ function gBuy(spId,type){
 function GSlot(kind,i){
   const p=P(),sl=p.garden[kind][i],plant=kind==="pots";
   if(!sl)return h("div",{class:"g-slot empty"},
-    h("span",{class:"g-artbox",html:`<svg class="g-art" viewBox="0 0 120 120" aria-hidden="true">${plant?gPot()+gSoil():gNestBack()+gNestFront()}</svg>`}),
+    h("span",{class:"g-artbox",html:`<svg class="g-art" viewBox="0 0 120 120" aria-hidden="true">${plant?gPot()+gSoil():GIMG["e-nest"]?gImg("e-nest",60,119,70):gNestBack()+gNestFront()}</svg>`}),
     h("b",{text:plant?"空花盆":"空鳥巢"}),
     h("button",{class:"btn",text:plant?"去挑種子":"去挑蛋",onclick:()=>{gView="shop";gShop=plant?"plant":"pet";render()}}));
   const sp=GSPI[sl.sp],st=gStageOf(sl),need=G_NEED[sp.r],done=gCaredToday(sl);
