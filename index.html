@@ -966,7 +966,7 @@ const HBOX={w:72,y:19,r:960/1036};
 /* 小狗、無尾熊的臉畫得比較小：放大，下巴位置不變 */
 const HSCALE={dog:1.45,koala:1.45};
 /* 髮型帽子插圖（art/hair-*.webp）：同一比例（原圖 850px ≈ 62），水平置中；[原圖寬, 原圖高, 上緣 y] */
-const HRIMG={"pigtails":[1100,568,24],"pumpkin-hat":[830,677,7],"rainbow":[800,524,21],"santa-hat":[850,633,10],"spiky":[850,577,21],"tuft":[310,207,26],"witch":[850,676,6],"bangs":[850,517,21],"beanie":[830,673,6],"bob":[900,651,20],"bun":[790,732,11],"cap":[900,638,9],"curly":[850,573,26]};
+const HRIMG={"pigtails":[1100,568,24],"pumpkin-hat":[830,677,7],"rainbow":[800,524,21],"santa-hat":[850,633,10,5],"spiky":[850,577,21],"tuft":[310,207,26],"witch":[850,676,6],"bangs":[850,517,21],"beanie":[830,673,6],"bob":[900,651,20],"bun":[790,732,11],"cap":[900,638,9,-6],"curly":[850,573,26]};
 /* 配件插圖（art/acc-*.webp）：[中心 x, 中心 y, 寬, 高寬比]。彈弓、獵人陷阱是泰雅族道具，等老師確認圖再加 */
 const ACIMG={"glasses":[60,63,50,.386],"sunglasses":[60,63,50,.328],"headphones":[60,61,72,.764],"scarf":[60,102,54,.872],
  "flower":[80,41,22,.644],"star":[40,40,22,.619],"bat-clip":[80,37,24,.494],"antlers":[60,40,46,.81],"crown":[60,30,30,.725],
@@ -982,7 +982,7 @@ const BGIMG=new Set(["sky","sun","mint","peach","lilac","polka","night","hallowe
 const bgImg=id=>BGIMG.has(id)?`<image href="art/bg-${id}.webp" x="0" y="0" width="120" height="120"/>`:"";
 const HAIR_BEHIND={frog:-7};
 function hairImg(id){const v=HRIMG[id];if(!v)return "";const k=62/850,w=v[0]*k,hh=v[1]*k;
-  return `<image href="art/hair-${id}.webp" x="${60-w/2}" y="${v[2]}" width="${w}" height="${hh}"/>`}
+  return `<image href="art/hair-${id}.webp" x="${60-w/2+(v[3]||0)}" y="${v[2]}" width="${w}" height="${hh}"/>`}
 function avatarSVG(wear,label,art){
   const w=Object.assign({},DEFAULT_WEAR,wear||{});
   const g=s=>ITEM[w[s]]&&ITEM[w[s]].slot===s?ITEM[w[s]]:ITEM[DEFAULT_WEAR[s]];
