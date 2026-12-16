@@ -163,7 +163,7 @@ function updateHeader(){const me=document.getElementById("me");const p=P();
   if(!p){me.replaceChildren();return}
   me.replaceChildren(h("b",{text:`${p.cls}-${p.seat} ${p.name}`}),h("span",{class:"nums"},h("span",{text:`★ ${p.points||0} 點`}),h("span",{text:`券 ${p.tickets||0} 張`})))}
 function render(){
-  const p=P();document.body.dataset.grade=grade;updateHeader();
+  const p=P();document.body.dataset.grade=grade;document.body.dataset.route="zone";updateHeader();
   const gb=document.getElementById("gradeBar");gb.hidden=!p||!!quiz;
   gb.replaceChildren(...GR.map(g=>h("button",{class:"grade",role:"tab","data-g":g.id,"aria-selected":g.id===grade,
     onclick:()=>{grade=g.id;S.patGrade=g.id;save(false);view="home";curPat=null;render()}},h("b",{text:g.name}),h("small",{text:g.sub}))));
