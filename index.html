@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style></head><body><title>單字練習站</title>
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style></head><body><title>動物魔法莊園</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Huninn&family=Noto+Sans+TC:wght@400;500;700&display=swap">
 <style>
@@ -770,7 +770,7 @@ span.crumb{color:var(--ink);text-decoration:none;cursor:default}
   <header>
     <div class="brand">
       <span class="logo" aria-hidden="true">Aa</span>
-      <div class="brand-text"><h1>單字練習站</h1><span>聽、看、說、拼，一起把單字記起來</span></div>
+      <div class="brand-text"><h1>動物魔法莊園</h1><span>聽、看、說、拼，一起把單字記起來</span></div>
     </div>
     <div class="me" id="me"></div>
     <a class="pat-link" id="patLink" href="patterns.html" hidden>句型練習 →</a>
@@ -1894,7 +1894,7 @@ function Login(){
   const seat=h("input",{id:"lgSeat",type:"number",inputmode:"numeric",min:"1",max:"60",placeholder:"例如 12"});
   const name=h("input",{id:"lgName",placeholder:"你的名字",maxlength:"12",autocomplete:"off"});
   const err=h("p",{class:"err",role:"alert",text:loginErr});
-  const hero=h("div",{class:"login-hero"},Av({animal:loginAnimal},"av"),h("h2",{text:"歡迎來到單字練習站"}),
+  const hero=h("div",{class:"login-hero"},Av({animal:loginAnimal},"av"),h("h2",{text:"歡迎來到動物魔法莊園"}),
     h("p",{class:"today",text:`今天是 ${today().replace(/-/g," / ")}`}));
   const picks=h("div",{class:"pick-row",role:"group","aria-label":"選擇你的動物"},...ITEMS.filter(i=>i.slot==="animal"&&i.free).map(a=>
     h("button",{class:"pick","aria-pressed":a.id===loginAnimal,"aria-label":a.name,title:a.name,onclick:()=>{loginAnimal=a.id;keep();render();restore()}},Av({animal:a.id,bg:"sun"},"av",a.name))));
