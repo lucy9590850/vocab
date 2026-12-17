@@ -214,7 +214,7 @@ label.field{display:flex;flex-direction:column;gap:6px;font-weight:700}
 .pick .av{width:100%;height:100%}
 .pick[aria-pressed="true"]{border-color:var(--accent);transform:scale(1.08)}
 .form-grid{display:grid;grid-template-columns:1fr 1fr 2fr;gap:10px}
-.form-grid>*{min-width:0}.form-grid input{width:100%}
+.form-grid>*{min-width:0}.form-grid input,.form-grid select{width:100%}
 [hidden]{display:none!important}
 @media (max-width:480px){.form-grid{grid-template-columns:1fr 1fr}.form-grid .wide{grid-column:span 2}}
 .today{text-align:center;color:var(--muted);font-variant-numeric:tabular-nums}
@@ -1890,7 +1890,9 @@ document.querySelectorAll("nav.tabs-old button").forEach(b=>b.onclick=()=>{
 let loginAnimal="cat",loginErr="",loginTaken=null;
 function Login(){
   const ids=Object.keys(S.profiles).sort();
-  const cls=h("input",{id:"lgCls",inputmode:"numeric",placeholder:"例如 701",maxlength:"6",autocomplete:"off"});
+  /* 班級用選單：七～九年級各 1～4 班 */
+  const cls=h("select",{id:"lgCls"},h("option",{value:"",text:"請選擇"}),
+    ...["7","8","9"].map(g=>h("optgroup",{label:`${"七八九"[g-7]}年級`},...[1,2,3,4].map(n=>h("option",{value:`${g}0${n}`,text:`${g}0${n}`})))));
   const seat=h("input",{id:"lgSeat",type:"number",inputmode:"numeric",min:"1",max:"60",placeholder:"例如 12"});
   const name=h("input",{id:"lgName",placeholder:"你的名字",maxlength:"12",autocomplete:"off"});
   const err=h("p",{class:"err",role:"alert",text:loginErr});
