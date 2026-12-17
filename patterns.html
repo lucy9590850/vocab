@@ -273,6 +273,16 @@ label.field{display:flex;flex-direction:column;gap:6px;font-weight:700}
 .glow::before{content:"";position:absolute;inset:-26px;border-radius:50%;background:conic-gradient(from 0deg,var(--sun),transparent 20%,var(--sun) 40%,transparent 60%,var(--sun) 80%,transparent);opacity:.55;animation:spin 6s linear infinite;z-index:-1}
 @keyframes spin{to{transform:rotate(360deg)}}
 
+/* 樂透屋機器插圖（art/draw-*.webp）：搖一搖，再掉出一顆獎品球 */
+.img-m{position:absolute;inset:0;display:grid;grid-template:100% / 100%;place-items:center}
+.img-m img{max-width:94%;max-height:94%;object-fit:contain;display:block;transform-origin:50% 90%}
+.img-m .rays{z-index:0}.img-m img{position:relative;z-index:1}
+.img-m .ball{position:absolute;z-index:2;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;border:3px solid #6b3f1d;background:linear-gradient(var(--c) 50%,#fff 50%);opacity:0}
+.run .img-m img{animation:chestShake 1.5s ease-in-out}
+.run .img-m .ball{animation:ballPop 1.1s 1.5s cubic-bezier(.3,1.6,.5,1) forwards}
+@keyframes ballPop{0%{opacity:0;transform:scale(.3)}30%{opacity:1}100%{opacity:1;transform:translateY(var(--dy)) scale(1.2)}}
+.machine .mini img{height:136px;width:auto;max-width:100%;object-fit:contain}
+
 /* claw machine */
 .claw-m{position:absolute;inset:0;display:flex;flex-direction:column}
 .claw-glass{position:relative;flex:1;border:6px solid var(--g12);border-bottom:0;border-radius:20px 20px 0 0;background:linear-gradient(#e9f7ff,#cdeeff);overflow:hidden}

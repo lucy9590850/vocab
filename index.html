@@ -274,6 +274,16 @@ label.field{display:flex;flex-direction:column;gap:6px;font-weight:700}
 .glow::before{content:"";position:absolute;inset:-26px;border-radius:50%;background:conic-gradient(from 0deg,var(--sun),transparent 20%,var(--sun) 40%,transparent 60%,var(--sun) 80%,transparent);opacity:.55;animation:spin 6s linear infinite;z-index:-1}
 @keyframes spin{to{transform:rotate(360deg)}}
 
+/* 樂透屋機器插圖（art/draw-*.webp）：搖一搖，再掉出一顆獎品球 */
+.img-m{position:absolute;inset:0;display:grid;grid-template:100% / 100%;place-items:center}
+.img-m img{max-width:94%;max-height:94%;object-fit:contain;display:block;transform-origin:50% 90%}
+.img-m .rays{z-index:0}.img-m img{position:relative;z-index:1}
+.img-m .ball{position:absolute;z-index:2;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;border:3px solid #6b3f1d;background:linear-gradient(var(--c) 50%,#fff 50%);opacity:0}
+.run .img-m img{animation:chestShake 1.5s ease-in-out}
+.run .img-m .ball{animation:ballPop 1.1s 1.5s cubic-bezier(.3,1.6,.5,1) forwards}
+@keyframes ballPop{0%{opacity:0;transform:scale(.3)}30%{opacity:1}100%{opacity:1;transform:translateY(var(--dy)) scale(1.2)}}
+.machine .mini img{height:136px;width:auto;max-width:100%;object-fit:contain}
+
 /* claw machine */
 .claw-m{position:absolute;inset:0;display:flex;flex-direction:column}
 .claw-glass{position:relative;flex:1;border:6px solid var(--g12);border-bottom:0;border-radius:20px 20px 0 0;background:linear-gradient(#e9f7ff,#cdeeff);overflow:hidden}
@@ -2347,7 +2357,12 @@ const MACHINES=[
   {id:"capsule",name:"扭蛋機",slots:["hair","bg"],desc:"轉出新的頭飾或背景"},
   {id:"chest",name:"寶箱",slots:["outfit"],desc:"打開就是一套新服裝"}];
 const PALETTE=["var(--g7)","var(--g8)","var(--g9)","var(--g12)","var(--sun)","#6cc3f0"];
+/* 有插圖就用插圖；ball 是獎品球掉出來的位置（出口，百分比） */
+const DRAW_IMG={claw:{ball:[30,72,18]},capsule:{ball:[50,74,20]},chest:{ball:[50,46,-46]}};
 function machineArt(id,prizeColor){
+  const di=DRAW_IMG[id];
+  if(di)return h("div",{class:"img-m"},id==="chest"?h("div",{class:"rays"}):null,h("img",{src:`art/draw-${id}.webp`,alt:""}),
+    h("i",{class:"ball",style:`left:${di.ball[0]}%;top:${di.ball[1]}%;--dy:${di.ball[2]}px;--c:${prizeColor}`}));
   if(id==="claw"){
     const pl=h("div",{class:"plushes"},...[[6,0],[38,4],[72,0],[108,6],[142,0],[176,3],[206,0],[24,30],[90,32],[160,30]].map(([x,y],i)=>h("i",{style:`left:${x}px;bottom:${y}px;background:${PALETTE[i%PALETTE.length]}`})));
     return h("div",{class:"claw-m"},h("div",{class:"claw-glass"},h("div",{class:"claw-rail"}),
@@ -2366,7 +2381,7 @@ function Draw(){
       h("div",{class:"tickets-hero"},h("span",{class:"big-ticket",html:ICON_TICKET}),h("div",{},h("b",{text:p.tickets}),h("div",{class:"muted",text:"張抽獎券"})),
         h("p",{class:"small muted",style:"flex:1;min-width:200px;margin:0",text:"每完成一次檢測（答對一半以上）得到 1 張，全部答對再多送 1 張。抽到已經有的造型，會自動換成點數。"})),
       h("div",{class:"machines"},...MACHINES.map(m=>h("div",{class:"machine"},
-        h("div",{class:"mini"},h("div",{class:"scene",style:"width:240px;height:240px;transform:scale(.6);margin:-48px"},machineArt(m.id,"var(--sun)"))),
+        h("div",{class:"mini"},DRAW_IMG[m.id]?h("img",{src:`art/draw-${m.id}.webp`,alt:""}):h("div",{class:"scene",style:"width:240px;height:240px;transform:scale(.6);margin:-48px"},machineArt(m.id,"var(--sun)"))),
         h("h3",{text:m.name}),h("p",{text:m.desc}),
         h("button",{class:"btn primary",disabled:p.tickets<1,text:p.tickets<1?"沒有抽獎券":"抽一次（用 1 張）",onclick:()=>spin(m)})))),
       h("p",{class:"odds",text:"機率：普通 55%・稀有 30%・超稀有 12%・傳說 2%・極稀有（泰雅族主題）1%"})))}
