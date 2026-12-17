@@ -879,6 +879,15 @@ const ITEMS=[
  {id:"bob",slot:"hair",off:1,name:"妹妹頭",r:"R",draw:'<path d="M29 68 Q25 29 60 26 Q95 29 91 68 L85 68 Q86 46 74 42 Q60 47 46 42 Q34 46 35 68Z" fill="#3a2a22"/>'},
  {id:"pigtails",slot:"hair",off:1,name:"雙馬尾",r:"R",draw:'<circle cx="27" cy="58" r="9" fill="#5a3a26"/><circle cx="93" cy="58" r="9" fill="#5a3a26"/><path d="M34 49 Q34 29 60 28 Q86 29 86 49 Q74 40 60 42 Q46 40 34 49Z" fill="#5a3a26"/><path d="M26 46 L34 50 L26 54Z M38 46 L30 50 L38 54Z" fill="#ff6f9a"/><path d="M94 46 L86 50 L94 54Z M82 46 L90 50 L82 54Z" fill="#ff6f9a"/>'},
  {id:"cap",slot:"hair",name:"棒球帽",r:"R",draw:'<path d="M33 46 Q33 23 60 23 Q87 23 87 46Z" fill="#e5484d"/><path d="M62 44 Q90 41 99 49 Q82 51 62 48Z" fill="#c23238"/><circle cx="60" cy="23" r="3" fill="#c23238"/><path d="M50 30 Q60 26 70 30" stroke="#fff" stroke-width="2" fill="none"/>'},
+ // ----- 頭飾插圖（2026-12-17 新增）-----
+ {id:"bow",slot:"hair",name:"蝴蝶結",r:"N",draw:""},
+ {id:"flower-clip",slot:"hair",name:"小花髮夾",r:"N",draw:""},
+ {id:"headband",slot:"hair",name:"運動頭帶",r:"N",draw:""},
+ {id:"straw-hat",slot:"hair",name:"草帽",r:"R",draw:""},
+ {id:"beret",slot:"hair",name:"貝雷帽",r:"R",draw:""},
+ {id:"chef-hat",slot:"hair",name:"廚師帽",r:"R",draw:""},
+ {id:"flower-crown",slot:"hair",name:"花圈",r:"SR",gacha:1,draw:""},
+ {id:"pirate-hat",slot:"hair",name:"海盜帽",r:"SR",gacha:1,draw:""},
  {id:"witch",slot:"hair",name:"魔法帽",r:"SR",gacha:1,draw:'<ellipse cx="60" cy="41" rx="35" ry="7" fill="#5b3fb3"/><path d="M42 40 L67 2 L79 40Z" fill="#6f4fd8"/><rect x="44" y="33" width="34" height="6" fill="#ffd166"/><path d="M66 12 l2 4 4 .6 -3 3 .8 4 -3.8 -2 -3.8 2 .8 -4 -3 -3 4 -.6Z" fill="#ffd166"/>'},
  {id:"rainbow",slot:"hair",off:1,name:"彩虹瀏海",r:"SSR",gacha:1,grad:1,draw:'<path d="M33 52 Q31 29 60 27 Q89 29 87 52 Q80 42 70 44 Q64 38 58 44 Q50 38 44 45 Q38 42 33 52Z" fill="url(#GID)"/>'},
  // outfits
@@ -990,7 +999,7 @@ const HBOX={w:72,y:19,r:960/1036};
 /* 小狗、無尾熊的臉畫得比較小：放大，下巴位置不變 */
 const HSCALE={dog:1.45,koala:1.45};
 /* 髮型帽子插圖（art/hair-*.webp）：同一比例（原圖 850px ≈ 62），水平置中；[原圖寬, 原圖高, 上緣 y] */
-const HRIMG={"pigtails":[1100,568,24],"pumpkin-hat":[830,677,7],"rainbow":[800,524,21],"santa-hat":[850,633,10,5],"spiky":[850,577,21],"tuft":[310,207,26],"witch":[850,676,6],"bangs":[850,517,21],"beanie":[830,673,6],"bob":[900,651,20],"bun":[790,732,11],"cap":[900,638,12,-3],"curly":[850,573,26]};
+const HRIMG={"beret":[823,489,14],"bow":[850,542,11],"chef-hat":[795,578,3],"flower-clip":[411,242,30,14],"flower-crown":[877,495,17],"headband":[877,407,19],"pirate-hat":[987,697,2],"straw-hat":[1097,543,13],"pigtails":[1100,568,24],"pumpkin-hat":[830,677,7],"rainbow":[800,524,21],"santa-hat":[850,633,10,5],"spiky":[850,577,21],"tuft":[310,207,26],"witch":[850,676,6],"bangs":[850,517,21],"beanie":[830,673,6],"bob":[900,651,20],"bun":[790,732,11],"cap":[900,638,12,-3],"curly":[850,573,26]};
 /* 配件插圖（art/acc-*.webp）：[中心 x, 中心 y, 寬, 高寬比]。彈弓、獵人陷阱是泰雅族道具，等老師確認圖再加 */
 const ACIMG={"glasses":[60,63,50,.386],"sunglasses":[60,63,50,.328],"headphones":[60,61,72,.764],"scarf":[60,102,54,.872],
  "flower":[80,41,22,.644],"star":[40,40,22,.619],"bat-clip":[80,37,24,.494],"antlers":[60,40,46,.81],"crown":[60,30,30,.725],
