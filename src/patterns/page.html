@@ -19,6 +19,12 @@
 .pat-card .fx{font-family:"Baloo 2",var(--body);font-size:.9rem;color:var(--muted);line-height:1.35}
 .pat-card .best{align-self:flex-start;font-size:.75rem;font-weight:700;padding:1px 9px;border-radius:999px;background:var(--sunk);color:var(--muted)}
 .pat-card .best.good{background:var(--ok-soft);color:var(--ok)}
+/* 草地背景上的句型方格改深色，字比較清楚 */
+body[data-route] .pat-card{background:rgba(58,40,28,.94);border-color:rgba(58,40,28,.94);color:#fff6e8;box-shadow:0 8px 20px -10px rgba(30,20,10,.6)}
+body[data-route] .pat-card:hover{border-color:#ffd66b}
+body[data-route] .pat-card .num{color:#7fe0a8}
+body[data-route] .pat-card .fx{color:#e8d3b8}
+body[data-route] .panel .ex-row .zh{color:#e8d3b8}
 .formula{font-family:"Baloo 2",var(--body);font-weight:700;font-size:1.25rem;background:var(--accent-soft);color:var(--ink);border-left:6px solid var(--accent);
   border-radius:12px;padding:10px 14px;line-height:1.4}
 .explain{margin:0;padding-left:1.2em;display:flex;flex-direction:column;gap:4px}

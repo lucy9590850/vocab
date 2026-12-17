@@ -637,6 +637,13 @@ body[data-route="zone"] .brand-text span{color:#6b3f1d;text-shadow:none}
 body[data-route] .me-plain{background:rgba(255,252,245,.92);border-radius:999px;padding:4px 12px;box-shadow:0 3px 0 rgba(107,63,29,.18)}
 body[data-route="map"] .v-hint{color:#fff;font-weight:700;text-shadow:0 1px 3px rgba(60,35,15,.9),0 0 8px rgba(60,35,15,.5)}
 
+/* 區域裡的大方格改深色（深咖啡木板），裡面的按鈕、選項維持淺色，對比清楚 */
+body[data-route="zone"] .panel{background:rgba(58,40,28,.94);color:#fff6e8;--ink:#fff6e8;--muted:#e8d3b8;box-shadow:0 12px 30px -12px rgba(30,20,10,.6)}
+/* 深色方格裡本身是淺底的小方塊：字改回深色 */
+:where(body[data-route="zone"] .panel) :is(button,input,select,textarea,.pill,.chip,.item,.opt,.machine,.z-bubble,.note,.tw-list li,.ex-body,.formula,.g-scene,.g-slot,.send,.reward,.stat,.type,.tok,.wtok,.task-list li,.feedback,.bp-res>span,.bp-title){--ink:#3b2a1e;--muted:#8a6d58;color:var(--ink)}
+:where(body[data-route="zone"] .panel) :is(.book-count,.tickets-hero b){color:#ffd66b}
+:where(body[data-route="zone"] .panel) details.ex>summary{color:#7fe0a8}
+
 /* 動物村莊 */
 body[data-route="map"] .app{max-width:1060px}
 .crumbs{display:flex;align-items:center;gap:6px;flex-wrap:wrap;background:var(--surface);border:2px solid var(--line);border-radius:999px;padding:5px 12px 5px 5px;font-size:.92rem;align-self:flex-start;max-width:100%}
