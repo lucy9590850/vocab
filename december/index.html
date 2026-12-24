@@ -54,8 +54,8 @@ main{max-width:1000px;margin:auto;padding:24px max(5vw,16px) 60px}
 </div></header>
 <nav><div class="in" id="tabs"></div></nav>
 <style>
-.hero{display:grid;grid-template-columns:150px minmax(0,1fr);gap:20px;align-items:center;margin-bottom:18px}
-.hero svg{width:150px;height:120px}
+.hero{display:grid;grid-template-columns:190px minmax(0,1fr);gap:20px;align-items:center;margin-bottom:18px}
+.hero img{width:190px;height:190px;border-radius:28px;background:#fff;box-shadow:0 6px 18px rgb(0 0 0/.08);display:block}
 .hero h2{margin:0;font-size:clamp(28px,4vw,38px);line-height:1.05}
 .hero .zh{color:var(--mut);font-size:17px}
 .redo{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
@@ -88,7 +88,7 @@ select.no{border-color:var(--bad)}
 .heard .t{font-size:19px;color:var(--ink);font-family:Fredoka,sans-serif;margin-bottom:2px}
 .ok{color:var(--ok)}.part{color:var(--gold)}.miss{color:var(--bad);text-decoration:underline wavy}
 .msg{font-weight:700;color:var(--ink)}
-@media(max-width:600px){.hero{grid-template-columns:96px minmax(0,1fr);gap:12px}.hero svg{width:96px;height:78px}.sc{margin-left:0;width:100%}}
+@media(max-width:600px){.hero{grid-template-columns:120px minmax(0,1fr);gap:14px}.hero img{width:120px;height:120px;border-radius:20px}.sc{margin-left:0;width:100%}}
 </style>
 <main id="view"></main>
 <style>
@@ -124,12 +124,7 @@ const P=[
   s:["Today is Chinese New Year.","We have a big [dinner] together.","Grandma gives me a [red] envelope.","We eat yummy [dumplings] for good luck."]}
 ];
 const PASS=80;
-const ART=[
- '<svg viewBox="0 0 150 120"><polygon points="75,14 112,92 38,92" fill="var(--pine)"/><polygon points="75,14 98,62 52,62" fill="color-mix(in srgb,var(--pine) 80%,#fff)"/><rect x="68" y="92" width="14" height="14" fill="#8a5a33"/><polygon points="75,2 79,12 89,12 81,18 84,28 75,22 66,28 69,18 61,12 71,12" fill="var(--gold)"/><rect x="92" y="94" width="24" height="18" rx="2" fill="var(--red)"/><rect x="102" y="94" width="4" height="18" fill="var(--gold)"/><circle cx="62" cy="76" r="4" fill="var(--red)"/><circle cx="88" cy="70" r="4" fill="var(--gold)"/><circle cx="78" cy="48" r="3.5" fill="var(--red)"/></svg>',
- '<svg viewBox="0 0 150 120"><path d="M18 84 Q30 100 60 98 L120 98 Q134 98 136 86" fill="none" stroke="var(--gold)" stroke-width="5" stroke-linecap="round"/><path d="M30 60 L110 60 Q122 60 120 84 L36 84 Q28 72 30 60Z" fill="var(--red)"/><circle cx="70" cy="34" r="16" fill="#f4c9a8"/><path d="M54 30 Q70 2 92 24 Z" fill="var(--red)"/><circle cx="94" cy="24" r="5" fill="#fff"/><path d="M56 40 Q70 66 84 40 Q70 48 56 40Z" fill="#fff"/><rect x="56" y="50" width="28" height="12" fill="var(--red)"/></svg>',
- '<svg viewBox="0 0 150 120"><g stroke-width="3" stroke-linecap="round"><g stroke="var(--gold)"><path d="M45 45 L45 22 M45 45 L62 32 M45 45 L28 32 M45 45 L62 52 M45 45 L28 52 M45 45 L45 66"/></g><g stroke="var(--red)"><path d="M105 38 L105 18 M105 38 L120 28 M105 38 L90 28 M105 38 L120 48 M105 38 L90 48 M105 38 L105 58"/></g><g stroke="var(--pine)"><path d="M78 80 L78 66 M78 80 L90 72 M78 80 L66 72 M78 80 L90 88 M78 80 L66 88"/></g></g><rect x="10" y="106" width="130" height="6" rx="3" fill="var(--line)"/></svg>',
- '<svg viewBox="0 0 150 120"><rect x="44" y="18" width="62" height="90" rx="6" fill="var(--red)"/><path d="M44 24 Q75 56 106 24" fill="color-mix(in srgb,var(--red) 75%,#000)"/><circle cx="75" cy="66" r="16" fill="var(--gold)"/><text x="75" y="73" text-anchor="middle" font-size="20" font-weight="700" fill="var(--red)" font-family="Noto Sans TC">福</text></svg>'
-];
+const ART=["tree","santa","newyear","cny"].map((n,p)=>`<img src="img/${n}.webp" width="200" height="200" alt="">`);
 const KEY="dec-english-v1";
 let st={info:{cl:"",no:"",nm:""},best:{},tries:{},fill:{},at:"",hist:[]};
 try{const v=JSON.parse(localStorage.getItem(KEY)||"null");if(v)st=Object.assign(st,v)}catch(e){}
