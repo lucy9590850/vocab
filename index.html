@@ -1692,8 +1692,9 @@ function villageSVG(lv){
 
 /* ---------- 動物村莊：等級（練習 1 分鐘 = 1 經驗值） ---------- */
 const LV_MAX=30;
-/* 測試捷徑：座號 98、99 是老師的測試帳號，所有區域都不用等級就能進去（測完到試算表刪掉這兩列） */
-const isTester=p=>!!p&&["98","99"].includes(String(p.seat));
+/* 測試捷徑：座號 98、99（任何班級）和 802 班 16 號是老師的測試帳號，所有區域都不用等級就能進去 */
+const TESTERS=["802-16"];
+const isTester=p=>!!p&&(["98","99"].includes(String(p.seat))||TESTERS.includes(`${p.cls}-${p.seat}`));
 const openLv=p=>isTester(p)?99:lvOf(p.xp);
 const lvTotal=n=>Math.round(2.5*(n-1)*(n+2));          /* 升到 Lv n 需要的累積經驗 */
 const lvOf=xp=>{let n=1;while(n<LV_MAX&&xp>=lvTotal(n+1))n++;return n};
