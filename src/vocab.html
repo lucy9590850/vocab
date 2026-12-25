@@ -336,44 +336,65 @@ label.field{display:flex;flex-direction:column;gap:6px;font-weight:700}
 @media (max-width:440px){.vs-bar .btn.big{flex-basis:100%}}
 .gp-empty{margin:0;padding:12px 14px;border-radius:16px;background:rgba(255,246,232,.1);color:#ffd66b;font-weight:700}
 .gp .link-btn{align-self:center;color:#ffd66b}
-/* 作答舞台（全畫面、紫色） */
+/* 作答舞台（全畫面、海洋寶藏）：海底背景、泡泡、寶石答案、答對冒金幣 */
 .kq{position:fixed;inset:0;z-index:70;display:flex;flex-direction:column;gap:12px;padding:14px max(14px,calc(50% - 440px)) 18px;
-  background:radial-gradient(circle at 50% 30%,#6a35c9 0,#46199a 45%,#2b0d63 100%);color:#fff;overflow:auto;font-family:var(--round)}
-.kq::before{content:"";position:absolute;inset:0;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cg fill='%23ffffff' fill-opacity='.05'%3E%3Cpath d='M20 10l12 20H8z'/%3E%3Ccircle cx='90' cy='30' r='12'/%3E%3Crect x='14' y='76' width='22' height='22' rx='3'/%3E%3Cpath d='M90 70l14 14-14 14-14-14z'/%3E%3C/g%3E%3C/svg%3E")}
-.kq>*{position:relative}
+  background:linear-gradient(180deg,#1fb5c9 0%,#0f7fa8 38%,#0b4f86 75%,#08345f 100%);color:#fff;overflow:auto;font-family:var(--round)}
+.kq::before{content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(ellipse 60% 30% at 50% -5%,rgba(255,255,255,.35),transparent 70%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='120' viewBox='0 0 400 120'%3E%3Cpath d='M30 120c0-30 14-40 8-70s10-40 4-50M60 120c0-24-12-34-6-58s-8-36-2-52M330 120c0-30 12-44 6-72s10-36 6-48M360 120c0-20-10-30-4-50' stroke='%2306314f' stroke-opacity='.55' stroke-width='9' fill='none' stroke-linecap='round'/%3E%3Cpath d='M0 120c40-14 80-14 120-6s90 10 140 0 100-8 140 2v4H0z' fill='%23e9cf93' fill-opacity='.85'/%3E%3C/svg%3E") bottom center/100% auto no-repeat}
+.kq-bub{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+.kq-bub i{position:absolute;bottom:-30px;border-radius:50%;border:2px solid rgba(255,255,255,.55);background:radial-gradient(circle at 30% 30%,rgba(255,255,255,.7),rgba(255,255,255,.08) 60%);animation:bubUp linear infinite}
+@keyframes bubUp{0%{transform:translate(0,0);opacity:0}10%{opacity:1}50%{transform:translate(12px,-55vh)}100%{transform:translate(-8px,-110vh);opacity:0}}
+.kq-body{position:relative;z-index:1;flex:1;display:flex;flex-direction:column;gap:12px}
 .kq-top{display:flex;align-items:center;gap:8px}
-.kq-pill{background:rgba(255,255,255,.18);border-radius:999px;padding:5px 14px;font-weight:800;font-size:.95rem}
-.kq-pill.fire{background:#ff8a00}
-.kq-quit{margin-left:auto;font:inherit;font-weight:700;background:none;border:2px solid rgba(255,255,255,.5);color:#fff;border-radius:999px;padding:4px 14px;cursor:pointer}
-.kq-q{background:#fff;color:#2b1a4d;border-radius:14px;padding:14px 16px 16px;text-align:center;box-shadow:0 6px 0 rgba(0,0,0,.25)}
-.kq-q small{color:#6b5a8a;font-weight:700}
+.kq-pill{background:rgba(255,255,255,.2);border:2px solid rgba(255,255,255,.35);border-radius:999px;padding:4px 13px;font-weight:800;font-size:.95rem}
+.kq-pill.fire{background:#ffb020;border-color:#ffd36b;color:#5a3000}
+.kq-pill.coin{background:#ffd23f;border-color:#fff0a8;color:#7a4a00}
+.kq-quit{margin-left:auto;font:inherit;font-weight:700;background:rgba(8,52,95,.35);border:2px solid rgba(255,255,255,.5);color:#fff;border-radius:999px;padding:4px 14px;cursor:pointer}
+.kq-q{position:relative;background:linear-gradient(180deg,#fffdf7,#f3ecdf);color:#123a5a;border-radius:26px 26px 26px 26px / 22px 22px 34px 34px;padding:16px 18px 18px;text-align:center;
+  border:3px solid #fff;box-shadow:0 0 0 4px rgba(255,255,255,.25),0 8px 0 rgba(4,40,70,.35)}
+.kq-q::before{content:"";position:absolute;left:50%;top:-14px;width:26px;height:26px;margin-left:-13px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#e7e3f2 55%,#bfb6d6);box-shadow:0 2px 4px rgba(0,0,0,.25)}
+.kq-q small{color:#2f7ea3;font-weight:800}
 .kq-word{display:flex;align-items:center;justify-content:center;gap:10px;font-family:"Baloo 2",var(--body);font-size:clamp(1.8rem,7vw,2.8rem);font-weight:800;line-height:1.2;word-break:break-word}
-.kq-word .icon-btn{color:#46199a}
-.kq-mid{flex:1;display:grid;place-items:center;min-height:96px}
-.kq-timer{--p:1;width:86px;height:86px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(#ffd23f calc(var(--p)*360deg),rgba(255,255,255,.16) 0);box-shadow:0 4px 0 rgba(0,0,0,.25)}
-.kq-timer span{display:grid;place-items:center;width:68px;height:68px;border-radius:50%;background:#46199a;font-family:"Baloo 2",var(--body);font-size:2rem;font-weight:800}
-.kq-ans{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.kq-a{position:relative;font:inherit;font-weight:800;font-size:clamp(1.05rem,4.2vw,1.4rem);color:#fff;border:0;border-radius:12px;min-height:92px;padding:12px 14px 12px 56px;text-align:left;
-  display:flex;align-items:center;cursor:pointer;box-shadow:0 6px 0 rgba(0,0,0,.28);transition:transform .1s,opacity .25s;word-break:break-word}
-.kq-a:active:not(:disabled){transform:translateY(4px);box-shadow:0 2px 0 rgba(0,0,0,.28)}
-.kq-a.c0{background:#e5484d}.kq-a.c1{background:#2f6fdc}.kq-a.c2{background:#e8a200}.kq-a.c3{background:#2f9e44}
-.kq-shape{position:absolute;left:14px;top:50%;width:30px;height:30px;transform:translateY(-50%)}
-.kq-a.dim{opacity:.28}.kq-a.picked{opacity:.55;outline:4px solid #fff}
-.kq-a.right{outline:5px solid #fff;animation:pop .4s}
+.kq-word .icon-btn{color:#0f7fa8}
+.kq-mid{flex:1;display:grid;place-items:center;min-height:100px;position:relative}
+.kq-timer{--p:1;width:90px;height:90px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(#ffd23f calc(var(--p)*360deg),rgba(255,255,255,.18) 0);
+  box-shadow:0 0 0 4px rgba(255,255,255,.3),0 6px 14px rgba(0,30,60,.35)}
+.kq-timer span{display:grid;place-items:center;width:70px;height:70px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#3fc6dc,#0b5f91);font-family:"Baloo 2",var(--body);font-size:2rem;font-weight:800}
+.kq-ans{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.kq-a{position:relative;font:inherit;font-weight:800;font-size:clamp(1.05rem,4.2vw,1.4rem);color:#fff;border:3px solid rgba(255,255,255,.55);border-radius:20px;min-height:92px;padding:12px 14px 12px 60px;text-align:left;
+  display:flex;align-items:center;cursor:pointer;transition:transform .1s,opacity .25s;word-break:break-word;text-shadow:0 2px 0 rgba(0,0,0,.2);overflow:hidden;
+  background:var(--g);box-shadow:inset 0 -6px 0 rgba(0,0,0,.18),0 6px 0 var(--d),0 10px 16px rgba(0,30,60,.3)}
+.kq-a::after{content:"";position:absolute;left:10%;right:10%;top:6px;height:34%;border-radius:999px;background:linear-gradient(rgba(255,255,255,.55),rgba(255,255,255,0));pointer-events:none}
+.kq-a:active:not(:disabled){transform:translateY(4px);box-shadow:inset 0 -6px 0 rgba(0,0,0,.18),0 2px 0 var(--d)}
+.kq-a.c0{--g:linear-gradient(160deg,#ff6f8a,#d92c55);--d:#99173a}
+.kq-a.c1{--g:linear-gradient(160deg,#5aa8ff,#2564d8);--d:#173f91}
+.kq-a.c2{--g:linear-gradient(160deg,#ffcf4a,#f09a00);--d:#a86300}
+.kq-a.c3{--g:linear-gradient(160deg,#3fe0a8,#0f9e6e);--d:#0a6847}
+.kq-shape{position:absolute;left:14px;top:50%;width:34px;height:34px;transform:translateY(-50%);filter:drop-shadow(0 2px 0 rgba(0,0,0,.2))}
+.kq-a.dim{opacity:.3}.kq-a.picked{opacity:.55;border-color:#fff}
+.kq-a.right{border-color:#fff;box-shadow:0 0 0 4px #ffd23f,0 6px 0 var(--d);animation:pop .4s}
 .kq-mark{margin-left:auto;font-size:1.8rem}
-.kq-fb{display:flex;flex-direction:column;align-items:center;gap:4px;padding:16px 34px;border-radius:20px;box-shadow:0 6px 0 rgba(0,0,0,.28);animation:pop .35s;text-align:center}
+.kq-fb{display:flex;flex-direction:column;align-items:center;gap:4px;padding:14px 34px;border-radius:24px;border:3px solid rgba(255,255,255,.7);box-shadow:0 6px 0 rgba(4,40,70,.4);animation:pop .35s;text-align:center}
 .kq-fb b{font-size:2rem}.kq-fb span{font-size:1.1rem;font-weight:700}
-.kq-fb.ok{background:#2f9e44}.kq-fb.bad{background:#e5484d}
+.kq-fb.ok{background:linear-gradient(160deg,#3fe0a8,#0f9e6e)}.kq-fb.bad{background:linear-gradient(160deg,#ff6f8a,#d92c55)}
+.kq-coins{position:absolute;left:50%;top:50%;pointer-events:none}
+.kq-coins i{position:absolute;width:26px;height:26px;margin:-13px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff6b0,#ffd23f 45%,#d99a00);border:2px solid #b87d00;
+  animation:coinOut .9s cubic-bezier(.2,.8,.4,1) forwards;opacity:0}
+@keyframes coinOut{0%{transform:translate(0,0) scale(.4);opacity:1}70%{opacity:1}100%{transform:translate(var(--x),var(--y)) scale(1);opacity:0}}
 .kq-center{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center}
-.kq-title{font-size:2.2rem;font-weight:800;margin:0;color:#fff}
-.kq-sub{margin:0;color:rgba(255,255,255,.85);font-weight:700}
-.kq-count{width:140px;height:140px;border-radius:50%;display:grid;place-items:center;background:#fff;color:#46199a;font-family:"Baloo 2",var(--body);font-size:5rem;font-weight:800;animation:pop .5s;box-shadow:0 8px 0 rgba(0,0,0,.25)}
+.kq-title{font-size:2.2rem;font-weight:800;margin:0;color:#fff;text-shadow:0 3px 0 rgba(4,40,70,.45)}
+.kq-sub{margin:0;color:rgba(255,255,255,.92);font-weight:700}
+.kq-chest{width:min(200px,50vw);height:auto;filter:drop-shadow(0 10px 12px rgba(0,20,40,.4))}
+.kq-chest.bob{animation:chestBob 1.6s ease-in-out infinite}
+@keyframes chestBob{50%{transform:translateY(-8px)}}
+.kq-count{width:120px;height:120px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#fff,#e6f7fb 60%,#bfe3ee);color:#0b5f91;font-family:"Baloo 2",var(--body);font-size:4.4rem;font-weight:800;animation:pop .5s;box-shadow:0 0 0 6px rgba(255,255,255,.3),0 8px 0 rgba(4,40,70,.35)}
 .kq-score{display:flex;align-items:baseline;gap:8px;font-family:"Baloo 2",var(--body)}
-.kq-score b{font-size:6rem;line-height:1;color:#ffd23f}.kq-score span{font-size:2rem;font-weight:800}
+.kq-score b{font-size:6rem;line-height:1;color:#ffd23f;text-shadow:0 4px 0 #a86300}.kq-score span{font-size:2rem;font-weight:800}
 .kq-verdict{font-size:1.4rem;font-weight:800;margin:6px 0}
-.kq-btn{font:inherit;font-weight:800;font-size:1.2rem;background:#fff;color:#46199a;border:0;border-radius:999px;padding:12px 34px;cursor:pointer;box-shadow:0 5px 0 rgba(0,0,0,.25)}
+.kq-btn{font:inherit;font-weight:800;font-size:1.2rem;background:linear-gradient(#ffe27a,#ffc21a);color:#6b3f00;border:3px solid #fff3c0;border-radius:999px;padding:11px 34px;cursor:pointer;box-shadow:0 5px 0 #b87d00}
 .kq-btn:disabled{opacity:.6}
-@media (max-width:440px){.kq-a{min-height:84px;padding-left:50px}.kq-shape{left:12px;width:26px;height:26px}}
+@media (max-width:440px){.kq-a{min-height:84px;padding-left:54px}.kq-shape{left:12px;width:30px;height:30px}}
 /* 頒獎台 */
 .podium{display:grid;grid-template-columns:repeat(3,1fr);align-items:end;gap:8px;padding:6px 0 0;max-width:420px;margin:0 auto;width:100%}
 .pd{display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center;min-width:0}
@@ -2954,11 +2975,13 @@ function compQuestions(set,seed,n){
 let cp=null;
 /* 作答畫面：紫色大舞台、四色形狀答案、每題倒數計時、答完全畫面顯示對錯 */
 const KQ_TIME=15000;
-const KQ_SHAPES=[
-  '<svg viewBox="0 0 32 32"><path d="M16 4 30 28H2Z" fill="#fff"/></svg>',
-  '<svg viewBox="0 0 32 32"><path d="M16 2 30 16 16 30 2 16Z" fill="#fff"/></svg>',
-  '<svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="13" fill="#fff"/></svg>',
-  '<svg viewBox="0 0 32 32"><rect x="4" y="4" width="24" height="24" rx="3" fill="#fff"/></svg>'];
+const KQ_SHAPES=[ /* 四種寶石：三角、菱形、圓形、方形切面 */
+  '<svg viewBox="0 0 32 32"><path d="M16 3 30 28H2Z" fill="#fff"/><path d="M16 3 16 28M16 12 8 28M16 12 24 28" stroke="#d92c55" stroke-opacity=".35" stroke-width="1.6"/></svg>',
+  '<svg viewBox="0 0 32 32"><path d="M16 2 30 16 16 30 2 16Z" fill="#fff"/><path d="M2 16H30M16 2 11 16 16 30 21 16Z" stroke="#2564d8" stroke-opacity=".35" stroke-width="1.6" fill="none"/></svg>',
+  '<svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="14" fill="#fff"/><path d="M16 2v28M2 16h28M7 7l18 18M25 7 7 25" stroke="#f09a00" stroke-opacity=".3" stroke-width="1.4"/><circle cx="16" cy="16" r="6" fill="none" stroke="#f09a00" stroke-opacity=".35" stroke-width="1.6"/></svg>',
+  '<svg viewBox="0 0 32 32"><path d="M9 3H23L29 9V23L23 29H9L3 23V9Z" fill="#fff"/><path d="M9 9H23V23H9ZM9 3 9 9M23 3 23 9M29 9 23 9M3 9 9 9M3 23 9 23M29 23 23 23M9 29 9 23M23 29 23 23" stroke="#0f9e6e" stroke-opacity=".35" stroke-width="1.4" fill="none"/></svg>'];
+const KQ_BUBBLES=()=>h("div",{class:"kq-bub","aria-hidden":"true"},...[[6,14,9],[18,8,12],[30,20,10],[47,10,14],[61,16,8],[74,9,11],[86,22,13],[94,12,9]].map(([x,sz,d],k)=>h("i",{style:`left:${x}%;width:${sz}px;height:${sz}px;animation-duration:${d}s;animation-delay:${-k*1.3}s`})));
+const kqCoins=()=>h("div",{class:"kq-coins","aria-hidden":"true"},...[[-90,-70],[-50,-110],[0,-125],[50,-110],[90,-70],[-110,-20],[110,-20]].map(([x,y],k)=>h("i",{style:`--x:${x}px;--y:${y}px;animation-delay:${k*.04}s`})));
 function playComp(v){
   const set=findSet(v.set);if(!set){toast("找不到這個單字集");return}
   const qs=compQuestions(set,v.seed,v.n);if(!qs.length){toast("這個單字集的單字太少，不能比賽");return}
@@ -2981,7 +3004,7 @@ function cpFinish(){
     c.done.sending=false;c.done.ok=!!(r&&r.ok);if(r&&r.comp){c.done.comp=r.comp;if(r.comp.mine)c.done.saved=r.comp.mine}cpDraw()})}
 function cpDraw(){
   let w=document.getElementById("cpWrap");if(!cp){if(w)w.remove();return}
-  if(!w){w=h("div",{class:"kq",id:"cpWrap",role:"dialog"});document.body.append(w)}
+  if(!w){w=h("div",{class:"kq",id:"cpWrap",role:"dialog"},KQ_BUBBLES(),h("div",{class:"kq-body"}));document.body.append(w)}
   const c=cp,q=c.qs[Math.min(c.i,c.qs.length-1)];
   const title=c.v.k==="live"?"全班限時挑戰":`單字對戰：你 vs ${c.v.f===S.who?c.v.tn:c.v.fn}`;
   const quit=h("button",{class:"kq-quit",text:"離開",onclick:()=>{
@@ -2989,14 +3012,14 @@ function cpDraw(){
     if(c.phase==="ready"){cpClose();return}
     if(!confirm("現在離開，會用目前答對的題數交出成績，不能重新作答。確定嗎？"))return;clearInterval(c.timer);cpFinish()}});
   let kids;
-  if(c.phase==="ready")kids=[h("div",{class:"kq-center"},h("p",{class:"kq-sub",text:title}),h("h2",{class:"kq-title",text:c.v.sn}),
+  if(c.phase==="ready")kids=[h("div",{class:"kq-center"},h("img",{class:"kq-chest bob",src:"art/draw-chest.webp",alt:""}),h("p",{class:"kq-sub",text:title}),h("h2",{class:"kq-title",text:c.v.sn}),
     h("p",{class:"kq-sub",text:`${c.qs.length} 題・每題 ${KQ_TIME/1000} 秒・答對越多越好，一樣多比速度`}),
     h("div",{class:"kq-count",text:String(c.count)}),h("p",{class:"kq-sub",text:"準備好了嗎？"}))];
   else if(c.phase==="end"){const s=c.done.saved||c.done,cm=c.done.comp;
     let verdict=c.done.sending?"成績送出中……":!c.done.ok?"成績沒有送出，請檢查網路後再試一次":
       c.v.k==="live"?"成績送出了！時間到之後公布名次，前三名有抽獎券":"成績送出了！等對手作答完就知道誰贏";
     if(cm&&cm.k==="duel"&&cm.done){const win=(cm.win||[]).includes(S.who),tie=(cm.win||[]).length>1;verdict=tie?"平手！":win?"你贏了！🎉":"這次輸了，下次再挑戰！"}
-    kids=[h("div",{class:"kq-center"},h("p",{class:"kq-sub",text:title}),
+    kids=[h("div",{class:"kq-center"},h("div",{style:"position:relative"},h("img",{class:"kq-chest",src:"art/draw-chest.webp",alt:""}),s.r?kqCoins():null),h("p",{class:"kq-sub",text:title}),
       h("div",{class:"kq-score"},h("b",{text:String(s.r)}),h("span",{text:`/ ${c.qs.length}`})),
       h("p",{class:"kq-sub",text:`答對 ${s.r} 題・作答 ${secs(s.ms)}`}),
       c.done.saved&&c.done.saved.r!==c.done.r?h("p",{class:"kq-sub",text:"你之前已經交過這場的成績了，以第一次為準。"}):null,
@@ -3005,14 +3028,14 @@ function cpDraw(){
       h("button",{class:"kq-btn",disabled:c.done.sending,text:"看排行",onclick:cpClose}))]}
   else{const fb=c.phase==="fb";
     kids=[h("div",{class:"kq-top"},h("span",{class:"kq-pill",text:`${c.i+1} / ${c.qs.length}`}),
-        c.streak>=2?h("span",{class:"kq-pill fire",text:`🔥 連對 ${c.streak}`}):null,h("span",{class:"kq-pill",text:`答對 ${c.right}`}),quit),
+        c.streak>=2?h("span",{class:"kq-pill fire",text:`🔥 連對 ${c.streak}`}):null,h("span",{class:"kq-pill coin",text:`🪙 ${c.right}`}),quit),
       h("div",{class:"kq-q"},h("small",{text:q.en?"這個英文是什麼意思？":"這個中文的英文是？"}),h("div",{class:"kq-word"},h("span",{text:q.q}),q.en?spk(q.w.w):null)),
-      h("div",{class:"kq-mid"},fb?h("div",{class:"kq-fb "+(c.ok?"ok":"bad")},h("b",{text:c.ok?"答對了！":c.pick<0?"時間到！":"答錯了"}),
-        h("span",{text:c.ok?(c.streak>=2?`連續答對 ${c.streak} 題 🔥`:"+1 題"):`正確答案：${q.opts[q.ans]}`})):h("div",{class:"kq-timer",style:"--p:1"},h("span",{text:String(KQ_TIME/1000)}))),
+      h("div",{class:"kq-mid"},fb&&c.ok?kqCoins():null,fb?h("div",{class:"kq-fb "+(c.ok?"ok":"bad")},h("b",{text:c.ok?"答對了！":c.pick<0?"時間到！":"答錯了"}),
+        h("span",{text:c.ok?(c.streak>=2?`連續答對 ${c.streak} 題 🔥`:"+1 枚金幣"):`正確答案：${q.opts[q.ans]}`})):h("div",{class:"kq-timer",style:"--p:1"},h("span",{text:String(KQ_TIME/1000)}))),
       h("div",{class:"kq-ans"},...q.opts.map((o,k)=>h("button",{class:`kq-a c${k}`+(fb?(k===q.ans?" right":k===c.pick?" picked":" dim"):""),disabled:fb,onclick:()=>cpAnswer(k)},
         h("span",{class:"kq-shape",html:KQ_SHAPES[k]}),h("span",{class:"kq-txt",text:o}),fb&&k===q.ans?h("span",{class:"kq-mark",text:"✓"}):null))),
 ]}
-  w.replaceChildren(...kids.filter(Boolean))}
+  w.querySelector(".kq-body").replaceChildren(...kids.filter(Boolean))}
 const secs=ms=>`${(ms/1000).toFixed(1)} 秒`;
 const leftText=end=>{const m=Math.max(0,Math.ceil((end-Date.now())/60000));return `還剩 ${m} 分鐘`};
 
