@@ -193,6 +193,10 @@ label.field{display:flex;flex-direction:column;gap:6px;font-weight:700}
 
 /* header: me chip */
 .me{position:relative;display:flex;align-items:center;gap:10px}
+/* 我的背包：小按鈕放在個人檔案旁邊（不再放在地圖上） */
+.me-bag{font:inherit;font-weight:800;font-size:.78rem;color:#3b2a1e;display:flex;flex-direction:column;align-items:center;gap:0;background:#fff;border:0;border-radius:18px;padding:4px 8px 3px;cursor:pointer;box-shadow:0 3px 0 rgba(168,101,10,.25);flex:none}
+.me-bag img{width:40px;height:40px;object-fit:contain;display:block}
+.me-bag:hover{transform:translateY(-1px)}
 .pat-link{position:relative;background:#fff;color:#3b2a1e;text-decoration:none;font-weight:700;font-size:.9rem;padding:6px 14px;border-radius:999px;box-shadow:0 3px 0 rgba(168,101,10,.3)}
 .pat-link:hover{transform:translateY(-1px)}
 .me:empty{display:none}
@@ -234,7 +238,7 @@ label.field{display:flex;flex-direction:column;gap:6px;font-weight:700}
 .pill{display:inline-flex;align-items:center;gap:5px;font-weight:700;font-size:.85rem;padding:3px 11px;border-radius:999px;background:var(--sunk);font-variant-numeric:tabular-nums}
 .pill.gold{background:var(--gold-soft);color:var(--gold)}
 .pill svg{width:16px;height:16px}
-.slots-tabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px}
+.slots-tabs{display:flex;gap:6px;flex-wrap:wrap;padding-bottom:4px} /* 分類太多時換行，不要跑出畫面 */
 .slot-tab{font:inherit;flex:none;padding:6px 14px;border-radius:999px;border:2px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;font-weight:700}
 .slot-tab[aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
 .items{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:10px}
@@ -632,7 +636,7 @@ details.culture p{margin:4px 0 0;font-size:.72rem;line-height:1.5;color:var(--in
 .season{border-color:var(--sun);background:linear-gradient(var(--gold-soft),var(--surface) 90px)}
 .season.off{background:var(--surface);border-color:var(--line)}
 .season-in{display:flex;flex-direction:column;gap:10px}
-.season-items{display:flex;gap:10px;overflow-x:auto;padding-bottom:4px}
+.season-items{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;padding-bottom:4px}
 .s-item{flex:none;width:92px;display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center;font-weight:700;font-size:.85rem}
 .s-item .av{width:64px;height:64px}
 .s-item small{font-weight:500;color:var(--muted);font-size:.7rem}
@@ -815,13 +819,13 @@ body[data-route="map"] .v-hint{color:#fff;font-weight:700;text-shadow:0 1px 3px 
 /* 區域裡的大方格改深色（深咖啡木板），裡面的按鈕、選項維持淺色，對比清楚 */
 body[data-route="zone"] .panel{background:rgba(58,40,28,.94);color:#fff6e8;--ink:#fff6e8;--muted:#e8d3b8;box-shadow:0 12px 30px -12px rgba(30,20,10,.6)}
 /* 深色方格裡本身是淺底的小方塊：字改回深色 */
-:where(body[data-route="zone"] .panel) :is(button,input,select,textarea,.pill,.chip,.item,.opt,.machine,.z-bubble,.note,.tw-list li,.ex-body,.formula,.g-scene,.g-slot,.send,.reward,.stat,.type,.tok,.wtok,.task-list li,.task,.picker,.msg,.board li,.feedback,.bp-res>span,.bp-title){--ink:#3b2a1e;--muted:#8a6d58;color:var(--ink)}
+:where(body[data-route="zone"] .panel) :is(button,input,select,textarea,.pill,.chip,.item,.opt,.machine,.z-bubble,.note,.tw-list li,.ex-body,.formula,.g-scene,.g-slot,.send,.reward,.stat,.type,.tok,.wtok,.task-list li,.task,.picker,.bp-item,.cloud-box,.msg,.board li,.feedback,.bp-res>span,.bp-title){--ink:#3b2a1e;--muted:#8a6d58;color:var(--ink)}
 :where(body[data-route="zone"] .panel) :is(.book-count,.tickets-hero b){color:#ffd66b}
 :where(body[data-route="zone"] .panel) details.ex>summary{color:#7fe0a8}
 
 /* 動物村莊 */
 body[data-route="map"] .app{max-width:1060px}
-.crumbs{display:flex;align-items:center;gap:6px;flex-wrap:wrap;background:var(--surface);border:2px solid var(--line);border-radius:999px;padding:5px 12px 5px 5px;font-size:.92rem;align-self:flex-start;max-width:100%}
+.crumbs{display:flex;align-items:center;gap:6px;flex-wrap:wrap;background:var(--surface);border:2px solid var(--line);border-radius:24px;padding:5px 12px 5px 5px;font-size:.92rem;align-self:flex-start;max-width:100%}
 .crumb-home{width:34px;height:34px;border-radius:50%;border:0;background:var(--sun);color:#3b2a1e;display:grid;place-items:center;cursor:pointer;flex:none}
 .crumb-home svg{width:18px;height:18px}
 .crumb{font:inherit;border:0;background:none;color:var(--accent);font-weight:700;cursor:pointer;padding:4px 2px;text-decoration:underline;text-underline-offset:3px}
@@ -846,6 +850,7 @@ span.crumb{color:var(--ink);text-decoration:none;cursor:default}
 .z-card:disabled{opacity:.5;cursor:default}
 .z-card b{font-family:var(--round);font-weight:400;font-size:1.2rem}
 .z-card small{color:var(--muted)}
+.z-card small,.z-card b{white-space:normal;overflow-wrap:anywhere;text-overflow:clip}
 .gcard{--c:var(--accent);border-color:color-mix(in srgb,var(--c) 45%,#fff);box-shadow:0 5px 0 color-mix(in srgb,var(--c) 45%,#fff)}
 .gcard[data-g="7"]{--c:var(--g7)}.gcard[data-g="8"]{--c:var(--g8)}.gcard[data-g="9"]{--c:var(--g9)}.gcard[data-g="1200"]{--c:var(--g12)}.gcard[data-g="exam"]{--c:var(--gex)}
 .gc-num{width:64px;height:64px;border-radius:50%;background:var(--c);color:#fff;display:grid;place-items:center;font:800 1.7rem "Baloo 2",var(--body);box-shadow:inset 0 -5px 0 rgba(0,0,0,.15);margin-bottom:4px}
@@ -1715,7 +1720,7 @@ const VIMG={school:{src:"art/b-school.webp",w:196,r:395/440},castle:{src:"art/b-
 const MIMG={owl:[280,317],fox:[280,340],bear:[280,403],lion:[280,381],cat:[280,356],dog:[280,282],rabbit:[280,377],raccoon:[280,307]};
 function vMayor(kind,x,y,hgt=64){const m=MIMG[kind];if(!m)return vAnimal(kind,x,y,1.05);const w=Math.round(hgt*m[0]/m[1]);
   return `<ellipse cx="${x}" cy="${y}" rx="${w*.36}" ry="4" fill="#000" opacity=".16"/><image href="art/m-${kind}.webp" x="${x-w/2}" y="${y-hgt}" width="${w}" height="${hgt}"/>`}
-const VPOS={tower:[302,250],school:[150,336],castle:[452,328],arena:[142,532],style:[462,524],plaza:[302,672],farm:[126,770],draw:[480,770],forest:[302,456]};
+const VPOS={tower:[302,250],school:[150,336],castle:[452,328],arena:[142,532],style:[462,524],plaza:[302,672],farm:[126,770],draw:[480,770],forest:[302,262]};
 const VAP={tower:[-84,4],school:[-104,10],castle:[-104,10],arena:[104,8],style:[-98,8],plaza:[-62,-2],farm:[104,6],draw:[-92,6],forest:[62,2]};
 function villageSVG(lv){
   const W=604,H=906;
@@ -1727,7 +1732,7 @@ function villageSVG(lv){
      `<path d="${road}" stroke="#f8ecd0" stroke-width="15" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`+
      `<path d="${road}" stroke="#e9d3a2" stroke-width="5" fill="none" stroke-linecap="round" stroke-dasharray="1 16" opacity=".8"/>`;
   o+=shade(VBLD.pier(290,826));
-  ZONES.forEach(z=>{const [x,y]=VPOS[z.id]||z.pos,lock=lv<z.lv,im=VIMG[z.id];
+  ZONES.filter(z=>z.id!=="tower").forEach(z=>{const [x,y]=VPOS[z.id]||z.pos,lock=lv<z.lv,im=VIMG[z.id];
     let bld,hit,signY=y+28,lockY=y-56;
     if(im){const iw=im.w,ih=Math.round(im.w*im.r);
       bld=`<ellipse cx="${x}" cy="${y+6}" rx="${iw*.42}" ry="10" fill="#000" opacity=".12"/><image href="${im.src}" x="${x-iw/2}" y="${y+10-ih}" width="${iw}" height="${ih}"/>`;
@@ -2025,7 +2030,9 @@ function updateHeader(){
     p.garden&&p.garden.partner&&GSPI[p.garden.partner]?h("span",{class:"me-pet",html:gPetArt(p.garden.partner,"")}):null,
     h("span",{class:"me-info"},h("b",{text:`${p.cls}-${p.seat} ${p.name}`}),
       (()=>{fixLevel(p);const lv=lvOf(p.xp),c=lvTotal(lv),n=lvTotal(lv+1);return h("span",{class:"me-lv"},h("i",{text:`Lv${lv}`}),h("span",{class:"me-lvbar"},h("span",{style:`width:${lv>=LV_MAX?100:Math.round((p.xp-c)/(n-c)*100)}%`})))})(),
-      h("span",{},h("span",{text:`★ ${p.points} 點`}),h("span",{text:`券 ${p.tickets} 張`})))))}
+      h("span",{},h("span",{text:`★ ${p.points} 點`}),h("span",{text:`券 ${p.tickets} 張`})))),
+    h("button",{class:"me-bag","aria-label":"我的背包",title:"我的背包",onclick:()=>{if(quiz&&!quiz.done&&!confirmLeave("go-tower"))return;go("tower")}},
+      h("img",{src:"art/b-bag.webp",alt:""}),h("span",{text:"背包"})))}
 function render(){
   const p=P();
   if(tab!=="plaza"&&typeof stopFeed==="function")stopFeed();
