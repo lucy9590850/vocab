@@ -1692,6 +1692,9 @@ function villageSVG(lv){
 
 /* ---------- 動物村莊：等級（練習 1 分鐘 = 1 經驗值） ---------- */
 const LV_MAX=30;
+/* 測試捷徑：座號 98、99 是老師的測試帳號，所有區域都不用等級就能進去（測完到試算表刪掉這兩列） */
+const isTester=p=>!!p&&["98","99"].includes(String(p.seat));
+const openLv=p=>isTester(p)?99:lvOf(p.xp);
 const lvTotal=n=>Math.round(2.5*(n-1)*(n+2));          /* 升到 Lv n 需要的累積經驗 */
 const lvOf=xp=>{let n=1;while(n<LV_MAX&&xp>=lvTotal(n+1))n++;return n};
 const TITLES=[[1,"單字小苗"],[3,"認真小學徒"],[5,"單字探險家"],[8,"句子魔法師"],[12,"英文小達人"],[16,"村莊英雄"],[20,"傳說英文大師"],[25,"動物村守護神"]];
@@ -1834,7 +1837,7 @@ function LevelCard(p,big){
     big?null:h("div",{class:"lv-stats"},h("span",{},h("b",{text:p.points}),"點數"),h("span",{},h("b",{text:p.tickets}),"抽獎券"),h("span",{},h("b",{text:p.xp}),"總練習分鐘")))}
 
 function VillageHome(){
-  const p=P(),lv=lvOf(p.xp),cs=curSet(),g=GRADES.find(x=>x.id===S.grade);
+  const p=P(),lv=openLv(p),cs=curSet(),g=GRADES.find(x=>x.id===S.grade);
   const map=h("div",{class:"v-wrap",html:villageSVG(lv)});
   map.querySelectorAll(".v-zone").forEach(el=>{const z=ZONE[el.dataset.z];
     const open=()=>{if(lv<z.lv){toast(`${z.name}要 Lv${z.lv} 才能進入，再練習 ${lvTotal(z.lv)-p.xp} 分鐘就能解鎖！`);return}go(z.id)};
@@ -1848,7 +1851,7 @@ function VillageHome(){
 
 function ZoneView(){
   const z=ZONE[route.z],p=P();
-  if(lvOf(p.xp)<z.lv)return h("div",{class:"z-stack"},Crumbs(),Locked(z));
+  if(openLv(p)<z.lv)return h("div",{class:"z-stack"},Crumbs(),Locked(z));
   let body,head=null;
   if(z.id==="school"||z.id==="arena"){
     const st=route.step;
@@ -1888,6 +1891,7 @@ Object.values(S.profiles).forEach(p=>{fixProfile(p);grantEarned(p)});
 try{localStorage.setItem("vocab-site",JSON.stringify(S))}catch(e){}
 function newProfile(cls,seat,name,animal){
   const p=fixProfile({cls,seat,name,points:0,earned:0,tickets:1,owned:[],wear:Object.assign({},DEFAULT_WEAR,{animal}),created:Date.now()});
+  if(isTester(p)){p.tickets=10;p.points=500;p.earned=500} /* 測試帳號：多給券和點數，方便測抽獎、交換、送禮 */
   if(LEGACY.points&&!Object.keys(S.profiles).length){p.points+=LEGACY.points;p.earned+=LEGACY.points;p.best=LEGACY.best;p.review=LEGACY.review}
   return p}
 const label=p=>`${p.cls} 班 ${p.seat} 號 ${p.name}`;
@@ -3201,7 +3205,7 @@ function TradeView(){
 function GameBanner(where){
   if(!gameReady())return null;
   loadComps();loadDeals();
-  const p=P(),lv=lvOf(p.xp),plazaOpen=lv>=ZONE.plaza.lv;
+  const p=P(),lv=openLv(p),plazaOpen=lv>=ZONE.plaza.lv;
   const live=(comps?comps.list:[]).find(v=>v.k==="live"&&v.live&&!v.mine);
   const duelIn=(comps?comps.list:[]).filter(v=>v.k==="duel"&&!v.mine&&!v.done&&Date.now()<v.end).length;
   const tradeIn=(deals?deals.list:[]).filter(v=>v.k==="trade"&&v.st==="open"&&v.to===S.who).length;
