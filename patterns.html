@@ -407,6 +407,47 @@ label.field{display:flex;flex-direction:column;gap:6px;font-weight:700}
 .pd3 .pd-block{height:52px;background:linear-gradient(#e7a36b,#b86a2f)}
 .pd.me b{color:#ffd66b}
 .pd.empty{visibility:hidden}
+/* 冒險森林（橫向跳躍遊戲） */
+.adv-stages{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.adv-stage{display:flex;flex-direction:column;align-items:center;gap:4px;padding:12px 6px}
+.adv-stage .as-no{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:1.2rem;color:#fff;background:#5fb84a}
+.adv-stage.s2 .as-no{background:#e8a200}.adv-stage.s3 .as-no{background:#7a5cff}
+.adv-stage .as-star{color:#e8a200;font-weight:800;letter-spacing:2px}
+.adv{position:fixed;inset:0;z-index:70;background:#7fd3ff;display:flex;flex-direction:column;touch-action:none;user-select:none;-webkit-user-select:none;font-family:var(--round)}
+body.adv-on{overflow:hidden}
+.adv-cv{flex:1;width:100%;min-height:0;display:block}
+.adv-hud{position:absolute;top:10px;left:10px;right:10px;display:flex;gap:8px;align-items:center;pointer-events:none}
+.adv-pill{background:rgba(255,255,255,.88);color:#3b2a1e;border-radius:999px;padding:4px 12px;font-weight:800;box-shadow:0 2px 0 rgba(0,0,0,.12)}
+.adv-pill:first-child{color:#e5484d;letter-spacing:2px}
+.adv-quit{margin-left:auto;pointer-events:auto;font:inherit;font-weight:700;background:rgba(59,42,30,.55);color:#fff;border:2px solid rgba(255,255,255,.7);border-radius:999px;padding:4px 14px;cursor:pointer}
+.adv-pad{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:space-between;align-items:flex-end;padding:14px max(14px,env(safe-area-inset-left)) max(16px,env(safe-area-inset-bottom));pointer-events:none}
+.adv-lr{display:flex;gap:12px}
+.adv-btn{pointer-events:auto;touch-action:none;width:68px;height:68px;border-radius:50%;border:3px solid rgba(255,255,255,.8);background:rgba(59,42,30,.38);display:grid;place-items:center;cursor:pointer;padding:0}
+.adv-btn svg{width:30px;height:30px}.adv-btn:active{background:rgba(59,42,30,.6)}
+.adv-btn.jp{width:86px;height:86px;background:rgba(229,72,77,.75);color:#fff;font:inherit;font-weight:800;font-size:1.4rem}
+@media (hover:hover) and (pointer:fine){.adv-pad{opacity:.55}}
+.adv-layer{position:absolute;inset:0;pointer-events:none}
+.adv-layer>*{pointer-events:auto}
+.adv-toast{position:absolute;top:56px;left:50%;transform:translateX(-50%);background:rgba(59,42,30,.82);color:#fff;font-weight:700;padding:8px 16px;border-radius:999px;pointer-events:none!important;white-space:nowrap;max-width:92vw;overflow:hidden;text-overflow:ellipsis;animation:pop .3s}
+.adv-mask{position:absolute;inset:0;background:rgba(20,40,60,.45);display:grid;place-items:center;padding:14px}
+.adv-card{width:min(520px,100%);max-height:100%;overflow:auto;background:#fffaf0;color:#3b2a1e;border-radius:22px;border:4px solid #ffc93c;box-shadow:0 8px 0 #c98a00;padding:16px;text-align:center;animation:pop .3s}
+.adv-card small{color:#8a5a35;font-weight:800}
+.adv-word{display:flex;justify-content:center;align-items:center;gap:8px;margin:4px 0 12px}
+.adv-word b{font-family:"Baloo 2",var(--body);font-size:clamp(1.6rem,6vw,2.3rem);line-height:1.2}
+.adv-opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.adv-opt{font:inherit;font-weight:800;font-size:1.08rem;color:#fff;border:0;border-radius:14px;min-height:58px;padding:8px;cursor:pointer;box-shadow:0 4px 0 rgba(0,0,0,.22)}
+.adv-opt.c0{background:#e5484d}.adv-opt.c1{background:#2f6fdc}.adv-opt.c2{background:#e8a200}.adv-opt.c3{background:#2f9e44}
+.adv-opt.dim{opacity:.35}.adv-opt.wrong{opacity:.55;outline:3px solid #3b2a1e}.adv-opt.right{outline:4px solid #ffd23f;animation:pop .35s}
+.adv-fb{margin:12px 0 0;font-weight:800;font-size:1.08rem}.adv-fb.ok{color:#2f9e44}.adv-fb.bad{color:#d9304e}
+.adv-slots{display:flex;justify-content:center;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.adv-slot{width:38px;height:44px;border-radius:10px;border:3px dashed #d8b98a;display:grid;place-items:center;font-family:"Baloo 2",var(--body);font-size:1.5rem;font-weight:800}
+.adv-slot.on{border-style:solid;border-color:#ffc93c;background:#fff3c4}
+.adv-pool{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.adv-letter{width:46px;height:50px;border-radius:12px;border:0;background:#2f6fdc;color:#fff;font-family:"Baloo 2",var(--body);font-size:1.6rem;font-weight:800;cursor:pointer;box-shadow:0 4px 0 #173f91}
+.adv-letter:disabled{opacity:.25}
+.adv-card.end h2{margin:0;font-size:1.8rem}
+.adv-stars{font-size:2.6rem;color:#ffc21a;letter-spacing:6px;text-shadow:0 3px 0 #c98a00}
+.adv-gain{font-weight:800;color:#2f9e44;font-size:1.15rem}
 /* claw machine */
 .claw-m{position:absolute;inset:0;display:flex;flex-direction:column}
 .claw-glass{position:relative;flex:1;border:6px solid var(--g12);border-bottom:0;border-radius:20px 20px 0 0;background:linear-gradient(#e9f7ff,#cdeeff);overflow:hidden}
@@ -1009,7 +1050,7 @@ const CLOUD={url:"https://script.google.com/macros/s/AKfycbz7_x5_evFDC67VHQZtVzK
 const CLOUD_ON=()=>!!CLOUD.url&&/\.github\.io$/i.test(location.hostname);
 const cloudGet=params=>fetch(CLOUD.url+"?"+new URLSearchParams(params)).then(r=>r.json());
 const cloudPost=obj=>fetch(CLOUD.url,{method:"POST",body:JSON.stringify(obj)}).then(r=>r.json());
-const PKEYS=["points","earned","tickets","owned","wear","art","best","review","log","claimed","created","quizCount","rpsPaid","rpsDay","matchBest","matchDay","tasksDone","patBest","garden","xp","xpSec","lvSeen","xpDay","xpAdd","settled"];
+const PKEYS=["points","earned","tickets","owned","wear","art","best","review","log","claimed","created","quizCount","rpsPaid","rpsDay","matchBest","matchDay","tasksDone","patBest","garden","xp","xpSec","lvSeen","xpDay","xpAdd","settled","adv"];
 function packProfile(p){const d={};PKEYS.forEach(k=>d[k]=p[k]);d.log=(p.log||[]).slice(0,20).map(e=>{const x=Object.assign({},e);delete x.report;return x});return d}
 let syncTimer=null;
 function scheduleSync(){if(!CLOUD_ON())return;const p=P();if(!p||!p.pinH)return;clearTimeout(syncTimer);syncTimer=setTimeout(syncUp,2500)}
