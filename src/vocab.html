@@ -336,6 +336,57 @@ label.field{display:flex;flex-direction:column;gap:6px;font-weight:700}
 @media (max-width:440px){.vs-bar .btn.big{flex-basis:100%}}
 .gp-empty{margin:0;padding:12px 14px;border-radius:16px;background:rgba(255,246,232,.1);color:#ffd66b;font-weight:700}
 .gp .link-btn{align-self:center;color:#ffd66b}
+/* 作答舞台（全畫面、紫色） */
+.kq{position:fixed;inset:0;z-index:70;display:flex;flex-direction:column;gap:12px;padding:14px max(14px,calc(50% - 440px)) 18px;
+  background:radial-gradient(circle at 50% 30%,#6a35c9 0,#46199a 45%,#2b0d63 100%);color:#fff;overflow:auto;font-family:var(--round)}
+.kq::before{content:"";position:absolute;inset:0;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cg fill='%23ffffff' fill-opacity='.05'%3E%3Cpath d='M20 10l12 20H8z'/%3E%3Ccircle cx='90' cy='30' r='12'/%3E%3Crect x='14' y='76' width='22' height='22' rx='3'/%3E%3Cpath d='M90 70l14 14-14 14-14-14z'/%3E%3C/g%3E%3C/svg%3E")}
+.kq>*{position:relative}
+.kq-top{display:flex;align-items:center;gap:8px}
+.kq-pill{background:rgba(255,255,255,.18);border-radius:999px;padding:5px 14px;font-weight:800;font-size:.95rem}
+.kq-pill.fire{background:#ff8a00}
+.kq-quit{margin-left:auto;font:inherit;font-weight:700;background:none;border:2px solid rgba(255,255,255,.5);color:#fff;border-radius:999px;padding:4px 14px;cursor:pointer}
+.kq-q{background:#fff;color:#2b1a4d;border-radius:14px;padding:14px 16px 16px;text-align:center;box-shadow:0 6px 0 rgba(0,0,0,.25)}
+.kq-q small{color:#6b5a8a;font-weight:700}
+.kq-word{display:flex;align-items:center;justify-content:center;gap:10px;font-family:"Baloo 2",var(--body);font-size:clamp(1.8rem,7vw,2.8rem);font-weight:800;line-height:1.2;word-break:break-word}
+.kq-word .icon-btn{color:#46199a}
+.kq-mid{flex:1;display:grid;place-items:center;min-height:96px}
+.kq-timer{--p:1;width:86px;height:86px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(#ffd23f calc(var(--p)*360deg),rgba(255,255,255,.16) 0);box-shadow:0 4px 0 rgba(0,0,0,.25)}
+.kq-timer span{display:grid;place-items:center;width:68px;height:68px;border-radius:50%;background:#46199a;font-family:"Baloo 2",var(--body);font-size:2rem;font-weight:800}
+.kq-ans{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.kq-a{position:relative;font:inherit;font-weight:800;font-size:clamp(1.05rem,4.2vw,1.4rem);color:#fff;border:0;border-radius:12px;min-height:92px;padding:12px 14px 12px 56px;text-align:left;
+  display:flex;align-items:center;cursor:pointer;box-shadow:0 6px 0 rgba(0,0,0,.28);transition:transform .1s,opacity .25s;word-break:break-word}
+.kq-a:active:not(:disabled){transform:translateY(4px);box-shadow:0 2px 0 rgba(0,0,0,.28)}
+.kq-a.c0{background:#e5484d}.kq-a.c1{background:#2f6fdc}.kq-a.c2{background:#e8a200}.kq-a.c3{background:#2f9e44}
+.kq-shape{position:absolute;left:14px;top:50%;width:30px;height:30px;transform:translateY(-50%)}
+.kq-a.dim{opacity:.28}.kq-a.picked{opacity:.55;outline:4px solid #fff}
+.kq-a.right{outline:5px solid #fff;animation:pop .4s}
+.kq-mark{margin-left:auto;font-size:1.8rem}
+.kq-fb{display:flex;flex-direction:column;align-items:center;gap:4px;padding:16px 34px;border-radius:20px;box-shadow:0 6px 0 rgba(0,0,0,.28);animation:pop .35s;text-align:center}
+.kq-fb b{font-size:2rem}.kq-fb span{font-size:1.1rem;font-weight:700}
+.kq-fb.ok{background:#2f9e44}.kq-fb.bad{background:#e5484d}
+.kq-center{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center}
+.kq-title{font-size:2.2rem;font-weight:800;margin:0;color:#fff}
+.kq-sub{margin:0;color:rgba(255,255,255,.85);font-weight:700}
+.kq-count{width:140px;height:140px;border-radius:50%;display:grid;place-items:center;background:#fff;color:#46199a;font-family:"Baloo 2",var(--body);font-size:5rem;font-weight:800;animation:pop .5s;box-shadow:0 8px 0 rgba(0,0,0,.25)}
+.kq-score{display:flex;align-items:baseline;gap:8px;font-family:"Baloo 2",var(--body)}
+.kq-score b{font-size:6rem;line-height:1;color:#ffd23f}.kq-score span{font-size:2rem;font-weight:800}
+.kq-verdict{font-size:1.4rem;font-weight:800;margin:6px 0}
+.kq-btn{font:inherit;font-weight:800;font-size:1.2rem;background:#fff;color:#46199a;border:0;border-radius:999px;padding:12px 34px;cursor:pointer;box-shadow:0 5px 0 rgba(0,0,0,.25)}
+.kq-btn:disabled{opacity:.6}
+@media (max-width:440px){.kq-a{min-height:84px;padding-left:50px}.kq-shape{left:12px;width:26px;height:26px}}
+/* 頒獎台 */
+.podium{display:grid;grid-template-columns:repeat(3,1fr);align-items:end;gap:8px;padding:6px 0 0;max-width:420px;margin:0 auto;width:100%}
+.pd{display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center;min-width:0}
+.pd b{font-size:.95rem;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pd small{font-size:.75rem;opacity:.85}
+.pd-av .av{width:58px;height:58px}.pd1 .pd-av .av{width:74px;height:74px}
+.pd-q{display:grid;place-items:center;border-radius:50%;background:#fff3c4;color:#6b3f1d;font-weight:800;font-size:1.4rem}
+.pd-block{width:100%;border-radius:12px 12px 0 0;display:grid;place-items:center;font-family:"Baloo 2",var(--body);font-size:1.8rem;font-weight:800;color:#fff;margin-top:4px}
+.pd1 .pd-block{height:96px;background:linear-gradient(#ffd23f,#e8a200)}
+.pd2 .pd-block{height:70px;background:linear-gradient(#cfd8e3,#9aa8b8)}
+.pd3 .pd-block{height:52px;background:linear-gradient(#e7a36b,#b86a2f)}
+.pd.me b{color:#ffd66b}
+.pd.empty{visibility:hidden}
 /* claw machine */
 .claw-m{position:absolute;inset:0;display:flex;flex-direction:column}
 .claw-glass{position:relative;flex:1;border:6px solid var(--g12);border-bottom:0;border-radius:20px 20px 0 0;background:linear-gradient(#e9f7ff,#cdeeff);overflow:hidden}
@@ -2901,40 +2952,67 @@ function compQuestions(set,seed,n){
     const opts=shuf([w,...others]);
     return {w,en,q:en?w.w:w.m,opts:opts.map(o=>en?o.m:o.w),ans:opts.indexOf(w)}})}
 let cp=null;
+/* 作答畫面：紫色大舞台、四色形狀答案、每題倒數計時、答完全畫面顯示對錯 */
+const KQ_TIME=15000;
+const KQ_SHAPES=[
+  '<svg viewBox="0 0 32 32"><path d="M16 4 30 28H2Z" fill="#fff"/></svg>',
+  '<svg viewBox="0 0 32 32"><path d="M16 2 30 16 16 30 2 16Z" fill="#fff"/></svg>',
+  '<svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="13" fill="#fff"/></svg>',
+  '<svg viewBox="0 0 32 32"><rect x="4" y="4" width="24" height="24" rx="3" fill="#fff"/></svg>'];
 function playComp(v){
   const set=findSet(v.set);if(!set){toast("找不到這個單字集");return}
   const qs=compQuestions(set,v.seed,v.n);if(!qs.length){toast("這個單字集的單字太少，不能比賽");return}
-  cp={v,qs,i:0,right:0,t0:performance.now(),lock:false,done:null};cpDraw()}
-function cpClose(){cp=null;const w=document.getElementById("cpWrap");if(w)w.remove();loadComps(true);render()}
+  cp={v,qs,i:0,right:0,streak:0,used:0,phase:"ready",count:3,pick:null,done:null};cpDraw();cpReady()}
+function cpReady(){const c=cp;const tick=()=>{if(cp!==c)return;if(c.count<=1){cpAsk();return}c.count--;cpDraw();setTimeout(tick,800)};setTimeout(tick,800)}
+function cpAsk(){const c=cp;c.phase="q";c.pick=null;c.qt=performance.now();cpDraw();
+  clearInterval(c.timer);c.timer=setInterval(()=>{if(cp!==c||c.phase!=="q"){clearInterval(c.timer);return}
+    const left=KQ_TIME-(performance.now()-c.qt);if(left<=0){cpAnswer(-1);return}
+    const ring=document.querySelector("#cpWrap .kq-timer");if(ring){ring.style.setProperty("--p",left/KQ_TIME);ring.firstChild.textContent=Math.ceil(left/1000)}},100)}
+function cpAnswer(k){const c=cp;if(!c||c.phase!=="q")return;clearInterval(c.timer);
+  const q=c.qs[c.i];c.used+=Math.min(KQ_TIME,performance.now()-c.qt);c.pick=k;c.ok=k===q.ans;
+  if(c.ok){c.right++;c.streak++}else c.streak=0;
+  c.phase="fb";say(q.w.w);cpDraw();
+  setTimeout(()=>{if(cp!==c)return;c.i++;if(c.i>=c.qs.length)cpFinish();else cpAsk()},c.ok?1300:2000)}
+function cpClose(){if(cp)clearInterval(cp.timer);cp=null;const w=document.getElementById("cpWrap");if(w)w.remove();loadComps(true);render()}
 function cpFinish(){
-  const ms=Math.round(performance.now()-cp.t0),c=cp;c.done={r:c.right,ms,sending:true};cpDraw();
+  const c=cp;clearInterval(c.timer);const ms=Math.max(Math.round(c.used),c.qs.length*400);
+  c.phase="end";c.done={r:c.right,ms,sending:true};cpDraw();
   gamePost({action:"compSubmit",cid:c.v.i,right:c.right,ms}).then(r=>{if(cp!==c)return;
-    c.done.sending=false;c.done.ok=!!(r&&r.ok);if(r&&r.comp&&r.comp.mine)c.done.saved=r.comp.mine;cpDraw()})}
+    c.done.sending=false;c.done.ok=!!(r&&r.ok);if(r&&r.comp){c.done.comp=r.comp;if(r.comp.mine)c.done.saved=r.comp.mine}cpDraw()})}
 function cpDraw(){
   let w=document.getElementById("cpWrap");if(!cp){if(w)w.remove();return}
-  if(!w){w=h("div",{class:"stage-wrap cp-wrap",id:"cpWrap"});document.body.append(w)}
-  const c=cp,title=c.v.k==="live"?"全班限時挑戰":`單字對戰：你 vs ${c.v.f===S.who?c.v.tn:c.v.fn}`;
-  let body;
-  if(c.done){const s=c.done.saved||c.done;
-    body=[h("div",{class:"cp-big",text:`${s.r} / ${c.qs.length}`}),h("p",{text:`答對 ${s.r} 題，用了 ${(s.ms/1000).toFixed(1)} 秒`}),
-      c.done.saved&&(c.done.saved.r!==c.done.r||c.done.saved.ms!==c.done.ms)?h("p",{class:"small muted",text:"你之前已經交過這場的成績了，以第一次為準。"}):null,
-      h("p",{class:"small muted",text:c.done.sending?"成績送出中……":c.done.ok?(c.v.k==="live"?"成績送出了！時間到之後公布名次，前三名有抽獎券。":"成績送出了！等對手也作答完就知道誰贏。"):"成績沒有送出，請檢查網路後再按一次。"}),
-      !c.done.sending&&!c.done.ok?h("button",{class:"btn primary",text:"再送一次",onclick:cpFinish}):null,
-      h("button",{class:"btn"+(c.done.ok?" primary":""),text:"看結果",disabled:c.done.sending,onclick:cpClose})]}
-  else{const q=c.qs[c.i];
-    body=[h("div",{class:"cp-top"},h("span",{class:"pill",text:`第 ${c.i+1} / ${c.qs.length} 題`}),h("span",{class:"pill gold",text:`答對 ${c.right}`})),
-      h("p",{class:"small muted",style:"margin:0",text:q.en?"選出正確的中文意思":"選出正確的英文單字"}),
-      h("div",{class:"cp-q"},h("span",{text:q.q}),q.en?spk(q.w.w):null),
-      h("div",{class:"options cp-opts"},...q.opts.map((o,k)=>h("button",{class:"opt",onclick:e=>{
-        if(c.lock)return;c.lock=true;const ok=k===q.ans;if(ok)c.right++;
-        e.currentTarget.classList.add(ok?"right":"wrong");
-        if(!ok)e.currentTarget.parentNode.children[q.ans].classList.add("right");
-        say(q.w.w);
-        setTimeout(()=>{if(cp!==c)return;c.lock=false;c.i++;if(c.i>=c.qs.length)cpFinish();else cpDraw()},ok?550:1100)}},o))),
-      h("button",{class:"link-btn",text:"不想做了",onclick:()=>{
-        if(!confirm("現在離開，會用目前答對的題數交出成績，不能重新作答。確定嗎？"))return;cpFinish()}})]}
-  w.replaceChildren(h("div",{class:"stage cp-stage",role:"dialog","aria-label":title},h("h3",{text:title}),h("p",{class:"small muted",style:"margin:0",text:c.v.sn}),...body.filter(Boolean)));
-  if(!c.done)c.lock=false}
+  if(!w){w=h("div",{class:"kq",id:"cpWrap",role:"dialog"});document.body.append(w)}
+  const c=cp,q=c.qs[Math.min(c.i,c.qs.length-1)];
+  const title=c.v.k==="live"?"全班限時挑戰":`單字對戰：你 vs ${c.v.f===S.who?c.v.tn:c.v.fn}`;
+  const quit=h("button",{class:"kq-quit",text:"離開",onclick:()=>{
+    if(c.phase==="end"){cpClose();return}
+    if(c.phase==="ready"){cpClose();return}
+    if(!confirm("現在離開，會用目前答對的題數交出成績，不能重新作答。確定嗎？"))return;clearInterval(c.timer);cpFinish()}});
+  let kids;
+  if(c.phase==="ready")kids=[h("div",{class:"kq-center"},h("p",{class:"kq-sub",text:title}),h("h2",{class:"kq-title",text:c.v.sn}),
+    h("p",{class:"kq-sub",text:`${c.qs.length} 題・每題 ${KQ_TIME/1000} 秒・答對越多越好，一樣多比速度`}),
+    h("div",{class:"kq-count",text:String(c.count)}),h("p",{class:"kq-sub",text:"準備好了嗎？"}))];
+  else if(c.phase==="end"){const s=c.done.saved||c.done,cm=c.done.comp;
+    let verdict=c.done.sending?"成績送出中……":!c.done.ok?"成績沒有送出，請檢查網路後再試一次":
+      c.v.k==="live"?"成績送出了！時間到之後公布名次，前三名有抽獎券":"成績送出了！等對手作答完就知道誰贏";
+    if(cm&&cm.k==="duel"&&cm.done){const win=(cm.win||[]).includes(S.who),tie=(cm.win||[]).length>1;verdict=tie?"平手！":win?"你贏了！🎉":"這次輸了，下次再挑戰！"}
+    kids=[h("div",{class:"kq-center"},h("p",{class:"kq-sub",text:title}),
+      h("div",{class:"kq-score"},h("b",{text:String(s.r)}),h("span",{text:`/ ${c.qs.length}`})),
+      h("p",{class:"kq-sub",text:`答對 ${s.r} 題・作答 ${secs(s.ms)}`}),
+      c.done.saved&&c.done.saved.r!==c.done.r?h("p",{class:"kq-sub",text:"你之前已經交過這場的成績了，以第一次為準。"}):null,
+      h("p",{class:"kq-verdict",text:verdict}),
+      !c.done.sending&&!c.done.ok?h("button",{class:"kq-btn",text:"再送一次",onclick:cpFinish}):null,
+      h("button",{class:"kq-btn",disabled:c.done.sending,text:"看排行",onclick:cpClose}))]}
+  else{const fb=c.phase==="fb";
+    kids=[h("div",{class:"kq-top"},h("span",{class:"kq-pill",text:`${c.i+1} / ${c.qs.length}`}),
+        c.streak>=2?h("span",{class:"kq-pill fire",text:`🔥 連對 ${c.streak}`}):null,h("span",{class:"kq-pill",text:`答對 ${c.right}`}),quit),
+      h("div",{class:"kq-q"},h("small",{text:q.en?"這個英文是什麼意思？":"這個中文的英文是？"}),h("div",{class:"kq-word"},h("span",{text:q.q}),q.en?spk(q.w.w):null)),
+      h("div",{class:"kq-mid"},fb?h("div",{class:"kq-fb "+(c.ok?"ok":"bad")},h("b",{text:c.ok?"答對了！":c.pick<0?"時間到！":"答錯了"}),
+        h("span",{text:c.ok?(c.streak>=2?`連續答對 ${c.streak} 題 🔥`:"+1 題"):`正確答案：${q.opts[q.ans]}`})):h("div",{class:"kq-timer",style:"--p:1"},h("span",{text:String(KQ_TIME/1000)}))),
+      h("div",{class:"kq-ans"},...q.opts.map((o,k)=>h("button",{class:`kq-a c${k}`+(fb?(k===q.ans?" right":k===c.pick?" picked":" dim"):""),disabled:fb,onclick:()=>cpAnswer(k)},
+        h("span",{class:"kq-shape",html:KQ_SHAPES[k]}),h("span",{class:"kq-txt",text:o}),fb&&k===q.ans?h("span",{class:"kq-mark",text:"✓"}):null))),
+]}
+  w.replaceChildren(...kids.filter(Boolean))}
 const secs=ms=>`${(ms/1000).toFixed(1)} 秒`;
 const leftText=end=>{const m=Math.max(0,Math.ceil((end-Date.now())/60000));return `還剩 ${m} 分鐘`};
 
@@ -2959,10 +3037,17 @@ function LiveCard(v,compact){
   const act=v.live&&!v.mine?h("button",{class:"btn primary",text:"開始挑戰",onclick:()=>playComp(v)})
     :v.mine?h("p",{style:"margin:0",text:`你的成績：答對 ${v.mine.r} 題・${secs(v.mine.ms)}${!v.live&&place>=0?`・第 ${place+1} 名`:""}`}):null;
   const claim=!v.live&&prize&&v.claimed===null&&!(P().settled||[]).includes("c:"+v.i)?h("button",{class:"btn primary",text:`領取第 ${place+1} 名獎勵（${prize} 張券）`,onclick:()=>claimComp(v)}):null;
-  const rk=(v.rank||[]).slice(0,compact?3:10);
+  const rk=(v.rank||[]).slice(v.live?0:3,compact?3:10);
   const board=rk.length?h("div",{class:"board"},h("ol",{},...rk.map(x=>h("li",{class:x.id===me?"me":""},h("span",{class:"bn",text:`${x.id.split("-").pop()} 號 ${x.n}`}),h("b",{text:`${x.r} 題・${secs(x.ms)}`}))))):
     h("p",{class:"small muted",style:"margin:0",text:"還沒有人交成績，搶第一個！"});
-  return h("div",{class:"comp-card"+(v.live?" hot":"")},head,info,act,claim,board)}
+  return h("div",{class:"comp-card"+(v.live?" hot":"")},head,info,act,claim,!v.live&&(v.rank||[]).length?Podium(v.rank):null,(v.live||(v.rank||[]).length>3)?board:(v.rank||[]).length?null:board)}
+/* 頒獎台：第 2、1、3 名 */
+function Podium(rank){
+  const find=id=>(plazaData&&plazaData.list||[]).find(x=>`${x.c}-${x.s}`===id);
+  const step=(x,n)=>{if(!x)return h("div",{class:"pd pd"+n+" empty"});const m=find(x.id);
+    return h("div",{class:"pd pd"+n+(x.id===S.who?" me":"")},h("span",{class:"pd-av"},m?Av(m.w,"av",x.n,m.a):h("span",{class:"av pd-q",text:x.n.slice(0,1)})),
+      h("b",{text:x.n}),h("small",{text:`${x.r} 題・${secs(x.ms)}`}),h("div",{class:"pd-block"},h("span",{text:String(n)})))};
+  return h("div",{class:"podium"},step(rank[1],2),step(rank[0],1),step(rank[2],3))}
 function DuelRow(v){
   const me=S.who,mineFirst=v.f===me,ot=mineFirst?v.tn:v.fn,otId=mineFirst?v.to:v.f;
   const over=Date.now()>v.end&&!v.done;
