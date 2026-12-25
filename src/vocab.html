@@ -3206,6 +3206,11 @@ function GameBanner(where){
   const duelIn=(comps?comps.list:[]).filter(v=>v.k==="duel"&&!v.mine&&!v.done&&Date.now()<v.end).length;
   const tradeIn=(deals?deals.list:[]).filter(v=>v.k==="trade"&&v.st==="open"&&v.to===S.who).length;
   const out=[];
+  const prize=(comps?comps.list:[]).find(v=>{if(v.k!=="live"||v.live||v.claimed!==null||(p.settled||[]).includes("c:"+v.i))return false;
+    const k=(v.rank||[]).findIndex(x=>x.id===S.who);return k>=0&&k<3});
+  if(prize){const k=prize.rank.findIndex(x=>x.id===S.who);
+    out.push(h("div",{class:"z-card game-banner hot"},h("span",{},h("small",{text:`限時挑戰第 ${k+1} 名！`}),h("b",{text:prize.sn})),
+      h("button",{class:"btn primary",text:`領 ${[3,2,1][k]} 張券`,onclick:()=>claimComp(prize)})))}
   if(live)out.push(h("div",{class:"z-card game-banner hot"},h("span",{},h("small",{text:`老師的限時挑戰・${leftText(live.end)}`}),h("b",{text:live.sn})),
     h("button",{class:"btn primary",text:"馬上挑戰",onclick:()=>playComp(live)})));
   if(plazaOpen&&(duelIn||tradeIn))out.push(h("button",{class:"z-card game-banner",onclick:()=>{plazaView=duelIn?"comp":"trade";go("plaza")}},
