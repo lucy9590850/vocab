@@ -29,7 +29,7 @@
 ## 程式架構重點（src/vocab.html）
 
 - 沒有框架。`h(tag, attrs, ...kids)` 建 DOM；`render()` 重畫整個 `#view`。網址有 `#teacher` 時改顯示老師後台 `TeacherApp()`。
-- 介面是「動物村莊」：登入後是大地圖 `VillageHome()`（`villageSVG()`；底圖、建築、村長、學習方式圖示是 ChatGPT 畫的插圖，放在 `art/`（webp），設定在 `VIMG`（建築）、`VPOS`（位置）、`VAP`（村長站的位置）、`MIMG`（村長）；沒有插圖時會退回向量圖 `VBLD`、`vAnimal()`），點建築進入區域 `ZoneView()`。區域設定在 `ZONES`（`tab` 對應舊分頁：learn 魔法訓練站、quiz 挑戰競技場、style 造型沙龍、draw 樂透屋、garden 開心農場、plaza 勇士廣場、tower 我的背包；句型騎士城連到 patterns.html。單字郵局（sets）只在老師後台的「單字郵局」按鈕；`lv` 為解鎖等級）。單字學校／競技場分層：`route.step` 為 grade → set →（mode）→ play，用 `go(zone, step)` 切換並推入瀏覽器歷史（手機返回鍵可用）。舊程式只要設定 `tab=...; render()`，`render()` 會自動換到對應區域。上方舊的分頁列、年級列、課別列都隱藏不用了。
+- 介面是「動物村莊」：登入後是大地圖 `VillageHome()`（`villageSVG()`；底圖、建築、村長、學習方式圖示是 ChatGPT 畫的插圖，放在 `art/`（webp），設定在 `VIMG`（建築）、`VPOS`（位置）、`VAP`（村長站的位置）、`MIMG`（村長）；沒有插圖時會退回向量圖 `VBLD`、`vAnimal()`），點建築進入區域 `ZoneView()`。區域設定在 `ZONES`（`tab` 對應舊分頁：learn 單字訓練站、quiz 挑戰競技場、style 造型沙龍、draw 樂透屋、garden 開心農場、plaza 勇士廣場、tower 我的背包；句型騎士城連到 patterns.html。單字郵局（sets）只在老師後台的「單字郵局」按鈕；`lv` 為解鎖等級）。單字學校／競技場分層：`route.step` 為 grade → set →（mode）→ play，用 `go(zone, step)` 切換並推入瀏覽器歷史（手機返回鍵可用）。舊程式只要設定 `tab=...; render()`，`render()` 會自動換到對應區域。上方舊的分頁列、年級列、課別列都隱藏不用了。
 - 等級：練習時（單字學校的 play、作答中的檢測、句型頁作答中）有操作，每 1 分鐘 `p.xp += 1`；`lvTotal(n)` 是升到 Lv n 的累積分鐘，`TITLES` 是稱號。`checkLevel()` 發升級獎勵（每級 1 張券、每 5 級一件稀有造型）並跳出升級視窗（作答中會等做完才跳）。改版前就有練習紀錄的帳號至少從 Lv4 開始。
 - 全部狀態在 `S`，存在 localStorage 的 `"vocab-site"`；目前學生是 `P()`。改了學生資料要呼叫 `save()`（會更新 `p.u` 並排程雲端同步）。
 - 雲端同步的欄位清單是 `PKEYS`，**vocab.html 和 patterns/page.html 各有一份，新增欄位兩邊都要加**。兩頁同網域、共用同一份 localStorage，靠 `storage` 事件互相更新。

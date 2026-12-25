@@ -769,7 +769,6 @@ span.crumb{color:var(--ink);text-decoration:none;cursor:default}
 <div class="app">
   <header>
     <div class="brand">
-      <span class="logo" aria-hidden="true">Aa</span>
       <div class="brand-text"><h1>動物魔法莊園</h1><span>聽、看、說、拼，一起把單字記起來</span></div>
     </div>
     <div class="me" id="me"></div>
@@ -1525,7 +1524,7 @@ const VBLD={
 
 /* 村莊的區域設定 */
 const ZONES=[
- {id:"school",name:"魔法訓練站",tab:"learn",animal:"owl",mayor:"貓頭鷹導師",hi:"歡迎來到魔法訓練站！先選年級，再挑一課來練習吧。",lv:1,pos:[150,232],ap:[-74,6]},
+ {id:"school",name:"單字訓練站",tab:"learn",animal:"owl",mayor:"貓頭鷹導師",hi:"歡迎來到單字訓練站！先選年級，再挑一課來練習吧。",lv:1,pos:[150,232],ap:[-74,6]},
  {id:"castle",name:"句型騎士城",link:"patterns.html",animal:"fox",mayor:"狐狸騎士",hi:"一起來打敗句型怪獸吧！",lv:1,pos:[452,222],ap:[-86,6]},
  {id:"tower",name:"我的背包",tab:"tower",animal:"bear",mayor:"熊熊管家",hi:"這是你的背包，收集到的寶物都在這裡！",lv:1,pos:[302,176],ap:[48,6]},
  {id:"arena",name:"挑戰競技場",tab:"quiz",animal:"lion",mayor:"獅子教練",hi:"準備好接受挑戰了嗎？選好年級和課別就開始！",lv:1,pos:[142,420],ap:[78,6]},
@@ -1673,8 +1672,8 @@ function ModeStep(z){
 function Locked(z){
   const p=P(),lv=lvOf(p.xp),need=lvTotal(z.lv)-p.xp;
   return h("section",{class:"panel z-locked"},ZoneHead(z,`${z.name}要 Lv${z.lv} 才能進來喔！`),
-    h("p",{text:`你現在是 Lv${lv}，再練習大約 ${need} 分鐘就能解鎖。去魔法訓練站或挑戰競技場練習吧！`}),
-    h("div",{class:"row"},h("button",{class:"btn primary",text:"去魔法訓練站",onclick:()=>go("school")}),h("button",{class:"btn",text:"回村莊地圖",onclick:()=>go(null)})))}
+    h("p",{text:`你現在是 Lv${lv}，再練習大約 ${need} 分鐘就能解鎖。去單字訓練站或挑戰競技場練習吧！`}),
+    h("div",{class:"row"},h("button",{class:"btn primary",text:"去單字訓練站",onclick:()=>go("school")}),h("button",{class:"btn",text:"回村莊地圖",onclick:()=>go(null)})))}
 
 function Tower(){
   const p=P(),lv=lvOf(p.xp);fixGarden(p);const gd=p.garden;
@@ -1698,7 +1697,7 @@ function Tower(){
       ...pets.map(id=>h("div",{class:"g-book"},h("span",{class:"g-artbox",html:gPetArt(id,"g-art sm")}),h("b",{text:GSPI[id].name}),h("span",{class:"g-en"},GSPI[id].en,spk(GSPI[id].en)))),
       ...crops.map(sp=>h("div",{class:"g-book"},h("span",{class:"g-artbox",html:gArt(sp.id,4,"g-art sm")}),h("b",{text:`${sp.name} ×${gd.got[sp.id]}`}),h("span",{class:"g-en"},sp.en,spk(sp.en)))))]:null,"去開心農場把種子和蛋養大，就會放進背包！"),
     h("section",{class:"panel"},h("h3",{text:"怎麼升級？"}),
-      h("p",{style:"margin:0",text:"在魔法訓練站學習、在挑戰競技場做檢測、在句型騎士城練習，每練習 1 分鐘得到 1 點經驗值。要有在作答或操作才會算，開著不動不算喔！"})),
+      h("p",{style:"margin:0",text:"在單字訓練站學習、在挑戰競技場做檢測、在句型騎士城練習，每練習 1 分鐘得到 1 點經驗值。要有在作答或操作才會算，開著不動不算喔！"})),
     h("details",{class:"panel bp-more"},h("summary",{text:"看所有等級獎勵"}),h("ol",{class:"tw-list"},...rows)))}
 function LevelCard(p,big){
   fixLevel(p);const lv=lvOf(p.xp),cur=lvTotal(lv),nxt=lvTotal(lv+1),pct=lv>=LV_MAX?100:Math.round((p.xp-cur)/(nxt-cur)*100);
