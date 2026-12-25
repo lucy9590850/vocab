@@ -283,6 +283,29 @@ label.field{display:flex;flex-direction:column;gap:6px;font-weight:700}
 @keyframes ballPop{0%{opacity:0;transform:scale(.3)}30%{opacity:1}100%{opacity:1;transform:translateY(var(--dy)) scale(1.2)}}
 .machine .mini img{height:136px;width:auto;max-width:100%;object-fit:contain}
 
+
+/* 競賽與交易 */
+.plaza-tabs{padding:8px}
+.comp-card{display:flex;flex-direction:column;gap:8px}
+.comp-card+.comp-card{border-top:1px dashed rgba(255,246,232,.3);padding-top:12px}
+.comp-card.hot h3{color:#ffd66b}
+.boards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.cp-wrap{z-index:60}
+.cp-stage{width:min(460px,100%);max-height:96vh;overflow:auto}
+.cp-top{display:flex;justify-content:space-between;width:100%}
+.cp-q{display:flex;align-items:center;justify-content:center;gap:10px;font-family:"Baloo 2",var(--body);font-size:2rem;font-weight:800;min-height:3.2rem;word-break:break-word}
+.cp-opts{width:100%}
+.cp-big{font-family:"Baloo 2",var(--body);font-size:3rem;font-weight:800;color:var(--accent)}
+.deal-pair{display:flex;align-items:center;gap:12px}
+.deal-it{display:flex;flex-direction:column;align-items:center;gap:2px}
+.deal-it .av{width:56px;height:56px}
+.game-banners{display:flex;flex-direction:column;gap:10px}
+.gb-top{display:none;margin-bottom:10px}
+@media (max-width:860px){.gb-top{display:flex}.gb-side{display:none}}
+.game-banner{display:flex;align-items:center;justify-content:space-between;gap:10px;text-align:left}
+.game-banner span{display:flex;flex-direction:column}
+.game-banner.hot{background:#fff3c4;border-color:#ffc83a}
+.live-rank{margin:6px 0 0;padding-left:1.4em}
 /* claw machine */
 .claw-m{position:absolute;inset:0;display:flex;flex-direction:column}
 .claw-glass{position:relative;flex:1;border:6px solid var(--g12);border-bottom:0;border-radius:20px 20px 0 0;background:linear-gradient(#e9f7ff,#cdeeff);overflow:hidden}
@@ -649,7 +672,7 @@ body[data-route="map"] .v-hint{color:#fff;font-weight:700;text-shadow:0 1px 3px 
 /* 區域裡的大方格改深色（深咖啡木板），裡面的按鈕、選項維持淺色，對比清楚 */
 body[data-route="zone"] .panel{background:rgba(58,40,28,.94);color:#fff6e8;--ink:#fff6e8;--muted:#e8d3b8;box-shadow:0 12px 30px -12px rgba(30,20,10,.6)}
 /* 深色方格裡本身是淺底的小方塊：字改回深色 */
-:where(body[data-route="zone"] .panel) :is(button,input,select,textarea,.pill,.chip,.item,.opt,.machine,.z-bubble,.note,.tw-list li,.ex-body,.formula,.g-scene,.g-slot,.send,.reward,.stat,.type,.tok,.wtok,.task-list li,.feedback,.bp-res>span,.bp-title){--ink:#3b2a1e;--muted:#8a6d58;color:var(--ink)}
+:where(body[data-route="zone"] .panel) :is(button,input,select,textarea,.pill,.chip,.item,.opt,.machine,.z-bubble,.note,.tw-list li,.ex-body,.formula,.g-scene,.g-slot,.send,.reward,.stat,.type,.tok,.wtok,.task-list li,.task,.picker,.msg,.board li,.feedback,.bp-res>span,.bp-title){--ink:#3b2a1e;--muted:#8a6d58;color:var(--ink)}
 :where(body[data-route="zone"] .panel) :is(.book-count,.tickets-hero b){color:#ffd66b}
 :where(body[data-route="zone"] .panel) details.ex>summary{color:#7fe0a8}
 
@@ -885,7 +908,7 @@ const CLOUD={url:"https://script.google.com/macros/s/AKfycbz7_x5_evFDC67VHQZtVzK
 const CLOUD_ON=()=>!!CLOUD.url&&/\.github\.io$/i.test(location.hostname);
 const cloudGet=params=>fetch(CLOUD.url+"?"+new URLSearchParams(params)).then(r=>r.json());
 const cloudPost=obj=>fetch(CLOUD.url,{method:"POST",body:JSON.stringify(obj)}).then(r=>r.json());
-const PKEYS=["points","earned","tickets","owned","wear","art","best","review","log","claimed","created","quizCount","rpsPaid","rpsDay","matchBest","matchDay","tasksDone","patBest","garden","xp","xpSec","lvSeen","xpDay","xpAdd"];
+const PKEYS=["points","earned","tickets","owned","wear","art","best","review","log","claimed","created","quizCount","rpsPaid","rpsDay","matchBest","matchDay","tasksDone","patBest","garden","xp","xpSec","lvSeen","xpDay","xpAdd","settled"];
 function packProfile(p){const d={};PKEYS.forEach(k=>d[k]=p[k]);d.log=(p.log||[]).slice(0,20).map(e=>{const x=Object.assign({},e);delete x.report;return x});return d}
 let syncTimer=null;
 function scheduleSync(){if(!CLOUD_ON())return;const p=P();if(!p||!p.pinH)return;clearTimeout(syncTimer);syncTimer=setTimeout(syncUp,2500)}

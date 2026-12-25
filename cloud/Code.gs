@@ -46,6 +46,10 @@ function doGet(e) {
   if (p.action === 'plaza') return out_(plaza_(String(p.cls || '')));
   if (p.action === 'tasks') return out_(tasksFor_(String(p.cls || ''), String(p.id || '')));
   if (p.action === 'feed') return out_(feed_(String(p.id || ''), String(p.pin || ''), String(p.cls || '')));
+  if (p.action === 'comps') return out_(comps_(String(p.id || ''), String(p.pin || '')));
+  if (p.action === 'rank') return out_(rank_(String(p.cls || '')));
+  if (p.action === 'deals') return out_(deals_(String(p.id || ''), String(p.pin || '')));
+  if (p.action === 'owned') return out_(ownedOf_(String(p.who || '')));
   if (p.action === 'restore') {
     const id = String(p.id || '');
     if (tooMany_(id)) return out_({ ok: false, error: 'locked' });
@@ -64,6 +68,7 @@ function doPost(e) {
   try { d = JSON.parse(e.postData.contents); } catch (err) { return out_({ ok: false, error: 'json' }); }
   if (d.action === 'say' || d.action === 'rps' || d.action === 'rpsAnswer') return out_(social_(d));
   if (d.action === 'result') return out_(result_(d));
+  if (GAME_ACTIONS.indexOf(d.action) >= 0) return out_(game_(d));
   if (d.action === 'teacher') return out_(teacher_(d));
   if (d.action !== 'save') return out_({ ok: false, error: 'action' });
   const id = String(d.id || '');
@@ -289,6 +294,7 @@ function teacher_(d) {
       Number(t.pass) || 60, Number(t.bonus) || 1, 'active']);
     return { ok: true };
   }
+  if (d.op === 'liveStart' || d.op === 'liveStop' || d.op === 'lives') return liveAdmin_(d);
   if (d.op === 'taskDel') {
     const sh = sheetOf_(TASK_SHEET, TASK_HEAD, 'A:L');
     const rows = all_(sh, TASK_HEAD.length);
@@ -332,4 +338,303 @@ function dash_(cls, days) {
   const setList = Object.keys(sets).map(function (k) { const o = sets[k]; return { name: o.name, n: o.n, acc: o.q ? Math.round(o.right * 100 / o.q) : 0 }; })
     .sort(function (a, b) { return b.n - a.n; });
   return { ok: true, cls: cls, classes: classes, days: days, students: students, wrongTop: wrongTop, sets: setList, tasks: tasks, at: now };
+}
+
+
+/* ---------- 競賽（單字對戰、全班限時挑戰、每週排行榜）與交易（交換造型、送禮物） ---------- */
+const COMP_SHEET = '競賽';
+const COMP_HEAD = ['編號', '時間戳', '類型', '班級', '發起人', '對手', '單字集ID', '單字集', '種子', '題數', '結束時間戳', '狀態', '成績', '領獎', '時間'];
+const DEAL_SHEET = '交易';
+const DEAL_HEAD = ['編號', '時間戳', '類型', '發送者', '接收者', '內容', '狀態', '完成時間戳', '時間'];
+const WEEK_SHEET = '每週排行獎';
+const WEEK_HEAD = ['週', '帳號', '名次', '抽獎券', '時間'];
+const GAME_ACTIONS = ['duel', 'compSubmit', 'compClaim', 'weekClaim', 'trade', 'tradeAnswer', 'tradeCancel', 'gift', 'giftClaim'];
+const DUEL_HOURS = 24, TRADE_HOURS = 24;
+const DUEL_PRIZE = 1, DUEL_PRIZE_DAILY = 3;   // 對戰贏了得 1 張券，一天最多領 3 次
+const LIVE_PRIZE = [3, 2, 1];                 // 限時挑戰前三名
+const WEEK_PRIZE = [3, 2, 1];                 // 每週排行榜前三名
+const GIFT_KINDS = { ticket: 1, sun: 5 };     // 一次送 1 張抽獎券，或 5 個陽光
+const GIFT_SEND_DAILY = 2, GIFT_GET_DAILY = 3;
+
+function compSheet_() { return sheetOf_(COMP_SHEET, COMP_HEAD, 'A:J'); }
+function dealSheet_() { return sheetOf_(DEAL_SHEET, DEAL_HEAD, 'A:G'); }
+function json_(s, dflt) { try { return JSON.parse(s || ''); } catch (e) { return dflt; } }
+function taipeiDay_(t) { return Utilities.formatDate(new Date(t), 'Asia/Taipei', 'yyyy-MM-dd'); }
+/* 台灣時間每週一 00:00 開始新的一週 */
+function weekStart_(t) {
+  const day = taipeiDay_(t);
+  const k = (new Date(day + 'T12:00:00+08:00').getUTCDay() + 6) % 7;   // 台灣日期的星期幾，週一 = 0
+  return new Date(day + 'T00:00:00+08:00').getTime() - k * 864e5;
+}
+function acctMap_() {
+  const m = {};
+  rows_(sheet_()).forEach(function (r) { m[String(r[0])] = { cls: String(r[2]), seat: String(r[3]), n: given_(r[4]), data: r[6] }; });
+  return m;
+}
+
+function game_(d) {
+  const id = String(d.id || '');
+  const acc = auth_(id, d.pin);
+  if (!acc) return { ok: false, error: 'auth' };
+  const c = CacheService.getScriptCache();
+  if (c.get('g_' + id)) return { ok: false, error: 'slow' };
+  c.put('g_' + id, '1', 2);
+  const lock = LockService.getScriptLock();
+  lock.waitLock(15000);
+  try {
+    const now = Date.now(), cls = String(acc.row[2]);
+    if (d.action === 'duel') return duelNew_(id, cls, d, now);
+    if (d.action === 'compSubmit') return compSubmit_(id, cls, d, now);
+    if (d.action === 'compClaim') return compClaim_(id, d, now);
+    if (d.action === 'weekClaim') return weekClaim_(id, cls, now);
+    return deal_(id, d, now);
+  } finally {
+    lock.releaseLock();
+  }
+}
+
+/* ----- 對戰與限時挑戰 ----- */
+function compRows_() {
+  const sh = compSheet_();
+  return { sh: sh, rows: all_(sh, COMP_HEAD.length) };
+}
+function compFind_(cr, cid) {
+  for (let i = 0; i < cr.rows.length; i++) if (String(cr.rows[i][0]) === String(cid)) return i;
+  return -1;
+}
+function compView_(r, me, names, now) {
+  const res = json_(r[12], {}), claims = json_(r[13], {});
+  const kind = String(r[2]), end = Number(r[10]);
+  const v = { i: String(r[0]), t: Number(r[1]), k: kind, c: String(r[3]), f: String(r[4]), to: String(r[5]),
+    set: String(r[6]), sn: String(r[7]), seed: Number(r[8]), n: Number(r[9]), end: end, st: String(r[11]),
+    mine: res[me] || null, claimed: claims[me] ? Number(claims[me].n) || 0 : null };
+  if (kind === 'duel') {
+    v.fn = names[v.f] || ''; v.tn = names[v.to] || '';
+    v.res = {};
+    if (res[v.f]) v.res[v.f] = res[v.f];
+    if (res[v.to]) v.res[v.to] = res[v.to];
+    v.done = !!(res[v.f] && res[v.to]);
+    if (v.done) v.win = duelWinners_(v.f, v.to, res);
+  } else {
+    v.rank = rankOf_(res, names);
+    v.live = now <= end && v.st !== 'stopped';
+  }
+  return v;
+}
+function better_(a, b) { return a.r !== b.r ? b.r - a.r : a.ms - b.ms; }
+function duelWinners_(a, b, res) {
+  const x = res[a], y = res[b];
+  if (x.r === y.r && x.ms === y.ms) return [a, b];
+  return [better_(x, y) <= 0 ? a : b];
+}
+function rankOf_(res, names) {
+  return Object.keys(res).map(function (k) { return { id: k, n: names[k] || '', r: res[k].r, ms: res[k].ms }; })
+    .sort(function (a, b) { return a.r !== b.r ? b.r - a.r : a.ms - b.ms; });
+}
+function duelNew_(id, cls, d, now) {
+  const to = String(d.to || ''), setId = String(d.setId || '');
+  if (!to || to === id || !find_(sheet_(), to)) return { ok: false, error: 'to' };
+  if (!/^[0-9A-Za-z_-]{1,30}$/.test(setId)) return { ok: false, error: 'data' };
+  const cr = compRows_(), day = taipeiDay_(now);
+  const sent = cr.rows.filter(function (r) { return r[2] === 'duel' && String(r[4]) === id && taipeiDay_(Number(r[1])) === day; }).length;
+  if (sent >= 10) return { ok: false, error: 'many' };
+  const cid = Utilities.getUuid().slice(0, 8), n = Math.min(20, Math.max(5, Number(d.n) || 10));
+  cr.sh.appendRow([cid, String(now), 'duel', cls, id, to, setId, String(d.setName || '').slice(0, 40), String(Math.floor(Math.random() * 1e9)), n,
+    String(now + DUEL_HOURS * 3600e3), 'open', '{}', '{}', new Date()]);
+  const r = all_(cr.sh, COMP_HEAD.length).filter(function (x) { return String(x[0]) === cid; })[0];
+  return { ok: true, comp: compView_(r, id, names_(), now) };
+}
+function compSubmit_(id, cls, d, now) {
+  const cr = compRows_(), i = compFind_(cr, d.cid);
+  if (i < 0) return { ok: false, error: 'notfound' };
+  const r = cr.rows[i], kind = String(r[2]), n = Number(r[9]);
+  if (kind === 'duel' && String(r[4]) !== id && String(r[5]) !== id) return { ok: false, error: 'state' };
+  if (kind === 'live' && String(r[3]) !== cls) return { ok: false, error: 'state' };
+  if (now > Number(r[10]) + 120000 || String(r[11]) === 'stopped') return { ok: false, error: 'late' };
+  const right = Math.floor(Number(d.right)), ms = Math.floor(Number(d.ms));
+  if (!(right >= 0 && right <= n) || !(ms >= n * 400)) return { ok: false, error: 'data' };
+  const res = json_(r[12], {});
+  if (!res[id]) {
+    res[id] = { r: right, ms: ms, at: now };
+    cr.sh.getRange(i + 2, 13).setValue(JSON.stringify(res));
+    if (kind === 'duel' && res[String(r[4])] && res[String(r[5])]) cr.sh.getRange(i + 2, 12).setValue('done');
+    r[12] = JSON.stringify(res);
+  }
+  return { ok: true, comp: compView_(r, id, names_(), now) };
+}
+function compClaim_(id, d, now) {
+  const cr = compRows_(), i = compFind_(cr, d.cid);
+  if (i < 0) return { ok: false, error: 'notfound' };
+  const r = cr.rows[i], kind = String(r[2]), res = json_(r[12], {}), claims = json_(r[13], {});
+  if (claims[id]) return { ok: true, tickets: Number(claims[id].n) || 0, already: true };
+  let prize = 0;
+  if (kind === 'duel') {
+    const a = String(r[4]), b = String(r[5]);
+    if (!res[a] || !res[b]) return { ok: false, error: 'wait' };
+    if (duelWinners_(a, b, res).indexOf(id) < 0) return { ok: false, error: 'nowin' };
+    const day = taipeiDay_(now);
+    const got = cr.rows.filter(function (x) {
+      const cl = json_(x[13], {})[id];
+      return x[2] === 'duel' && cl && cl.n > 0 && taipeiDay_(cl.at) === day;
+    }).length;
+    prize = got >= DUEL_PRIZE_DAILY ? 0 : DUEL_PRIZE;
+  } else {
+    if (now <= Number(r[10]) && String(r[11]) !== 'stopped') return { ok: false, error: 'wait' };
+    const rk = rankOf_(res, {}).map(function (x) { return x.id; }).indexOf(id);
+    if (rk < 0 || rk >= LIVE_PRIZE.length) return { ok: false, error: 'nowin' };
+    prize = LIVE_PRIZE[rk];
+  }
+  claims[id] = { n: prize, at: now };
+  cr.sh.getRange(i + 2, 14).setValue(JSON.stringify(claims));
+  return { ok: true, tickets: prize, full: prize === 0 };
+}
+function comps_(id, pin) {
+  const acc = auth_(id, pin);
+  if (!acc) return { ok: false, error: 'auth' };
+  const cls = String(acc.row[2]), now = Date.now(), names = names_();
+  const list = all_(compSheet_(), COMP_HEAD.length).filter(function (r) {
+    const t = Number(r[1]), end = Number(r[10]);
+    if (r[2] === 'duel') return (String(r[4]) === id || String(r[5]) === id) && now - t < 3 * 864e5;
+    return r[2] === 'live' && String(r[3]) === cls && now - end < 2 * 864e5;
+  }).map(function (r) { return compView_(r, id, names, now); }).reverse();
+  return { ok: true, list: list.slice(0, 40), at: now };
+}
+function liveAdmin_(d) {
+  const sh = compSheet_(), now = Date.now();
+  if (d.op === 'liveStart') {
+    const setId = String(d.setId || ''), cls = String(d.cls || '');
+    if (!cls || !/^[0-9A-Za-z_-]{1,30}$/.test(setId)) return { ok: false, error: 'data' };
+    const mins = Math.min(60, Math.max(3, Number(d.minutes) || 10)), n = Math.min(30, Math.max(5, Number(d.n) || 10));
+    sh.appendRow([Utilities.getUuid().slice(0, 8), String(now), 'live', cls, 'teacher', '', setId, String(d.setName || '').slice(0, 40),
+      String(Math.floor(Math.random() * 1e9)), n, String(now + mins * 60000), 'open', '{}', '{}', new Date()]);
+    return { ok: true };
+  }
+  const rows = all_(sh, COMP_HEAD.length);
+  if (d.op === 'liveStop') {
+    for (let i = 0; i < rows.length; i++) if (String(rows[i][0]) === String(d.cid) && rows[i][2] === 'live') {
+      sh.getRange(i + 2, 11).setValue(String(Math.min(now, Number(rows[i][10]))));
+      sh.getRange(i + 2, 12).setValue('stopped');
+    }
+    return { ok: true };
+  }
+  const names = names_(), cls = String(d.cls || '');
+  const list = rows.filter(function (r) { return r[2] === 'live' && (!cls || String(r[3]) === cls) && now - Number(r[1]) < 14 * 864e5; })
+    .map(function (r) { return compView_(r, '', names, now); }).reverse();
+  return { ok: true, list: list };
+}
+
+/* ----- 每週排行榜：用「練習紀錄」裡的得分加總 ----- */
+function weekBoards_(cls, now) {
+  const ws = weekStart_(now), last = ws - 7 * 864e5;
+  const names = acctMap_();
+  const cur = {}, prev = {};
+  all_(sheetOf_(REC_SHEET, REC_HEAD, 'C:I'), REC_HEAD.length).forEach(function (r) {
+    if (String(r[3]) !== cls) return;
+    const t = Number(r[0]), id = String(r[2]), sc = Number(r[9]) || 0;
+    if (t >= ws) cur[id] = (cur[id] || 0) + sc;
+    else if (t >= last) prev[id] = (prev[id] || 0) + sc;
+  });
+  const top = function (m, k) {
+    return Object.keys(m).filter(function (id) { return m[id] > 0; }).map(function (id) {
+      const a = names[id] || {}; return { id: id, s: String(a.seat || id.split('-').pop()), n: a.n || '', p: m[id] };
+    }).sort(function (a, b) { return b.p - a.p || (Number(a.s) || 0) - (Number(b.s) || 0); }).slice(0, k);
+  };
+  return { week: taipeiDay_(ws), lastWeek: taipeiDay_(last), cur: top(cur, 10), prev: top(prev, 3) };
+}
+function rank_(cls) {
+  if (!cls) return { ok: false, error: 'cls' };
+  const c = CacheService.getScriptCache(), key = 'rk_' + cls;
+  const hit = c.get(key);
+  if (hit) return JSON.parse(hit);
+  const o = weekBoards_(cls, Date.now());
+  o.ok = true;
+  c.put(key, JSON.stringify(o), 60);
+  return o;
+}
+function weekClaim_(id, cls, now) {
+  const b = weekBoards_(cls, now);
+  const rk = b.prev.map(function (x) { return x.id; }).indexOf(id);
+  if (rk < 0) return { ok: false, error: 'nowin' };
+  const sh = sheetOf_(WEEK_SHEET, WEEK_HEAD, 'A:B');
+  const had = all_(sh, WEEK_HEAD.length).filter(function (r) { return String(r[0]) === b.lastWeek && String(r[1]) === id; })[0];
+  if (had) return { ok: true, tickets: Number(had[3]) || 0, wk: b.lastWeek, already: true };
+  sh.appendRow([b.lastWeek, id, rk + 1, WEEK_PRIZE[rk], new Date()]);
+  return { ok: true, tickets: WEEK_PRIZE[rk], wk: b.lastWeek, place: rk + 1 };
+}
+
+/* ----- 交易：交換造型、送禮物 ----- */
+function ownedOf_(who) {
+  const f = find_(sheet_(), who);
+  if (!f) return { ok: false, error: 'to' };
+  const data = json_(f.row[6], {});
+  return { ok: true, owned: Array.isArray(data.owned) ? data.owned : [] };
+}
+function dealView_(r, names, now) {
+  const v = { i: String(r[0]), t: Number(r[1]), k: String(r[2]), f: String(r[3]), to: String(r[4]),
+    c: json_(r[5], {}), st: String(r[6]), done: Number(r[7]) || 0 };
+  v.fn = names[v.f] || ''; v.tn = names[v.to] || '';
+  if (v.k === 'trade' && v.st === 'open' && now - v.t > TRADE_HOURS * 3600e3) v.st = 'expired';
+  return v;
+}
+function deals_(id, pin) {
+  if (!auth_(id, pin)) return { ok: false, error: 'auth' };
+  const now = Date.now(), names = names_();
+  const list = all_(dealSheet_(), DEAL_HEAD.length).filter(function (r) {
+    if (String(r[3]) !== id && String(r[4]) !== id) return false;
+    return r[6] === 'open' || now - Number(r[1]) < 7 * 864e5;
+  }).map(function (r) { return dealView_(r, names, now); }).reverse();
+  const day = taipeiDay_(now);
+  const sentToday = list.filter(function (v) { return v.k === 'gift' && v.f === id && taipeiDay_(v.t) === day; }).length;
+  return { ok: true, list: list.slice(0, 80), giftLeft: Math.max(0, GIFT_SEND_DAILY - sentToday), at: now };
+}
+function deal_(id, d, now) {
+  const sh = dealSheet_(), rows = all_(sh, DEAL_HEAD.length), names = names_();
+  const okItem = function (x) { return /^[0-9a-z-]{1,30}$/.test(String(x || '')); };
+  if (d.action === 'trade' || d.action === 'gift') {
+    const to = String(d.to || '');
+    if (!to || to === id) return { ok: false, error: 'to' };
+    const tf = find_(sheet_(), to);
+    if (!tf) return { ok: false, error: 'to' };
+    let content;
+    if (d.action === 'trade') {
+      if (!okItem(d.give) || !okItem(d.want) || d.give === d.want) return { ok: false, error: 'data' };
+      const open = rows.filter(function (r) { return r[2] === 'trade' && r[6] === 'open' && String(r[3]) === id && now - Number(r[1]) < TRADE_HOURS * 3600e3; }).length;
+      if (open >= 5) return { ok: false, error: 'many' };
+      const theirs = json_(tf.row[6], {}).owned || [];
+      if (theirs.indexOf(d.want) < 0 || theirs.indexOf(d.give) >= 0) return { ok: false, error: 'gone' };
+      content = { give: d.give, want: d.want };
+    } else {
+      const n = GIFT_KINDS[d.kind];
+      if (!n) return { ok: false, error: 'data' };
+      const day = taipeiDay_(now);
+      const today = rows.filter(function (r) { return r[2] === 'gift' && taipeiDay_(Number(r[1])) === day; });
+      if (today.filter(function (r) { return String(r[3]) === id; }).length >= GIFT_SEND_DAILY) return { ok: false, error: 'many' };
+      if (today.filter(function (r) { return String(r[4]) === to; }).length >= GIFT_GET_DAILY) return { ok: false, error: 'full' };
+      content = { kind: d.kind, n: n };
+    }
+    const cid = Utilities.getUuid().slice(0, 8);
+    const row = [cid, String(now), d.action, id, to, JSON.stringify(content), 'open', '', new Date()];
+    sh.appendRow(row);
+    return { ok: true, deal: dealView_(row, names, now) };
+  }
+  let i = -1;
+  for (let k = 0; k < rows.length; k++) if (String(rows[k][0]) === String(d.cid)) { i = k; break; }
+  if (i < 0) return { ok: false, error: 'notfound' };
+  const r = rows[i], v = dealView_(r, names, now);
+  const set = function (st) { sh.getRange(i + 2, 7, 1, 2).setValues([[st, String(now)]]); r[6] = st; r[7] = String(now); };
+  if (d.action === 'giftClaim') {
+    if (v.k !== 'gift' || v.to !== id) return { ok: false, error: 'state' };
+    if (v.st === 'open') set('claimed');
+    return { ok: true, deal: dealView_(r, names, now) };
+  }
+  if (v.k !== 'trade') return { ok: false, error: 'state' };
+  if (d.action === 'tradeCancel') {
+    if (v.f !== id) return { ok: false, error: 'state' };
+    if (v.st === 'open') set('cancelled');
+    return { ok: true, deal: dealView_(r, names, now) };
+  }
+  if (v.to !== id) return { ok: false, error: 'state' };
+  if (v.st !== 'open') return { ok: false, error: v.st === 'expired' ? 'expired' : 'state', deal: v };
+  set(d.yes ? 'accepted' : 'declined');
+  return { ok: true, deal: dealView_(r, names, now) };
 }

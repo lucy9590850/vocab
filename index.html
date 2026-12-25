@@ -284,6 +284,29 @@ label.field{display:flex;flex-direction:column;gap:6px;font-weight:700}
 @keyframes ballPop{0%{opacity:0;transform:scale(.3)}30%{opacity:1}100%{opacity:1;transform:translateY(var(--dy)) scale(1.2)}}
 .machine .mini img{height:136px;width:auto;max-width:100%;object-fit:contain}
 
+
+/* 競賽與交易 */
+.plaza-tabs{padding:8px}
+.comp-card{display:flex;flex-direction:column;gap:8px}
+.comp-card+.comp-card{border-top:1px dashed rgba(255,246,232,.3);padding-top:12px}
+.comp-card.hot h3{color:#ffd66b}
+.boards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.cp-wrap{z-index:60}
+.cp-stage{width:min(460px,100%);max-height:96vh;overflow:auto}
+.cp-top{display:flex;justify-content:space-between;width:100%}
+.cp-q{display:flex;align-items:center;justify-content:center;gap:10px;font-family:"Baloo 2",var(--body);font-size:2rem;font-weight:800;min-height:3.2rem;word-break:break-word}
+.cp-opts{width:100%}
+.cp-big{font-family:"Baloo 2",var(--body);font-size:3rem;font-weight:800;color:var(--accent)}
+.deal-pair{display:flex;align-items:center;gap:12px}
+.deal-it{display:flex;flex-direction:column;align-items:center;gap:2px}
+.deal-it .av{width:56px;height:56px}
+.game-banners{display:flex;flex-direction:column;gap:10px}
+.gb-top{display:none;margin-bottom:10px}
+@media (max-width:860px){.gb-top{display:flex}.gb-side{display:none}}
+.game-banner{display:flex;align-items:center;justify-content:space-between;gap:10px;text-align:left}
+.game-banner span{display:flex;flex-direction:column}
+.game-banner.hot{background:#fff3c4;border-color:#ffc83a}
+.live-rank{margin:6px 0 0;padding-left:1.4em}
 /* claw machine */
 .claw-m{position:absolute;inset:0;display:flex;flex-direction:column}
 .claw-glass{position:relative;flex:1;border:6px solid var(--g12);border-bottom:0;border-radius:20px 20px 0 0;background:linear-gradient(#e9f7ff,#cdeeff);overflow:hidden}
@@ -650,7 +673,7 @@ body[data-route="map"] .v-hint{color:#fff;font-weight:700;text-shadow:0 1px 3px 
 /* 區域裡的大方格改深色（深咖啡木板），裡面的按鈕、選項維持淺色，對比清楚 */
 body[data-route="zone"] .panel{background:rgba(58,40,28,.94);color:#fff6e8;--ink:#fff6e8;--muted:#e8d3b8;box-shadow:0 12px 30px -12px rgba(30,20,10,.6)}
 /* 深色方格裡本身是淺底的小方塊：字改回深色 */
-:where(body[data-route="zone"] .panel) :is(button,input,select,textarea,.pill,.chip,.item,.opt,.machine,.z-bubble,.note,.tw-list li,.ex-body,.formula,.g-scene,.g-slot,.send,.reward,.stat,.type,.tok,.wtok,.task-list li,.feedback,.bp-res>span,.bp-title){--ink:#3b2a1e;--muted:#8a6d58;color:var(--ink)}
+:where(body[data-route="zone"] .panel) :is(button,input,select,textarea,.pill,.chip,.item,.opt,.machine,.z-bubble,.note,.tw-list li,.ex-body,.formula,.g-scene,.g-slot,.send,.reward,.stat,.type,.tok,.wtok,.task-list li,.task,.picker,.msg,.board li,.feedback,.bp-res>span,.bp-title){--ink:#3b2a1e;--muted:#8a6d58;color:var(--ink)}
 :where(body[data-route="zone"] .panel) :is(.book-count,.tickets-hero b){color:#ffd66b}
 :where(body[data-route="zone"] .panel) details.ex>summary{color:#7fe0a8}
 
@@ -1529,7 +1552,7 @@ const ZONES=[
  {id:"tower",name:"我的背包",tab:"tower",animal:"bear",mayor:"熊熊管家",hi:"這是你的背包，收集到的寶物都在這裡！",lv:1,pos:[302,176],ap:[48,6]},
  {id:"arena",name:"挑戰競技場",tab:"quiz",animal:"lion",mayor:"獅子教練",hi:"準備好接受挑戰了嗎？選好年級和課別就開始！",lv:1,pos:[142,420],ap:[78,6]},
  {id:"style",name:"造型沙龍",tab:"style",animal:"cat",mayor:"貓咪設計師",hi:"想換什麼新造型呢？",lv:1,pos:[462,412],ap:[-66,6]},
- {id:"plaza",name:"勇士廣場",tab:"plaza",animal:"dog",mayor:"小狗隊長",hi:"勇士們都在這裡聊天、猜拳喔！",lv:4,pos:[302,556],ap:[-46,-4]},
+ {id:"plaza",name:"勇士廣場",tab:"plaza",animal:"dog",mayor:"小狗隊長",hi:"勇士們都在這裡聊天、比賽、交換造型喔！",lv:4,pos:[302,556],ap:[-46,-4]},
  {id:"farm",name:"開心農場",tab:"garden",animal:"rabbit",mayor:"兔子農夫",hi:"今天也來照顧植物和小動物吧！",lv:2,pos:[132,640],ap:[82,6]},
  {id:"draw",name:"樂透屋",tab:"draw",animal:"raccoon",mayor:"浣熊老闆",hi:"有抽獎券嗎？來試試手氣吧！",lv:1,pos:[476,640],ap:[-62,6]}
 ];
@@ -1606,7 +1629,7 @@ function flushLevelUp(){
 /* 有在操作才算練習時間 */
 let lastAct=Date.now();
 ["pointerdown","keydown","touchstart"].forEach(ev=>addEventListener(ev,()=>{lastAct=Date.now()},{passive:true,capture:true}));
-const practicing=()=>(tab==="learn"&&route.step==="play")||(tab==="quiz"&&!!quiz&&!quiz.done);
+const practicing=()=>(tab==="learn"&&route.step==="play")||(tab==="quiz"&&!!quiz&&!quiz.done)||(typeof cp!=="undefined"&&!!cp&&!cp.done);
 setInterval(()=>{
   const p=P();if(!p||isTeacher()||document.visibilityState!=="visible"||!practicing())return;
   const idle=Date.now()-lastAct,autoplay=tab==="learn"&&learnMode==="play"&&ap.on;
@@ -1717,8 +1740,8 @@ function VillageHome(){
     el.addEventListener("click",open);el.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();open()}})});
   let tp=null;try{tp=TaskPanel()}catch(e){tp=null}
   return h("div",{class:"v-home"},
-    h("div",{class:"v-main"},h("p",{class:"v-hint",text:"點地圖上的建築進去看看！"}),map),
-    h("div",{class:"v-side"},LevelCard(p),
+    h("div",{class:"v-main"},GameBanner("top"),h("p",{class:"v-hint",text:"點地圖上的建築進去看看！"}),map),
+    h("div",{class:"v-side"},LevelCard(p),GameBanner("side"),
       cs&&g?h("button",{class:"z-card v-cont",onclick:()=>go("school","mode")},vMini("owl",48),h("span",{},h("small",{text:"繼續上次的學習"}),h("b",{text:`${g.name} ${cs.name}`}))):null,
       tp))}
 
@@ -1756,7 +1779,7 @@ function fixProfile(p){
   p.owned=Array.isArray(p.owned)?p.owned.filter(id=>ITEM[id]):[];STARTER.forEach(id=>{if(!p.owned.includes(id))p.owned.push(id)});
   p.wear=Object.assign({},DEFAULT_WEAR,p.wear||{});Object.keys(DEFAULT_WEAR).forEach(s=>{if(!p.owned.includes(p.wear[s]))p.wear[s]=DEFAULT_WEAR[s]});
   p.best=p.best||{};p.review=p.review||{};p.log=Array.isArray(p.log)?p.log:[];p.claimed=Array.isArray(p.claimed)?p.claimed:[];
-  p.rpsPaid=Array.isArray(p.rpsPaid)?p.rpsPaid:[];p.rpsDay=p.rpsDay||{};fixGarden(p);fixLevel(p);
+  p.rpsPaid=Array.isArray(p.rpsPaid)?p.rpsPaid:[];p.rpsDay=p.rpsDay||{};p.settled=Array.isArray(p.settled)?p.settled:[];fixGarden(p);fixLevel(p);
   if(typeof p.quizCount!=="number")p.quizCount=p.log.filter(e=>e.right*2>=e.n).length;
   if(!ARTS_IDS.includes(p.art))p.art="flat";return p}
 const ARTS_IDS=["flat","sticker","crayon","pixel"];
@@ -2533,7 +2556,7 @@ async function pinHash(id,pin){
   catch(e){let h=0;for(const c of src)h=(h*31+c.charCodeAt(0))|0;return "x"+(h>>>0).toString(16)}}
 const cloudGet=params=>fetch(CLOUD.url+"?"+new URLSearchParams(params)).then(r=>r.json());
 const cloudPost=obj=>fetch(CLOUD.url,{method:"POST",body:JSON.stringify(obj)}).then(r=>r.json());
-const PKEYS=["points","earned","tickets","owned","wear","art","best","review","log","claimed","created","quizCount","rpsPaid","rpsDay","matchBest","matchDay","tasksDone","patBest","garden","xp","xpSec","lvSeen","xpDay","xpAdd"];
+const PKEYS=["points","earned","tickets","owned","wear","art","best","review","log","claimed","created","quizCount","rpsPaid","rpsDay","matchBest","matchDay","tasksDone","patBest","garden","xp","xpSec","lvSeen","xpDay","xpAdd","settled"];
 function packProfile(p){const d={};PKEYS.forEach(k=>d[k]=p[k]);d.log=(p.log||[]).slice(0,20).map(e=>{const x=Object.assign({},e);delete x.report;return x});return d}
 function plazaInfo(p){return {w:p.wear,a:p.art,o:p.owned.length,t:(p.log||[]).map(x=>x.id).filter(Boolean).slice(0,30)}}
 function applyCloud(p,r){
@@ -2600,6 +2623,9 @@ function Plaza(){
     h("p",{class:"muted",text:/\.github\.io$/i.test(location.hostname)?"老師還沒開啟雲端功能，開啟後全班的角色都會出現在這裡。":"請用老師給的網站網址（github.io）開啟，才能進入教室廣場。"}));
   if(!p.pinH)return h("section",{class:"panel"},h("h2",{text:"先開啟雲端備份"}),h("p",{class:"muted",style:"margin:0",text:"設定密碼後，你的角色就會出現在廣場上，也能看到同學的角色。"}),CloudBox(p));
   loadPlaza();startFeed();
+  const tabs=h("section",{class:"panel plaza-tabs"},h("div",{class:"view-tabs",role:"tablist"},...[["plaza","廣場"],["comp","競賽"],["trade","交易"]].map(([k,n])=>
+    h("button",{class:"view-tab",role:"tab","aria-selected":plazaView===k,onclick:()=>{plazaView=k;render();if(k==="comp"){loadComps(true);loadRank(true)}if(k==="trade")loadDeals(true)}},n))));
+  if(plazaView!=="plaza")return h("div",{style:"display:flex;flex-direction:column;gap:16px"},tabs,...(plazaView==="comp"?CompView():TradeView()).filter(Boolean));
   if(!plazaData)return wrap(h("span",{class:"badge",text:"…"}),h("h2",{text:plazaErr?"讀取失敗":"正在走進廣場……"}),
     plazaErr?h("p",{class:"muted",text:plazaErr}):null,plazaErr?h("button",{class:"btn primary",text:"再試一次",onclick:()=>{loadPlaza(true);render()}}):null);
   if(plazaCls===null)plazaCls=p.cls;
@@ -2620,7 +2646,7 @@ function Plaza(){
       return h("button",{class:"dweller"+(x.me?" me":"")+(pick===x?" picked":""),style:`--dy:${(r%5)*4-8}px;--dl:${(r%10)/5}s`,"aria-label":`${x.c} 班 ${x.s} 號 ${x.n}`,onclick:()=>{plazaPick=pick===x?null:x;socialMode=null;render()}},
         bub[x.c+"-"+x.s]?Bubble(bub[x.c+"-"+x.s]):null,
         x.me?h("span",{class:"you",text:"你"}):null,Av(x.w,"av",x.n,x.a),h("span",{class:"tag",text:`${x.s} ${x.n}`}))}):[h("p",{class:"muted",text:"這個班級還沒有人進來廣場。"})])));
-  return h("div",{style:"display:flex;flex-direction:column;gap:16px"},
+  return h("div",{style:"display:flex;flex-direction:column;gap:16px"},tabs,
     h("section",{class:"panel"},
       h("div",{class:"row spread"},h("h2",{text:"教室廣場"}),
         h("button",{class:"btn",style:"padding:5px 12px",text:plazaLoading?"更新中……":"重新整理",disabled:plazaLoading,onclick:()=>{loadPlaza(true);render()}})),
@@ -2667,6 +2693,7 @@ function pollFeed(force){
   const p=P();
   if(!CLOUD_ON()||!p||!p.pinH||tab!=="plaza"){stopFeed();return}
   if(!force&&document.visibilityState!=="visible")return;
+  if(plazaView==="comp"){loadComps();loadRank()}else if(plazaView==="trade")loadDeals();
   if(feedBusy)return;feedBusy=true;
   cloudGet({action:"feed",id:S.who,pin:p.pinH,cls:plazaCls||""}).then(r=>{
     if(!r.ok)return;feed=r;creditRps();
@@ -2744,6 +2771,293 @@ function Inbox(){
     h("p",{class:"small muted",style:"margin:0",text:`猜拳贏了 +${RPS_PTS} 點，今天還能拿 ${left} 次。對話只能從英文句子選，順便練習說英文！`}),
     items.length?h("div",{class:"msgs"},...items.slice(0,15).map(MsgRow)):h("p",{class:"small muted",style:"margin:0",text:"還沒有訊息。點廣場上的同學，跟他打招呼或挑戰猜拳吧！"}))}
 
+/* ---------- 競賽與交易（勇士廣場的「競賽」「交易」分頁） ----------
+   競賽：單字對戰（兩人同一課、同樣的題目，比答對題數，一樣多比速度）、老師開的全班限時挑戰、每週班級排行榜
+   交易：交換造型（同稀有度、雙方都同意才成交）、送禮物（抽獎券或陽光，每天有上限）
+   雲端每一筆交易都有編號；學生資料用 p.settled 記住哪些已經算過，換裝置或網路斷掉也不會重複加減 */
+let plazaView="plaza";
+let comps=null,compsAt=0,compsBusy=false,compsSig="";
+let rankData=null,rankAt=0,rankBusy=false;
+let deals=null,dealsAt=0,dealsBusy=false,dealsSig="",claimingGift={};
+let duelForm=null,tradeForm=null,giftForm=null,gameBusy=false;
+const tradable=it=>!!it&&!it.off&&!it.free&&!it.earn;
+const GIFTS={ticket:{n:1,name:"抽獎券",unit:"張"},sun:{n:5,name:"陽光",unit:"個"}};
+const gameErr=e=>({slow:"太快了，等 2 秒再試一次",auth:"身分驗證失敗，請到造型沙龍按「立即同步」",to:"找不到這位同學",many:"今天的次數用完了，明天再來",
+  full:"對方今天收到的禮物已經滿了，明天再送吧",gone:"對方已經沒有這個造型（或已經有你要給的），換一個試試",late:"挑戰時間已經結束了",wait:"還沒有結果喔",
+  nowin:"這次沒有得獎，下次加油！",expired:"這個交換已經超過一天，自動取消了",state:"這筆已經處理過了",notfound:"找不到這筆資料",data:"資料有問題，請再試一次",
+  action:"老師的雲端程式還沒更新，請告訴老師"}[e]||"沒有成功，請再試一次");
+const gameReady=()=>{const p=P();return CLOUD_ON()&&p&&p.pinH};
+function gamePost(obj){
+  if(gameBusy)return Promise.resolve(null);gameBusy=true;
+  return cloudPost(Object.assign({id:S.who,pin:P().pinH},obj)).then(r=>{if(!r.ok)toast(gameErr(r.error));return r})
+    .catch(()=>{toast("連不到雲端，請檢查網路");return null}).finally(()=>{gameBusy=false})}
+function loadComps(force){
+  if(!gameReady()||compsBusy||(!force&&comps&&Date.now()-compsAt<20000))return;
+  compsBusy=true;
+  cloudGet({action:"comps",id:S.who,pin:P().pinH}).then(r=>{if(!r.ok)return;
+    comps=Array.isArray(r.list)?r:{old:true,list:[]};compsAt=Date.now();
+    const sig=JSON.stringify(comps.list.map(v=>[v.i,v.st,v.mine&&v.mine.r,v.done,v.claimed,(v.rank||[]).length,v.live]));
+    if(sig!==compsSig){compsSig=sig;if(!cp&&(tab==="plaza"||tab==="map"))render()}})
+    .catch(()=>{}).finally(()=>{compsBusy=false})}
+function loadRank(force){
+  const p=P();if(!gameReady()||rankBusy||(!force&&rankData&&Date.now()-rankAt<60000))return;
+  rankBusy=true;
+  cloudGet({action:"rank",cls:p.cls}).then(r=>{if(r.ok&&Array.isArray(r.cur)){rankData=r;rankAt=Date.now();if(!cp&&tab==="plaza"&&plazaView==="comp")render()}})
+    .catch(()=>{}).finally(()=>{rankBusy=false})}
+function loadDeals(force){
+  if(!gameReady()||dealsBusy||(!force&&deals&&Date.now()-dealsAt<20000))return;
+  dealsBusy=true;
+  cloudGet({action:"deals",id:S.who,pin:P().pinH}).then(r=>{if(!r.ok)return;
+    deals=Array.isArray(r.list)?r:{old:true,list:[],giftLeft:0};dealsAt=Date.now();settleDeals();
+    const sig=JSON.stringify(deals.list.map(v=>v.i+v.st)+deals.giftLeft);
+    if(sig!==dealsSig){dealsSig=sig;if(!cp&&(tab==="plaza"||tab==="map"))render()}})
+    .catch(()=>{}).finally(()=>{dealsBusy=false})}
+function putDeal(v){if(!deals)deals={list:[],giftLeft:0};deals.list=[v,...deals.list.filter(x=>x.i!==v.i)];settleDeals()}
+/* 把雲端交易紀錄算進自己的資料（每筆只算一次） */
+function settleDeals(){
+  const p=P(),me=S.who;if(!p||!deals)return;
+  p.settled=Array.isArray(p.settled)?p.settled:[];
+  let changed=false;const done=k=>p.settled.includes(k),mark=k=>{p.settled.push(k);changed=true};
+  const addGift=(c,sign)=>{const g=GIFTS[c.kind];if(!g)return;const n=(+c.n||g.n)*sign;
+    if(c.kind==="ticket")p.tickets=Math.max(0,p.tickets+n);else{fixGarden(p);p.garden.sun=Math.max(0,p.garden.sun+n)}};
+  const take=id=>{p.owned=p.owned.filter(x=>x!==id)},give=id=>{if(ITEM[id]&&!p.owned.includes(id))p.owned.push(id)};
+  deals.list.forEach(v=>{
+    if(v.k==="gift"){
+      if(v.f===me&&!done("g1:"+v.i)){addGift(v.c,-1);mark("g1:"+v.i)}
+      if(v.to===me&&v.st==="claimed"&&!done("g2:"+v.i)){addGift(v.c,1);mark("g2:"+v.i);const g=GIFTS[v.c.kind];
+        if(g){toast(`${v.fn} 送你 ${v.c.n} ${g.unit}${g.name}！`);bump()}}
+      if(v.to===me&&v.st==="open")claimGift(v)}
+    if(v.k==="trade"){
+      if(v.f===me){
+        if(!done("t1:"+v.i)){take(v.c.give);mark("t1:"+v.i)}
+        if(v.st!=="open"&&!done("t1f:"+v.i)){mark("t1f:"+v.i);
+          if(v.st==="accepted"){give(v.c.want);toast(`${v.tn} 答應交換了！你得到「${ITEM[v.c.want]?ITEM[v.c.want].name:""}」`);bump()}
+          else give(v.c.give)}}
+      if(v.to===me&&v.st==="accepted"&&!done("t2:"+v.i)){take(v.c.want);give(v.c.give);mark("t2:"+v.i)}}});
+  if(changed){p.settled=p.settled.slice(-400);fixProfile(p);save();updateHeader()}}
+function claimGift(v){
+  if(claimingGift[v.i])return;claimingGift[v.i]=1;
+  cloudPost({action:"giftClaim",id:S.who,pin:P().pinH,cid:v.i}).then(r=>{if(r.ok&&r.deal){putDeal(r.deal);if(!cp)render()}}).catch(()=>{})
+    .finally(()=>{setTimeout(()=>{delete claimingGift[v.i]},5000)})}
+
+/* 同學名單（從廣場資料來；自己的班排最前面） */
+function classmateSelect(id,val,on){
+  const p=P(),list=(plazaData&&plazaData.list||[]).filter(x=>!(x.c===p.cls&&String(x.s)===String(p.seat)));
+  const cls=[...new Set(list.map(x=>x.c))].sort((a,b)=>(a===p.cls?-1:b===p.cls?1:a.localeCompare(b)));
+  return h("select",{id,onchange:e=>on(e.target.value)},h("option",{value:"",text:list.length?"選一位同學":"廣場上還沒有其他同學"}),
+    ...cls.map(c=>h("optgroup",{label:`${c} 班`},...list.filter(x=>x.c===c).sort((a,b)=>(+a.s||0)-(+b.s||0))
+      .map(x=>h("option",{value:`${x.c}-${x.s}`,selected:val===`${x.c}-${x.s}`,text:`${x.c} 班 ${x.s} 號 ${x.n}`})))))}
+const mateName=id=>{const x=(plazaData&&plazaData.list||[]).find(x=>`${x.c}-${x.s}`===id);return x?x.n:id};
+
+/* ----- 單字對戰／限時挑戰的題目：同一個種子，大家拿到一樣的題目 ----- */
+function seeded(seed){let a=seed>>>0;return()=>{a=(a+0x6D2B79F5)>>>0;let t=a;t=Math.imul(t^t>>>15,t|1);t^=t+Math.imul(t^t>>>7,t|61);return((t^t>>>14)>>>0)/4294967296}}
+function compQuestions(set,seed,n){
+  const rnd=seeded(seed),shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+  const seen=new Set(),words=set.words.filter(w=>w.w&&w.m&&!seen.has(w.m)&&seen.add(w.m));
+  if(words.length<4)return [];
+  let order=shuf(words);while(order.length<n)order=order.concat(shuf(words));
+  return order.slice(0,n).map((w,i)=>{const en=i%2===0;
+    const others=shuf(words.filter(x=>x!==w)).slice(0,3);
+    const opts=shuf([w,...others]);
+    return {w,en,q:en?w.w:w.m,opts:opts.map(o=>en?o.m:o.w),ans:opts.indexOf(w)}})}
+let cp=null;
+function playComp(v){
+  const set=findSet(v.set);if(!set){toast("找不到這個單字集");return}
+  const qs=compQuestions(set,v.seed,v.n);if(!qs.length){toast("這個單字集的單字太少，不能比賽");return}
+  cp={v,qs,i:0,right:0,t0:performance.now(),lock:false,done:null};cpDraw()}
+function cpClose(){cp=null;const w=document.getElementById("cpWrap");if(w)w.remove();loadComps(true);render()}
+function cpFinish(){
+  const ms=Math.round(performance.now()-cp.t0),c=cp;c.done={r:c.right,ms,sending:true};cpDraw();
+  gamePost({action:"compSubmit",cid:c.v.i,right:c.right,ms}).then(r=>{if(cp!==c)return;
+    c.done.sending=false;c.done.ok=!!(r&&r.ok);if(r&&r.comp&&r.comp.mine)c.done.saved=r.comp.mine;cpDraw()})}
+function cpDraw(){
+  let w=document.getElementById("cpWrap");if(!cp){if(w)w.remove();return}
+  if(!w){w=h("div",{class:"stage-wrap cp-wrap",id:"cpWrap"});document.body.append(w)}
+  const c=cp,title=c.v.k==="live"?"全班限時挑戰":`單字對戰：你 vs ${c.v.f===S.who?c.v.tn:c.v.fn}`;
+  let body;
+  if(c.done){const s=c.done.saved||c.done;
+    body=[h("div",{class:"cp-big",text:`${s.r} / ${c.qs.length}`}),h("p",{text:`答對 ${s.r} 題，用了 ${(s.ms/1000).toFixed(1)} 秒`}),
+      c.done.saved&&(c.done.saved.r!==c.done.r||c.done.saved.ms!==c.done.ms)?h("p",{class:"small muted",text:"你之前已經交過這場的成績了，以第一次為準。"}):null,
+      h("p",{class:"small muted",text:c.done.sending?"成績送出中……":c.done.ok?(c.v.k==="live"?"成績送出了！時間到之後公布名次，前三名有抽獎券。":"成績送出了！等對手也作答完就知道誰贏。"):"成績沒有送出，請檢查網路後再按一次。"}),
+      !c.done.sending&&!c.done.ok?h("button",{class:"btn primary",text:"再送一次",onclick:cpFinish}):null,
+      h("button",{class:"btn"+(c.done.ok?" primary":""),text:"看結果",disabled:c.done.sending,onclick:cpClose})]}
+  else{const q=c.qs[c.i];
+    body=[h("div",{class:"cp-top"},h("span",{class:"pill",text:`第 ${c.i+1} / ${c.qs.length} 題`}),h("span",{class:"pill gold",text:`答對 ${c.right}`})),
+      h("p",{class:"small muted",style:"margin:0",text:q.en?"選出正確的中文意思":"選出正確的英文單字"}),
+      h("div",{class:"cp-q"},h("span",{text:q.q}),q.en?spk(q.w.w):null),
+      h("div",{class:"options cp-opts"},...q.opts.map((o,k)=>h("button",{class:"opt",onclick:e=>{
+        if(c.lock)return;c.lock=true;const ok=k===q.ans;if(ok)c.right++;
+        e.currentTarget.classList.add(ok?"right":"wrong");
+        if(!ok)e.currentTarget.parentNode.children[q.ans].classList.add("right");
+        say(q.w.w);
+        setTimeout(()=>{if(cp!==c)return;c.lock=false;c.i++;if(c.i>=c.qs.length)cpFinish();else cpDraw()},ok?550:1100)}},o))),
+      h("button",{class:"link-btn",text:"不想做了",onclick:()=>{
+        if(!confirm("現在離開，會用目前答對的題數交出成績，不能重新作答。確定嗎？"))return;cpFinish()}})]}
+  w.replaceChildren(h("div",{class:"stage cp-stage",role:"dialog","aria-label":title},h("h3",{text:title}),h("p",{class:"small muted",style:"margin:0",text:c.v.sn}),...body.filter(Boolean)));
+  if(!c.done)c.lock=false}
+const secs=ms=>`${(ms/1000).toFixed(1)} 秒`;
+const leftText=end=>{const m=Math.max(0,Math.ceil((end-Date.now())/60000));return `還剩 ${m} 分鐘`};
+
+function claimComp(v){
+  gamePost({action:"compClaim",cid:v.i}).then(r=>{if(!r||!r.ok)return;const p=P();
+    p.settled=Array.isArray(p.settled)?p.settled:[];
+    if(!p.settled.includes("c:"+v.i)){p.settled.push("c:"+v.i);p.tickets+=r.tickets||0;save();updateHeader()}
+    v.claimed=r.tickets||0;
+    if(r.tickets){bump();confetti();toast(`領到 ${r.tickets} 張抽獎券！`)}else toast("今天對戰的獎勵已經領滿 3 次，明天再來！");
+    render()})}
+function claimWeek(){
+  gamePost({action:"weekClaim"}).then(r=>{if(!r||!r.ok)return;const p=P();
+    p.settled=Array.isArray(p.settled)?p.settled:[];
+    if(!p.settled.includes("w:"+r.wk)){p.settled.push("w:"+r.wk);p.tickets+=r.tickets||0;save();updateHeader();bump();confetti();toast(`上週第 ${r.place||""} 名！領到 ${r.tickets} 張抽獎券`)}
+    render()})}
+
+function LiveCard(v,compact){
+  const me=S.who,place=(v.rank||[]).findIndex(x=>x.id===me),prize=[3,2,1][place];
+  const head=h("div",{class:"row spread"},h("h3",{text:v.live?"老師的限時挑戰進行中！":"限時挑戰結果"}),
+    h("span",{class:"pill"+(v.live?" gold":""),text:v.live?leftText(v.end):"已結束"}));
+  const info=h("p",{class:"small muted",style:"margin:0",text:`${v.sn}・${v.n} 題・比答對題數，一樣多比速度・前三名得 3、2、1 張抽獎券`});
+  const act=v.live&&!v.mine?h("button",{class:"btn primary",text:"開始挑戰",onclick:()=>playComp(v)})
+    :v.mine?h("p",{style:"margin:0",text:`你的成績：答對 ${v.mine.r} 題・${secs(v.mine.ms)}${!v.live&&place>=0?`・第 ${place+1} 名`:""}`}):null;
+  const claim=!v.live&&prize&&v.claimed===null&&!(P().settled||[]).includes("c:"+v.i)?h("button",{class:"btn primary",text:`領取第 ${place+1} 名獎勵（${prize} 張券）`,onclick:()=>claimComp(v)}):null;
+  const rk=(v.rank||[]).slice(0,compact?3:10);
+  const board=rk.length?h("div",{class:"board"},h("ol",{},...rk.map(x=>h("li",{class:x.id===me?"me":""},h("span",{class:"bn",text:`${x.id.split("-").pop()} 號 ${x.n}`}),h("b",{text:`${x.r} 題・${secs(x.ms)}`}))))):
+    h("p",{class:"small muted",style:"margin:0",text:"還沒有人交成績，搶第一個！"});
+  return h("div",{class:"comp-card"+(v.live?" hot":"")},head,info,act,claim,board)}
+function DuelRow(v){
+  const me=S.who,mineFirst=v.f===me,ot=mineFirst?v.tn:v.fn,otId=mineFirst?v.to:v.f;
+  const over=Date.now()>v.end&&!v.done;
+  const line=h("div",{class:"m-line"},h("span",{class:"m-who",text:mineFirst?`你 → ${ot}`:`${ot} → 你`}),h("span",{class:"ago",text:agoText(v.t)}));
+  const what=h("div",{class:"small muted",text:`${v.sn}・${v.n} 題`});
+  let body;
+  if(v.done){const a=v.res[me],b=v.res[otId],win=(v.win||[]).includes(me),tie=(v.win||[]).length>1;
+    body=[h("div",{class:"m-rps"},h("span",{text:`你 ${a.r} 題・${secs(a.ms)}`}),h("span",{class:"muted",text:"vs"}),h("span",{text:`${ot} ${b.r} 題・${secs(b.ms)}`}),
+      h("b",{text:tie?"平手！":win?"你贏了！":"你輸了"})),
+      win&&v.claimed===null&&!(P().settled||[]).includes("c:"+v.i)?h("button",{class:"btn primary",text:"領取勝利獎勵（1 張券）",onclick:()=>claimComp(v)}):null]}
+  else if(over)body=[h("p",{class:"small muted",style:"margin:0",text:"超過一天沒有完成，這場對戰取消了。"})];
+  else if(!v.mine)body=[h("button",{class:"btn primary",text:mineFirst?"開始作答":"接受挑戰",onclick:()=>playComp(v)})];
+  else body=[h("p",{class:"small muted",style:"margin:0",text:`你答對 ${v.mine.r} 題・${secs(v.mine.ms)}，等 ${ot} 作答……`})];
+  return h("div",{class:"msg rps"+(v.done?((v.win||[]).includes(me)?" win":" lose"):!v.mine&&!over?" hot":"")},line,what,...body.filter(Boolean))}
+function DuelForm(){
+  const f=duelForm,gs=GRADES.filter(g=>g.id!=="exam"),sets=allSets().filter(s=>s.grade===f.grade&&s.builtin&&s.words.length>=4);
+  if(!sets.some(s=>s.id===f.setId))f.setId=sets[0]&&sets[0].id;
+  const go=()=>{const set=findSet(f.setId);if(!f.to){toast("請先選一位同學");return}if(!set)return;
+    gamePost({action:"duel",to:f.to,setId:set.id,setName:`${GRADES.find(g=>g.id===set.grade).name}・${set.name}`,n:10}).then(r=>{
+      if(!r||!r.ok)return;duelForm=null;comps=comps||{list:[]};comps.list=[r.comp,...comps.list];render();playComp(r.comp)})};
+  return h("div",{class:"picker"},
+    h("div",{class:"small muted",text:"選同學和一課單字。你們會拿到一樣的 10 題，比誰答對多，一樣多就比誰快。"}),
+    h("div",{class:"tform"},
+      h("label",{class:"field",for:"dTo"},"對手",classmateSelect("dTo",f.to,v=>{f.to=v})),
+      h("label",{class:"field",for:"dGrade"},"年級",h("select",{id:"dGrade",onchange:e=>{f.grade=e.target.value;f.setId=null;render()}},...gs.map(g=>h("option",{value:g.id,selected:g.id===f.grade,text:g.name})))),
+      h("label",{class:"field",for:"dSet"},"單字集",h("select",{id:"dSet",onchange:e=>{f.setId=e.target.value}},...sets.map(s=>h("option",{value:s.id,selected:s.id===f.setId,text:s.name}))))),
+    h("div",{class:"row"},h("button",{class:"btn primary",disabled:gameBusy,text:"發出挑戰並開始作答",onclick:go}),h("button",{class:"btn",text:"取消",onclick:()=>{duelForm=null;render()}})))}
+function CompView(){
+  const p=P();loadComps();loadRank();
+  if(comps&&comps.old)return [h("section",{class:"panel"},h("h2",{text:"競賽還沒開放"}),h("p",{class:"muted",style:"margin:0",text:"老師的雲端程式還沒更新，更新後就能比賽了。"}))];
+  const lives=(comps?comps.list:[]).filter(v=>v.k==="live"),duels=(comps?comps.list:[]).filter(v=>v.k==="duel");
+  const myRank=rankData?rankData.prev.findIndex(x=>x.id===S.who):-1;
+  const weekKey=rankData?"w:"+rankData.lastWeek:"";
+  const rankBoard=(list,unit)=>list.length?h("div",{class:"board"},h("ol",{},...list.map(x=>h("li",{class:x.id===S.who?"me":""},h("span",{class:"bn",text:`${x.s} 號 ${x.n}`}),h("b",{text:`${x.p} ${unit}`}))))):
+    h("p",{class:"small muted",style:"margin:0",text:"還沒有人上榜，快去挑戰競技場做檢測！"});
+  return [
+    lives.length?h("section",{class:"panel"},...lives.map(v=>LiveCard(v))):null,
+    h("section",{class:"panel"},
+      h("div",{class:"row spread"},h("h2",{text:"單字對戰"}),!duelForm?h("button",{class:"btn primary",text:"發起對戰",onclick:()=>{duelForm={to:"",grade:["7","8","9"].includes(S.grade)?S.grade:"7",setId:null};loadPlaza();render()}}):null),
+      duelForm?DuelForm():h("p",{class:"small muted",style:"margin:0",text:"跟同學比同一課單字！贏了得 1 張抽獎券（每天最多 3 次）。對方一天內沒作答，對戰就取消。"}),
+      !comps?h("p",{class:"small muted",style:"margin:0",text:"讀取中……"}):duels.length?h("div",{class:"msgs"},...duels.slice(0,12).map(DuelRow)):null),
+    h("section",{class:"panel"},
+      h("div",{class:"row spread"},h("h2",{text:`${p.cls} 班每週排行榜`}),h("span",{class:"pill",text:"每週一重新開始"})),
+      h("p",{class:"small muted",style:"margin:0",text:"在挑戰競技場和句型騎士城做檢測，得分會加進排行榜。每週前三名可以領 3、2、1 張抽獎券。"}),
+      !rankData?h("p",{class:"small muted",style:"margin:0",text:"讀取中……"}):h("div",{class:"boards"},
+        h("div",{},h("h3",{text:"本週"}),rankBoard(rankData.cur,"分")),
+        h("div",{},h("h3",{text:"上週前三名"}),rankBoard(rankData.prev,"分"),
+          myRank>=0&&!(p.settled||[]).includes(weekKey)?h("button",{class:"btn primary",style:"margin-top:8px",text:`領取上週第 ${myRank+1} 名獎勵`,onclick:claimWeek}):null)))]}
+
+/* ----- 交易 ----- */
+function ItemBtn(it,sel,on,note){
+  const p=P();
+  return h("button",{class:"item"+(sel?" wearing":""),"aria-pressed":!!sel,onclick:on},h("span",{class:`rar ${it.r}`,text:it.r}),
+    Av(Object.assign({},p.wear,{[it.slot]:it.id}),"av",it.name),h("span",{class:"nm",text:it.name}),note?h("span",{class:"st",text:note}):null)}
+function TradeForm(){
+  const p=P(),f=tradeForm;
+  const pickMate=v=>{f.to=v;f.owned=null;f.want=null;f.give=null;render();if(!v)return;
+    cloudGet({action:"owned",who:v}).then(r=>{if(tradeForm!==f||f.to!==v)return;f.owned=r.ok?r.owned:[];render()}).catch(()=>{toast("連不到雲端");})};
+  const parts=[h("div",{class:"small muted",text:"用你多的造型跟同學換。兩個造型要一樣稀有（例如 R 換 R），對方按「答應」才會交換。"}),
+    h("label",{class:"field",for:"tTo",style:"max-width:22em"},"跟誰換",classmateSelect("tTo",f.to,pickMate))];
+  if(f.to&&!f.owned)parts.push(h("p",{class:"small muted",text:"正在看對方的造型……"}));
+  if(f.to&&f.owned){
+    const mine=p.owned.map(id=>ITEM[id]).filter(it=>tradable(it)&&!f.owned.includes(it.id)&&p.wear[it.slot]!==it.id);
+    const rars=new Set(mine.map(it=>it.r));
+    const want=f.owned.map(id=>ITEM[id]).filter(it=>tradable(it)&&!p.owned.includes(it.id)&&rars.has(it.r));
+    if(!want.length)parts.push(h("p",{class:"note",text:`${mateName(f.to)} 沒有可以跟你換的造型。要有你沒有、而且你有同樣稀有度的造型可以換才行。（正在穿的造型不能拿去換）`}));
+    else{
+      parts.push(h("h3",{text:`1. 你想要 ${mateName(f.to)} 的哪一個？`}),h("div",{class:"items"},...want.map(it=>ItemBtn(it,f.want===it.id,()=>{f.want=it.id;f.give=null;render()}))));
+      if(f.want){const r=ITEM[f.want].r,give=mine.filter(it=>it.r===r);
+        parts.push(h("h3",{text:`2. 你要拿哪一個 ${r} 造型去換？`}),h("div",{class:"items"},...give.map(it=>ItemBtn(it,f.give===it.id,()=>{f.give=it.id;render()}))))}}}
+  const send=()=>gamePost({action:"trade",to:f.to,give:f.give,want:f.want}).then(r=>{if(!r||!r.ok)return;
+    tradeForm=null;putDeal(r.deal);toast("交換邀請送出了！對方答應前，你的造型會先收起來");render()});
+  parts.push(h("div",{class:"row"},f.want&&f.give?h("button",{class:"btn primary",disabled:gameBusy,text:`用「${ITEM[f.give].name}」換「${ITEM[f.want].name}」`,onclick:send}):null,
+    h("button",{class:"btn",text:"取消",onclick:()=>{tradeForm=null;render()}})));
+  return h("div",{class:"picker"},...parts)}
+function GiftForm(){
+  const p=P(),f=giftForm,left=deals?deals.giftLeft:0;fixGarden(p);
+  const have={ticket:p.tickets,sun:p.garden.sun};
+  const send=()=>{if(!f.to){toast("請先選一位同學");return}const g=GIFTS[f.kind];
+    if(have[f.kind]<g.n){toast(`你的${g.name}不夠 ${g.n} ${g.unit}`);return}
+    gamePost({action:"gift",to:f.to,kind:f.kind}).then(r=>{if(!r||!r.ok)return;giftForm=null;deals.giftLeft=Math.max(0,left-1);putDeal(r.deal);
+      toast(`送出了！${mateName(r.deal.to)} 下次進廣場就會收到`);render()})};
+  return h("div",{class:"picker"},
+    h("div",{class:"small muted",text:`每天可以送 2 次禮物，今天還能送 ${left} 次。`}),
+    h("div",{class:"tform"},h("label",{class:"field",for:"gTo"},"送給誰",classmateSelect("gTo",f.to,v=>{f.to=v})),
+      h("label",{class:"field",for:"gKind"},"送什麼",h("select",{id:"gKind",onchange:e=>{f.kind=e.target.value}},
+        ...Object.entries(GIFTS).map(([k,g])=>h("option",{value:k,selected:f.kind===k,text:`${g.n} ${g.unit}${g.name}（你有 ${have[k]} ${g.unit}）`}))))),
+    h("div",{class:"row"},h("button",{class:"btn primary",disabled:gameBusy||!left,text:"送出禮物",onclick:send}),h("button",{class:"btn",text:"取消",onclick:()=>{giftForm=null;render()}})))}
+function DealRow(v){
+  const me=S.who,out=v.f===me,ot=out?v.tn:v.fn,ago=h("span",{class:"ago",text:agoText(v.t)});
+  if(v.k==="gift"){const g=GIFTS[v.c.kind]||{name:"",unit:""};
+    return h("div",{class:"msg "+(out?"out":"in")},h("div",{class:"m-line"},h("span",{class:"m-who",text:out?`你送 ${ot}`:`${ot} 送你`}),ago),
+      h("div",{text:`${v.c.n} ${g.unit}${g.name}${out?(v.st==="claimed"?"・對方收到了":"・等對方上線收下"):""}`}))}
+  const give=ITEM[v.c.give],want=ITEM[v.c.want];if(!give||!want)return null;
+  const p=P(),thumb=it=>h("span",{class:"deal-it"},Av(Object.assign({},p.wear,{[it.slot]:it.id}),"av",it.name),h("small",{text:it.name}));
+  const pair=h("div",{class:"deal-pair"},thumb(out?give:want),h("span",{class:"muted",text:"⇄"}),thumb(out?want:give));
+  const stText={open:out?`等 ${ot} 回覆（一天內沒回覆會自動取消）`:"",accepted:"交換成功！",declined:`${out?ot:"你"}拒絕了`,cancelled:"已取消",expired:"超過一天，自動取消了"}[v.st]||"";
+  const answer=yes=>{if(yes&&(!p.owned.includes(v.c.want)||p.owned.includes(v.c.give))){toast("你已經沒有這個造型，或已經有對方的造型，不能交換");return}
+    gamePost({action:"tradeAnswer",cid:v.i,yes}).then(r=>{if(r&&r.deal){putDeal(r.deal);if(r.ok&&yes){toast(`交換成功！你得到「${give.name}」`);bump();confetti()}render()}})};
+  const acts=v.st!=="open"?null:out?h("button",{class:"btn",disabled:gameBusy,text:"取消交換",onclick:()=>gamePost({action:"tradeCancel",cid:v.i}).then(r=>{if(r&&r.deal){putDeal(r.deal);render()}})})
+    :h("div",{class:"row"},h("button",{class:"btn primary",disabled:gameBusy,text:"答應",onclick:()=>answer(true)}),h("button",{class:"btn",disabled:gameBusy,text:"拒絕",onclick:()=>answer(false)}));
+  return h("div",{class:"msg rps"+(v.st==="open"&&!out?" hot":"")},
+    h("div",{class:"m-line"},h("span",{class:"m-who",text:out?`你想跟 ${ot} 交換`:`${ot} 想跟你交換`}),ago),
+    h("div",{class:"small muted",text:out?"你給的 ⇄ 你拿到的":"你給的 ⇄ 你拿到的"}),pair,stText?h("p",{class:"small muted",style:"margin:0",text:stText}):null,acts)}
+function TradeView(){
+  loadDeals();
+  if(deals&&deals.old)return [h("section",{class:"panel"},h("h2",{text:"交易還沒開放"}),h("p",{class:"muted",style:"margin:0",text:"老師的雲端程式還沒更新，更新後就能交易了。"}))];
+  const list=deals?deals.list:[],pend=list.filter(v=>v.k==="trade"&&v.st==="open"&&v.to===S.who).length;
+  return [
+    h("section",{class:"panel"},
+      h("div",{class:"row spread"},h("h2",{text:"交換造型"}),!tradeForm?h("button",{class:"btn primary",text:"找同學交換",onclick:()=>{tradeForm={to:""};giftForm=null;loadPlaza();render()}}):null),
+      tradeForm?TradeForm():h("p",{class:"small muted",style:"margin:0",text:"拿你有、同學沒有的造型，換同樣稀有度的造型。一開始送的基本造型和練習得到的紋面不能交換。"})),
+    h("section",{class:"panel"},
+      h("div",{class:"row spread"},h("h2",{text:"送禮物"}),!giftForm?h("button",{class:"btn primary",text:"送同學禮物",onclick:()=>{giftForm={to:"",kind:"ticket"};tradeForm=null;loadPlaza();render()}}):null),
+      giftForm?GiftForm():h("p",{class:"small muted",style:"margin:0",text:"送 1 張抽獎券或 5 個陽光給同學。每天可以送 2 次，每人每天最多收 3 份禮物。"})),
+    h("section",{class:"panel inbox"},
+      h("div",{class:"row spread"},h("h2",{text:"交易紀錄"}),pend?h("span",{class:"pill gold",text:`${pend} 個交換等你回覆`}):null),
+      !deals?h("p",{class:"small muted",style:"margin:0",text:"讀取中……"}):list.length?h("div",{class:"msgs"},...list.slice(0,20).map(DealRow).filter(Boolean)):
+        h("p",{class:"small muted",style:"margin:0",text:"還沒有交易紀錄。"}))]}
+
+/* 村莊地圖上的提醒：限時挑戰、對戰邀請、交換邀請、可以領的獎 */
+function GameBanner(where){
+  if(!gameReady())return null;
+  loadComps();loadDeals();
+  const p=P(),lv=lvOf(p.xp),plazaOpen=lv>=ZONE.plaza.lv;
+  const live=(comps?comps.list:[]).find(v=>v.k==="live"&&v.live&&!v.mine);
+  const duelIn=(comps?comps.list:[]).filter(v=>v.k==="duel"&&!v.mine&&!v.done&&Date.now()<v.end).length;
+  const tradeIn=(deals?deals.list:[]).filter(v=>v.k==="trade"&&v.st==="open"&&v.to===S.who).length;
+  const out=[];
+  if(live)out.push(h("div",{class:"z-card game-banner hot"},h("span",{},h("small",{text:`老師的限時挑戰・${leftText(live.end)}`}),h("b",{text:live.sn})),
+    h("button",{class:"btn primary",text:"馬上挑戰",onclick:()=>playComp(live)})));
+  if(plazaOpen&&(duelIn||tradeIn))out.push(h("button",{class:"z-card game-banner",onclick:()=>{plazaView=duelIn?"comp":"trade";go("plaza")}},
+    h("span",{},h("small",{text:"勇士廣場"}),h("b",{text:[duelIn?`${duelIn} 個對戰邀請`:"",tradeIn?`${tradeIn} 個交換邀請`:""].filter(Boolean).join("、")}))));
+  return out.length?h("div",{class:"game-banners gb-"+where},...out):null}
+
 
 /* ---------- 練習紀錄與老師任務（學生端） ---------- */
 let tasksData=null,tasksAt=0,tasksBusy=false,pendingTask=null;
@@ -2816,11 +3130,11 @@ function TeacherApp(){
       h("div",{class:"row"},pw,h("button",{class:"btn primary",text:T.busy?"登入中……":"登入",disabled:T.busy,onclick:go})),T.err?h("p",{class:"err",text:T.err}):null)}
   const d=T.data;
   const chips=h("div",{class:"slots-tabs"},...d.classes.map(c=>h("button",{class:"slot-tab","aria-selected":c===d.cls,onclick:()=>{T.cls=c;tLoad()}},`${c} 班`)));
-  const views=h("div",{class:"view-tabs"},...[["dash","學習總覽"],["tasks","任務管理"]].map(([k,n])=>h("button",{class:"view-tab","aria-selected":T.view===k,onclick:()=>{T.view=k;render()}},n)));
+  const views=h("div",{class:"view-tabs"},...[["dash","學習總覽"],["tasks","任務管理"],["live","限時挑戰"]].map(([k,n])=>h("button",{class:"view-tab","aria-selected":T.view===k,onclick:()=>{T.view=k;render()}},n)));
   wrap.append(h("section",{class:"panel"},top,
     d.classes.length?chips:h("p",{class:"note",text:"還沒有學生建立雲端帳號。學生在網站登入並設定密碼後，就會出現在這裡。"}),views,
     T.err?h("p",{class:"err",text:T.err}):null));
-  wrap.append(...(T.view==="dash"?Dash(d):TaskAdmin(d)));
+  wrap.append(...(T.view==="dash"?Dash(d):T.view==="live"?LiveAdmin(d):TaskAdmin(d)));
   return wrap}
 function Dash(d){
   const S2=d.students,n=S2.length,active=S2.filter(s=>s.week>0).length,quizzes=S2.reduce((a,s)=>a+s.week,0);
@@ -2895,6 +3209,39 @@ function TaskAdmin(d){
             h("button",{class:"btn danger",text:T.delTask===t.id?"確定刪除？":"刪除",onclick:()=>{
               if(T.delTask!==t.id){T.delTask=t.id;render();return}
               T.delTask=null;tCall({op:"taskDel",id:t.id}).then(()=>{toast("任務已刪除");tLoad()})}})))})):h("p",{class:"small muted",text:"還沒有任務。"}))]}
+
+/* 老師開「全班限時挑戰」：同一課、同樣的題目，時間內作答，前三名得抽獎券 */
+function loadLives(){T.livesBusy=true;tCall({op:"lives",cls:T.data.cls}).then(r=>{T.lives=r.ok&&Array.isArray(r.list)?r.list:(r.error==="op"?"old":[]);T.livesCls=T.data.cls})
+  .catch(()=>{T.lives=[]}).finally(()=>{T.livesBusy=false;render()})}
+function LiveAdmin(d){
+  if((T.lives===undefined||T.livesCls!==d.cls)&&!T.livesBusy)setTimeout(loadLives,0);
+  const f=T.lf=T.lf||{};f.cls=f.cls||d.cls;f.grade=f.grade||"7";f.n=f.n||10;f.min=f.min||10;
+  const sets=allSets().filter(s=>s.grade===f.grade&&s.builtin&&s.words.length>=4);if(!sets.some(s=>s.id===f.setId))f.setId=sets[0]&&sets[0].id;
+  const sel=(id,label,val,opts,on)=>h("label",{class:"field",for:id},label,h("select",{id,onchange:e=>{on(e.target.value);render()}},...opts.map(([v,t])=>h("option",{value:v,selected:String(val)===String(v),text:t}))));
+  const start=()=>{const set=findSet(f.setId);if(!set)return;T.busy=true;render();
+    tCall({op:"liveStart",cls:f.cls,setId:set.id,setName:`${GRADES.find(g=>g.id===set.grade).name}・${set.name}`,n:f.n,minutes:f.min}).then(r=>{T.busy=false;
+      if(r.ok){toast(`挑戰開始了！${f.cls} 班學生打開村莊地圖就會看到`);loadLives()}else{toast(r.error==="op"?"雲端程式還是舊版本，請先更新":"開始失敗，請再試一次");render()}})
+      .catch(()=>{T.busy=false;toast("連不到雲端");render()})};
+  const list=Array.isArray(T.lives)?T.lives:[];
+  return [
+    h("section",{class:"panel"},h("h2",{text:"開始全班限時挑戰"}),
+      h("p",{class:"small muted",style:"margin:0",text:"全班拿到一樣的題目（看英文選中文、看中文選英文），比答對題數，一樣多比速度。時間到後前三名可以領 3、2、1 張抽獎券。適合上課一起玩。"}),
+      h("div",{class:"tform"},
+        sel("lcls","班級",f.cls,d.classes.map(c=>[c,`${c} 班`]),v=>f.cls=v),
+        sel("lgrade","年級",f.grade,GRADES.filter(g=>g.id!=="exam").map(g=>[g.id,g.name]),v=>{f.grade=v;f.setId=null}),
+        sel("lset","單字集",f.setId,sets.map(s=>[s.id,s.name]),v=>f.setId=v),
+        sel("ln","題數",f.n,[[10,"10 題"],[15,"15 題"],[20,"20 題"]],v=>f.n=+v),
+        sel("lmin","時間",f.min,[[5,"5 分鐘"],[10,"10 分鐘"],[15,"15 分鐘"],[30,"30 分鐘"],[60,"60 分鐘"]],v=>f.min=+v)),
+      h("button",{class:"btn primary",style:"align-self:flex-start",disabled:T.busy,text:"開始挑戰",onclick:start})),
+    h("section",{class:"panel"},
+      h("div",{class:"row spread"},h("h2",{text:`${d.cls} 班的挑戰（最近 14 天）`}),h("button",{class:"btn",text:T.livesBusy?"更新中……":"更新名次",disabled:T.livesBusy,onclick:loadLives})),
+      T.lives==="old"?h("p",{class:"note",text:"雲端程式還是舊版本：請到 Apps Script 貼上最新的程式碼並部署新版本。"}):
+      !list.length?h("p",{class:"small muted",style:"margin:0",text:T.lives===undefined?"讀取中……":"還沒有挑戰。"}):
+      h("div",{class:"task-list"},...list.map(v=>h("div",{class:"task admin"},
+        h("div",{class:"task-info"},h("strong",{text:v.sn}),
+          h("span",{class:"small muted",text:`${new Date(v.t).toLocaleString("zh-TW",{month:"numeric",day:"numeric",hour:"2-digit",minute:"2-digit"})} 開始・${v.n} 題・${v.live?leftText(v.end):"已結束"}・${v.rank.length} 人交卷`}),
+          v.rank.length?h("ol",{class:"small live-rank"},...v.rank.slice(0,40).map((x,i)=>h("li",{text:`${x.id.split("-").pop()} 號 ${x.n}：答對 ${x.r} 題・${secs(x.ms)}${i<3?`（${[3,2,1][i]} 張券）`:""}`}))):null),
+        v.live?h("button",{class:"btn danger",text:"提前結束",onclick:()=>tCall({op:"liveStop",cid:v.i}).then(()=>{toast("挑戰已結束");loadLives()})}):null))))]}
 
 /* ---------- sets ---------- */
 function parse(text){
