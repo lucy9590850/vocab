@@ -1082,6 +1082,12 @@ const ITEMS=[
  {id:"ninja",slot:"outfit",name:"忍者裝",r:"SR",gacha:1,draw:'<path d="'+SH+'" fill="#2b2b3a"/><path d="M46 92 L70 124 L64 124 L42 95Z M74 92 L58 112 L54 107 L70 92Z" fill="#464660"/><rect x="18" y="112" width="84" height="6" fill="#e5484d"/>'},
  {id:"astro",slot:"outfit",name:"太空裝",r:"SR",gacha:1,draw:'<path d="'+SH+'" fill="#eef1f6"/><path d="M40 92 Q60 100 80 92" fill="none" stroke="#9aa8b8" stroke-width="6"/><rect x="48" y="104" width="24" height="16" rx="3" fill="#c8d1dc"/><circle cx="54" cy="110" r="2.4" fill="#e5484d"/><circle cx="60" cy="110" r="2.4" fill="#ffd166"/><circle cx="66" cy="110" r="2.4" fill="#3b9ad9"/><rect x="24" y="104" width="12" height="8" fill="#3b6fd8"/>'},
  {id:"princess",slot:"outfit",name:"公主禮服",r:"SSR",gacha:1,draw:'<path d="'+SH+'" fill="#ff9ec4"/><path d="M14 122 Q20 114 26 122 Q32 114 38 122 Q44 114 50 122 Q56 114 62 122 Q68 114 74 122 Q80 114 86 122 Q92 114 98 122 Q104 114 108 122 L108 124 L14 124Z" fill="#ffd0e3"/><path d="M44 93 Q60 104 76 93" fill="none" stroke="#ffd166" stroke-width="2.5"/><path d="M60 98 L65 103 L60 109 L55 103Z" fill="#7fd3ff"/>'},
+ {id:"pajamas",slot:"outfit",name:"星星睡衣",r:"N",draw:'<path d="'+SH+'" fill="#a9d4f5"/>'},
+ {id:"raincoat",slot:"outfit",name:"小雨衣",r:"N",draw:'<path d="'+SH+'" fill="#ffd23f"/>'},
+ {id:"chef",slot:"outfit",name:"廚師服",r:"R",draw:'<path d="'+SH+'" fill="#fdfdfd"/>'},
+ {id:"sailor",slot:"outfit",name:"水手服",r:"R",draw:'<path d="'+SH+'" fill="#fdfdfd"/>'},
+ {id:"knight",slot:"outfit",name:"騎士盔甲",r:"SR",gacha:1,draw:'<path d="'+SH+'" fill="#c8ceda"/>'},
+ {id:"wizard",slot:"outfit",name:"星空法師袍",r:"SSR",gacha:1,draw:'<path d="'+SH+'" fill="#7a3fb0"/>'},
  // accessories
  {id:"a-none",slot:"acc",name:"不戴",r:"N",free:1,draw:""},
  {id:"glasses",slot:"acc",name:"圓眼鏡",r:"N",draw:'<g fill="rgba(255,255,255,.18)" stroke="#3b2a1e" stroke-width="2"><circle cx="49" cy="60" r="7.5"/><circle cx="71" cy="60" r="7.5"/></g><path d="M56.5 60 Q60 57 63.5 60" stroke="#3b2a1e" stroke-width="2" fill="none"/>'},
@@ -1170,7 +1176,9 @@ function outline(svg){return String(svg).replace(/<(path|circle|ellipse|rect|pol
   if(/stroke=/.test(a)||/opacity=/.test(a)||!/fill=/.test(a)||/fill="none"/.test(a)||/fill="(#fff|#ffffff|#3b2a1e|#2b1d14)"/i.test(a))return m;
   return `<${tag}${a} stroke="#5a3a22" stroke-width="1.5" stroke-linejoin="round"${sl}>`})}
 /* 衣服插圖（ChatGPT 畫的，art/outfit-*.webp）：全部同一個畫框，放在身體同一個位置 */
-const OIMG=new Set(["tee","uniform","hoodie","jersey","sweater","overalls","suit","hanfu","hero","ninja","astro","princess","vampire","xmas-sweater","tangzhuang"]);
+const OIMG=new Set(["tee","uniform","hoodie","jersey","sweater","overalls","suit","hanfu","hero","ninja","astro","princess","vampire","xmas-sweater","tangzhuang","pajamas","raincoat","chef","sailor","knight","wizard"]);
+/* 2026-12-28 新的一批衣服不是同一畫框：各自依透明範圍裁切，記下各自的高寬比 */
+const ORATIO={pajamas:222/360,raincoat:226/360,chef:228/360,sailor:214/360,knight:229/360,wizard:294/360};
 const OBOX={w:86,y:76,r:641/1004};
 /* 動物頭插圖（art/head-*.webp）：全部同一個畫框（下巴對齊），臉、眼睛、耳朵都在圖裡 */
 const HIMG=new Set(["cat","dog","rabbit","bear","fox","frog","panda","penguin","koala","tiger","unicorn","dragon"]);
@@ -1211,7 +1219,7 @@ function avatarSVG(wear,label,art){
   const mouth=an.mouth||`<path d="M55 70 Q57.5 73 60 70 Q62.5 73 65 70" fill="none" stroke="${INK}" stroke-width="1.8" stroke-linecap="round"/>`;
   const defs=`<defs><clipPath id="${id}c"><circle cx="60" cy="60" r="60"/></clipPath><clipPath id="${id}s"><path d="${SH}"/></clipPath><linearGradient id="${id}g" x1="0" x2="1"><stop offset="0" stop-color="#ff7a7a"/><stop offset=".25" stop-color="#ffb35c"/><stop offset=".5" stop-color="#ffe066"/><stop offset=".75" stop-color="#6cc3f0"/><stop offset="1" stop-color="#a594ff"/></linearGradient></defs>`;
   const fix=s=>(s||"").replace(/url\(#GID\)/g,`url(#${id}g)`).replace(/url\(#CID\)/g,`url(#${id}s)`);
-  const oi=OIMG.has(of.id)?`<image href="art/outfit-${of.id}.webp" x="${60-OBOX.w/2}" y="${OBOX.y}" width="${OBOX.w}" height="${OBOX.w*OBOX.r}"/>`:"";
+  const oi=OIMG.has(of.id)?`<image href="art/outfit-${of.id}.webp" x="${60-OBOX.w/2}" y="${OBOX.y}" width="${OBOX.w}" height="${OBOX.w*(ORATIO[of.id]||OBOX.r)}"/>`:"";
   const hs=HSCALE[an.id]||1,hw=HBOX.w*hs,hh=hw*HBOX.r,hy=HBOX.y+HBOX.w*HBOX.r*.99-hh*.99;
   const hd=HIMG.has(an.id)?`<image href="art/head-${an.id}.webp" x="${60-hw/2}" y="${hy}" width="${hw}" height="${hh}"/>`:"";
   /* 青蛙的眼睛長在頭頂：髮型帽子插圖改放在頭後面，往上移一點，才不會遮住眼睛 */
