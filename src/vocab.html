@@ -1088,6 +1088,25 @@ const ITEMS=[
  {id:"sailor",slot:"outfit",name:"水手服",r:"R",draw:'<path d="'+SH+'" fill="#fdfdfd"/>'},
  {id:"knight",slot:"outfit",name:"騎士盔甲",r:"SR",gacha:1,draw:'<path d="'+SH+'" fill="#c8ceda"/>'},
  {id:"wizard",slot:"outfit",name:"星空法師袍",r:"SSR",gacha:1,draw:'<path d="'+SH+'" fill="#7a3fb0"/>'},
+ {id:"hamster",slot:"animal",name:"倉鼠",r:"N",c:"#f7b04a"},
+ {id:"sheep",slot:"animal",name:"小綿羊",r:"N",c:"#fbf1e4"},
+ {id:"deer",slot:"animal",name:"小鹿",r:"R",c:"#d4864e"},
+ {id:"trex",slot:"animal",name:"小恐龍",r:"SR",gacha:1,c:"#a9dc4c"},
+ {id:"snowleopard",slot:"animal",name:"雪豹",r:"SSR",gacha:1,c:"#e4e2ea"},
+ {id:"catears",slot:"hair",name:"貓耳髮箍",r:"N",draw:""},
+ {id:"grad",slot:"hair",name:"學士帽",r:"R",draw:""},
+ {id:"detective",slot:"hair",name:"偵探帽",r:"R",draw:""},
+ {id:"viking",slot:"hair",name:"維京頭盔",r:"SR",gacha:1,draw:""},
+ {id:"balloon",slot:"acc",name:"紅氣球",r:"N",draw:""},
+ {id:"book",slot:"acc",name:"英文小書",r:"N",draw:""},
+ {id:"medal",slot:"acc",name:"金牌",r:"R",draw:""},
+ {id:"wand",slot:"acc",name:"魔法棒",r:"SR",gacha:1,draw:""},
+ {id:"hearts",slot:"face",name:"愛心腮紅",r:"N",draw:""},
+ {id:"eyepatch",slot:"face",name:"海盜眼罩",r:"R",draw:""},
+ {id:"classroom",slot:"bg",name:"教室",r:"N",draw:'<rect width="120" height="120" fill="#f6dfb8"/>'},
+ {id:"woods",slot:"bg",name:"冒險森林",r:"R",draw:'<rect width="120" height="120" fill="#cfe8a8"/>'},
+ {id:"ocean",slot:"bg",name:"海底世界",r:"SR",gacha:1,draw:'<rect width="120" height="120" fill="#7fdcdc"/>'},
+ {id:"candy",slot:"bg",name:"糖果屋",r:"SSR",gacha:1,draw:'<rect width="120" height="120" fill="#fbcfe0"/>'},
  // accessories
  {id:"a-none",slot:"acc",name:"不戴",r:"N",free:1,draw:""},
  {id:"glasses",slot:"acc",name:"圓眼鏡",r:"N",draw:'<g fill="rgba(255,255,255,.18)" stroke="#3b2a1e" stroke-width="2"><circle cx="49" cy="60" r="7.5"/><circle cx="71" cy="60" r="7.5"/></g><path d="M56.5 60 Q60 57 63.5 60" stroke="#3b2a1e" stroke-width="2" fill="none"/>'},
@@ -1181,24 +1200,25 @@ const OIMG=new Set(["tee","uniform","hoodie","jersey","sweater","overalls","suit
 const ORATIO={pajamas:222/360,raincoat:226/360,chef:228/360,sailor:214/360,knight:229/360,wizard:294/360};
 const OBOX={w:86,y:76,r:641/1004};
 /* 動物頭插圖（art/head-*.webp）：全部同一個畫框（下巴對齊），臉、眼睛、耳朵都在圖裡 */
-const HIMG=new Set(["cat","dog","rabbit","bear","fox","frog","panda","penguin","koala","tiger","unicorn","dragon"]);
+const HIMG=new Set(["cat","dog","rabbit","bear","fox","frog","panda","penguin","koala","tiger","unicorn","dragon","hamster","sheep","deer","trex","snowleopard"]);
 const HBOX={w:72,y:19,r:960/1036};
 /* 小狗、無尾熊的臉畫得比較小：放大，下巴位置不變 */
-const HSCALE={dog:1.45,koala:1.45};
+const HSCALE={dog:1.45,koala:1.45,sheep:.9};
 /* 髮型帽子插圖（art/hair-*.webp）：同一比例（原圖 850px ≈ 62），水平置中；[原圖寬, 原圖高, 上緣 y] */
-const HRIMG={"beret":[823,489,14],"bow":[850,542,11],"chef-hat":[795,578,3],"flower-clip":[411,242,30,14],"flower-crown":[877,495,17],"headband":[877,407,19],"pirate-hat":[987,697,2],"straw-hat":[1097,543,13],"pigtails":[1100,568,24],"pumpkin-hat":[830,677,7],"rainbow":[800,524,21],"santa-hat":[850,633,10,5],"spiky":[850,577,21],"tuft":[310,207,26],"witch":[850,676,6],"bangs":[850,517,21],"beanie":[830,673,6],"bob":[900,651,20],"bun":[790,732,11],"cap":[900,638,12,-3],"curly":[850,573,26]};
+const HRIMG={"catears":[877,470,12],"detective":[905,666,6],"grad":[850,587,4],"viking":[1015,544,10],"beret":[823,489,14],"bow":[850,542,11],"chef-hat":[795,578,3],"flower-clip":[411,242,30,14],"flower-crown":[877,495,17],"headband":[877,407,19],"pirate-hat":[987,697,2],"straw-hat":[1097,543,13],"pigtails":[1100,568,24],"pumpkin-hat":[830,677,7],"rainbow":[800,524,21],"santa-hat":[850,633,10,5],"spiky":[850,577,21],"tuft":[310,207,26],"witch":[850,676,6],"bangs":[850,517,21],"beanie":[830,673,6],"bob":[900,651,20],"bun":[790,732,11],"cap":[900,638,12,-3],"curly":[850,573,26]};
 /* 配件插圖（art/acc-*.webp）：[中心 x, 中心 y, 寬, 高寬比]。彈弓、獵人陷阱是泰雅族道具，等老師確認圖再加 */
 const ACIMG={"glasses":[60,63,50,.386],"sunglasses":[60,63,50,.328],"headphones":[60,61,72,.764],"scarf":[60,102,54,.872],
  "flower":[80,41,22,.644],"star":[40,40,22,.619],"bat-clip":[80,37,24,.494],"antlers":[60,40,46,.81],"crown":[60,30,30,.725],
- "halo":[60,21,34,.675],"hongbao":[87,96,16,1.275],"zongzi":[86,99,22,.863],"lantern":[88,93,18,1.606]};
+ "halo":[60,21,34,.675],"hongbao":[87,96,16,1.275],"zongzi":[86,99,22,.863],"lantern":[88,93,18,1.606],
+ "balloon":[97,62,26,1.313],"book":[60,106,40,.718],"medal":[60,100,22,1.471],"wand":[95,90,30,1.133]};
 function accImg(id){const v=ACIMG[id];if(!v)return "";const w=v[2],hh=w*v[3];
   return `<image href="art/acc-${id}.webp" x="${v[0]-w/2}" y="${v[1]-hh/2}" width="${w}" height="${hh}"/>`}
 /* 臉部裝飾插圖（art/face-*.webp）：[中心 x, 中心 y, 寬, 高寬比]；泰雅紋面等老師確認 */
-const FCIMG={"starface":[60,67,62,.253],"mustache":[60,70,30,.325]};
+const FCIMG={"starface":[60,67,62,.253],"mustache":[60,70,30,.325],"eyepatch":[61,60,56,.472],"hearts":[60,70,47,.205]};
 function faceImg(id){const v=FCIMG[id];if(!v)return "";const w=v[2],hh=w*v[3];
   return `<image href="art/face-${id}.webp" x="${v[0]-w/2}" y="${v[1]-hh/2}" width="${w}" height="${hh}"/>`}
 /* 背景插圖（art/bg-*.webp，正方形鋪滿）；泰雅山林等老師確認，彩虹還沒有圖 */
-const BGIMG=new Set(["sky","sun","mint","peach","lilac","polka","night","halloween-bg","snow-bg","cny-bg","dragonboat-bg","moon-bg"]);
+const BGIMG=new Set(["sky","sun","mint","peach","lilac","polka","night","halloween-bg","snow-bg","cny-bg","dragonboat-bg","moon-bg","classroom","woods","ocean","candy"]);
 const bgImg=id=>BGIMG.has(id)?`<image href="art/bg-${id}.webp" x="0" y="0" width="120" height="120"/>`:"";
 const HAIR_BEHIND={frog:-7};
 function hairImg(id){const v=HRIMG[id];if(!v)return "";const k=62/850,w=v[0]*k,hh=v[1]*k;
@@ -1723,7 +1743,7 @@ const ZONES=[
 const ZONE=Object.fromEntries(ZONES.map(z=>[z.id,z]));
 
 /* ChatGPT 畫的插圖（在 art/ 資料夾）：有圖的建築用圖片，還沒有的用原本的向量圖 */
-const VIMG={school:{src:"art/b-school.webp",w:196,r:395/440},castle:{src:"art/b-castle.webp",w:196,r:397/440},tower:{src:"art/b-bag.webp",w:164,r:407/440},arena:{src:"art/b-arena.webp",w:184,r:405/440},style:{src:"art/b-salon.webp",w:170,r:398/440},plaza:{src:"art/b-plaza.webp",w:178,r:397/440},farm:{src:"art/b-farm.webp",w:180,r:393/440},draw:{src:"art/b-lotto.webp",w:156,r:445/440}};
+const VIMG={forest:{src:"art/b-forest.webp",w:150,r:420/440},school:{src:"art/b-school.webp",w:196,r:395/440},castle:{src:"art/b-castle.webp",w:196,r:397/440},tower:{src:"art/b-bag.webp",w:164,r:407/440},arena:{src:"art/b-arena.webp",w:184,r:405/440},style:{src:"art/b-salon.webp",w:170,r:398/440},plaza:{src:"art/b-plaza.webp",w:178,r:397/440},farm:{src:"art/b-farm.webp",w:180,r:393/440},draw:{src:"art/b-lotto.webp",w:156,r:445/440}};
 /* 村長（ChatGPT 畫的），[寬,高] 是圖檔像素 */
 const MIMG={owl:[280,317],fox:[280,340],bear:[280,403],lion:[280,381],cat:[280,356],dog:[280,282],rabbit:[280,377],raccoon:[280,307]};
 function vMayor(kind,x,y,hgt=64){const m=MIMG[kind];if(!m)return vAnimal(kind,x,y,1.05);const w=Math.round(hgt*m[0]/m[1]);
