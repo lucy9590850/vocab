@@ -1743,7 +1743,7 @@ const ZONES=[
 const ZONE=Object.fromEntries(ZONES.map(z=>[z.id,z]));
 
 /* ChatGPT 畫的插圖（在 art/ 資料夾）：有圖的建築用圖片，還沒有的用原本的向量圖 */
-const VIMG={forest:{src:"art/b-forest.webp",w:150,r:420/440},school:{src:"art/b-school.webp",w:196,r:395/440},castle:{src:"art/b-castle.webp",w:196,r:397/440},tower:{src:"art/b-bag.webp",w:164,r:407/440},arena:{src:"art/b-arena.webp",w:184,r:405/440},style:{src:"art/b-salon.webp",w:170,r:398/440},plaza:{src:"art/b-plaza.webp",w:178,r:397/440},farm:{src:"art/b-farm.webp",w:180,r:393/440},draw:{src:"art/b-lotto.webp",w:156,r:445/440}};
+const VIMG={forest:{src:"art/b-forest.webp",w:160,r:421/440},school:{src:"art/b-school.webp",w:196,r:395/440},castle:{src:"art/b-castle.webp",w:196,r:397/440},tower:{src:"art/b-bag.webp",w:164,r:407/440},arena:{src:"art/b-arena.webp",w:184,r:405/440},style:{src:"art/b-salon.webp",w:170,r:398/440},plaza:{src:"art/b-plaza.webp",w:178,r:397/440},farm:{src:"art/b-farm.webp",w:180,r:393/440},draw:{src:"art/b-lotto.webp",w:156,r:445/440}};
 /* 村長（ChatGPT 畫的），[寬,高] 是圖檔像素 */
 const MIMG={owl:[280,317],fox:[280,340],bear:[280,403],lion:[280,381],cat:[280,356],dog:[280,282],rabbit:[280,377],raccoon:[280,307]};
 function vMayor(kind,x,y,hgt=64){const m=MIMG[kind];if(!m)return vAnimal(kind,x,y,1.05);const w=Math.round(hgt*m[0]/m[1]);
